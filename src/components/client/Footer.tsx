@@ -40,6 +40,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenTracking }) =>
           <nav aria-label="Footer Navigation" className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-[12px]">
             <button
               type="button"
+              onClick={() => onNavigate('about')}
+              className="min-h-[40px] px-2 py-1 flex items-center text-purple-300 hover:text-white font-semibold transition-colors cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+            >
+              About VIB
+            </button>
+            <button
+              type="button"
               onClick={() => onNavigate('legal', 'terms-of-service')}
               className="min-h-[40px] px-2 py-1 flex items-center hover:text-white transition-colors cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
             >

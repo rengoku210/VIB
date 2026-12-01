@@ -45,7 +45,7 @@ var require_main = __commonJS({
     var fs8 = __require("fs");
     var path8 = __require("path");
     var os5 = __require("os");
-    var crypto18 = __require("crypto");
+    var crypto20 = __require("crypto");
     var TIPS = [
       "\u25C8 encrypted .env [www.dotenvx.com]",
       "\u25C8 secrets for agents [www.dotenvx.com]",
@@ -289,7 +289,7 @@ var require_main = __commonJS({
       const authTag = ciphertext.subarray(-16);
       ciphertext = ciphertext.subarray(12, -16);
       try {
-        const aesgcm = crypto18.createDecipheriv("aes-256-gcm", key, nonce);
+        const aesgcm = crypto20.createDecipheriv("aes-256-gcm", key, nonce);
         aesgcm.setAuthTag(authTag);
         return `${aesgcm.update(ciphertext)}${aesgcm.final()}`;
       } catch (error2) {
@@ -20447,14 +20447,14 @@ var require_etag = __commonJS({
   "node_modules/etag/index.js"(exports, module) {
     "use strict";
     module.exports = etag;
-    var crypto18 = __require("crypto");
+    var crypto20 = __require("crypto");
     var Stats = __require("fs").Stats;
     var toString = Object.prototype.toString;
     function entitytag(entity) {
       if (entity.length === 0) {
         return '"0-2jmj7l5rSw0yVb/vlWAYkK/YBwk"';
       }
-      var hash = crypto18.createHash("sha1").update(entity, "utf8").digest("base64").substring(0, 27);
+      var hash = crypto20.createHash("sha1").update(entity, "utf8").digest("base64").substring(0, 27);
       var len = typeof entity === "string" ? Buffer.byteLength(entity, "utf8") : entity.length;
       return '"' + len.toString(16) + "-" + hash + '"';
     }
@@ -23363,11 +23363,11 @@ var require_request = __commonJS({
 // node_modules/cookie-signature/index.js
 var require_cookie_signature = __commonJS({
   "node_modules/cookie-signature/index.js"(exports) {
-    var crypto18 = __require("crypto");
+    var crypto20 = __require("crypto");
     exports.sign = function(val, secret) {
       if ("string" !== typeof val) throw new TypeError("Cookie value must be provided as a string.");
       if (null == secret) throw new TypeError("Secret key must be provided.");
-      return val + "." + crypto18.createHmac("sha256", secret).update(val).digest("base64").replace(/\=+$/, "");
+      return val + "." + crypto20.createHmac("sha256", secret).update(val).digest("base64").replace(/\=+$/, "");
     };
     exports.unsign = function(val, secret) {
       if ("string" !== typeof val) throw new TypeError("Signed cookie string must be provided.");
@@ -23376,7 +23376,7 @@ var require_cookie_signature = __commonJS({
       return sha1(mac) == sha1(val) ? str : false;
     };
     function sha1(str) {
-      return crypto18.createHash("sha1").update(str).digest("hex");
+      return crypto20.createHash("sha1").update(str).digest("hex");
     }
   }
 });
@@ -39804,22 +39804,22 @@ var require_crypto2 = __commonJS({
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.NodeCrypto = void 0;
-    var crypto18 = __require("crypto");
+    var crypto20 = __require("crypto");
     var NodeCrypto = class {
       async sha256DigestBase64(str) {
-        return crypto18.createHash("sha256").update(str).digest("base64");
+        return crypto20.createHash("sha256").update(str).digest("base64");
       }
       randomBytesBase64(count) {
-        return crypto18.randomBytes(count).toString("base64");
+        return crypto20.randomBytes(count).toString("base64");
       }
       async verify(pubkey, data, signature) {
-        const verifier = crypto18.createVerify("RSA-SHA256");
+        const verifier = crypto20.createVerify("RSA-SHA256");
         verifier.update(data);
         verifier.end();
         return verifier.verify(pubkey, signature, "base64");
       }
       async sign(privateKey, data) {
-        const signer = crypto18.createSign("RSA-SHA256");
+        const signer = crypto20.createSign("RSA-SHA256");
         signer.update(data);
         signer.end();
         return signer.sign(privateKey, "base64");
@@ -39837,7 +39837,7 @@ var require_crypto2 = __commonJS({
        *   string in hexadecimal encoding.
        */
       async sha256DigestHex(str) {
-        return crypto18.createHash("sha256").update(str).digest("hex");
+        return crypto20.createHash("sha256").update(str).digest("hex");
       }
       /**
        * Computes the HMAC hash of a message using the provided crypto key and the
@@ -39849,7 +39849,7 @@ var require_crypto2 = __commonJS({
        */
       async signWithHmacSha256(key, msg) {
         const cryptoKey = typeof key === "string" ? key : toBuffer(key);
-        return toArrayBuffer(crypto18.createHmac("sha256", cryptoKey).update(msg).digest());
+        return toArrayBuffer(crypto20.createHmac("sha256", cryptoKey).update(msg).digest());
       }
     };
     exports.NodeCrypto = NodeCrypto;
@@ -40704,10 +40704,10 @@ var require_oauth2client = __commonJS({
        * https://github.com/googleapis/google-auth-library-nodejs/blob/main/samples/oauth2-codeVerifier.js
        */
       async generateCodeVerifierAsync() {
-        const crypto18 = (0, crypto_1.createCrypto)();
-        const randomString = crypto18.randomBytesBase64(96);
+        const crypto20 = (0, crypto_1.createCrypto)();
+        const randomString = crypto20.randomBytesBase64(96);
         const codeVerifier = randomString.replace(/\+/g, "~").replace(/=/g, "_").replace(/\//g, "-");
-        const unencodedCodeChallenge = await crypto18.sha256DigestBase64(codeVerifier);
+        const unencodedCodeChallenge = await crypto20.sha256DigestBase64(codeVerifier);
         const codeChallenge = unencodedCodeChallenge.split("=")[0].replace(/\+/g, "-").replace(/\//g, "_");
         return { codeVerifier, codeChallenge };
       }
@@ -41148,7 +41148,7 @@ var require_oauth2client = __commonJS({
        * @return Returns a promise resolving to LoginTicket on verification.
        */
       async verifySignedJwtWithCertsAsync(jwt, certs, requiredAudience, issuers, maxExpiry) {
-        const crypto18 = (0, crypto_1.createCrypto)();
+        const crypto20 = (0, crypto_1.createCrypto)();
         if (!maxExpiry) {
           maxExpiry = _OAuth2Client.DEFAULT_MAX_TOKEN_LIFETIME_SECS_;
         }
@@ -41161,7 +41161,7 @@ var require_oauth2client = __commonJS({
         let envelope;
         let payload;
         try {
-          envelope = JSON.parse(crypto18.decodeBase64StringUtf8(segments[0]));
+          envelope = JSON.parse(crypto20.decodeBase64StringUtf8(segments[0]));
         } catch (err) {
           if (err instanceof Error) {
             err.message = `Can't parse token envelope: ${segments[0]}': ${err.message}`;
@@ -41172,7 +41172,7 @@ var require_oauth2client = __commonJS({
           throw new Error("Can't parse token envelope: " + segments[0]);
         }
         try {
-          payload = JSON.parse(crypto18.decodeBase64StringUtf8(segments[1]));
+          payload = JSON.parse(crypto20.decodeBase64StringUtf8(segments[1]));
         } catch (err) {
           if (err instanceof Error) {
             err.message = `Can't parse token payload '${segments[0]}`;
@@ -41189,7 +41189,7 @@ var require_oauth2client = __commonJS({
         if (envelope.alg === "ES256") {
           signature = formatEcdsa.joseToDer(signature, "ES256").toString("base64");
         }
-        const verified = await crypto18.verify(cert, signed, signature);
+        const verified = await crypto20.verify(cert, signed, signature);
         if (!verified) {
           throw new Error("Invalid token signature: " + jwt);
         }
@@ -41564,14 +41564,14 @@ var require_buffer_equal_constant_time = __commonJS({
 var require_jwa = __commonJS({
   "node_modules/jwa/index.js"(exports, module) {
     var Buffer4 = require_safe_buffer().Buffer;
-    var crypto18 = __require("crypto");
+    var crypto20 = __require("crypto");
     var formatEcdsa = require_ecdsa_sig_formatter();
     var util3 = __require("util");
     var MSG_INVALID_ALGORITHM = '"%s" is not a valid algorithm.\n  Supported algorithms are:\n  "HS256", "HS384", "HS512", "RS256", "RS384", "RS512", "PS256", "PS384", "PS512", "ES256", "ES384", "ES512" and "none".';
     var MSG_INVALID_SECRET = "secret must be a string or buffer";
     var MSG_INVALID_VERIFIER_KEY = "key must be a string or a buffer";
     var MSG_INVALID_SIGNER_KEY = "key must be a string, a buffer or an object";
-    var supportsKeyObjects = typeof crypto18.createPublicKey === "function";
+    var supportsKeyObjects = typeof crypto20.createPublicKey === "function";
     if (supportsKeyObjects) {
       MSG_INVALID_VERIFIER_KEY += " or a KeyObject";
       MSG_INVALID_SECRET += "or a KeyObject";
@@ -41661,17 +41661,17 @@ var require_jwa = __commonJS({
       return function sign2(thing, secret) {
         checkIsSecretKey(secret);
         thing = normalizeInput(thing);
-        var hmac = crypto18.createHmac("sha" + bits, secret);
+        var hmac = crypto20.createHmac("sha" + bits, secret);
         var sig = (hmac.update(thing), hmac.digest("base64"));
         return fromBase64(sig);
       };
     }
     var bufferEqual;
-    var timingSafeEqual = "timingSafeEqual" in crypto18 ? function timingSafeEqual2(a, b) {
+    var timingSafeEqual = "timingSafeEqual" in crypto20 ? function timingSafeEqual2(a, b) {
       if (a.byteLength !== b.byteLength) {
         return false;
       }
-      return crypto18.timingSafeEqual(a, b);
+      return crypto20.timingSafeEqual(a, b);
     } : function timingSafeEqual2(a, b) {
       if (!bufferEqual) {
         bufferEqual = require_buffer_equal_constant_time();
@@ -41688,7 +41688,7 @@ var require_jwa = __commonJS({
       return function sign2(thing, privateKey) {
         checkIsPrivateKey(privateKey);
         thing = normalizeInput(thing);
-        var signer = crypto18.createSign("RSA-SHA" + bits);
+        var signer = crypto20.createSign("RSA-SHA" + bits);
         var sig = (signer.update(thing), signer.sign(privateKey, "base64"));
         return fromBase64(sig);
       };
@@ -41698,7 +41698,7 @@ var require_jwa = __commonJS({
         checkIsPublicKey(publicKey);
         thing = normalizeInput(thing);
         signature = toBase64(signature);
-        var verifier = crypto18.createVerify("RSA-SHA" + bits);
+        var verifier = crypto20.createVerify("RSA-SHA" + bits);
         verifier.update(thing);
         return verifier.verify(publicKey, signature, "base64");
       };
@@ -41707,11 +41707,11 @@ var require_jwa = __commonJS({
       return function sign2(thing, privateKey) {
         checkIsPrivateKey(privateKey);
         thing = normalizeInput(thing);
-        var signer = crypto18.createSign("RSA-SHA" + bits);
+        var signer = crypto20.createSign("RSA-SHA" + bits);
         var sig = (signer.update(thing), signer.sign({
           key: privateKey,
-          padding: crypto18.constants.RSA_PKCS1_PSS_PADDING,
-          saltLength: crypto18.constants.RSA_PSS_SALTLEN_DIGEST
+          padding: crypto20.constants.RSA_PKCS1_PSS_PADDING,
+          saltLength: crypto20.constants.RSA_PSS_SALTLEN_DIGEST
         }, "base64"));
         return fromBase64(sig);
       };
@@ -41721,12 +41721,12 @@ var require_jwa = __commonJS({
         checkIsPublicKey(publicKey);
         thing = normalizeInput(thing);
         signature = toBase64(signature);
-        var verifier = crypto18.createVerify("RSA-SHA" + bits);
+        var verifier = crypto20.createVerify("RSA-SHA" + bits);
         verifier.update(thing);
         return verifier.verify({
           key: publicKey,
-          padding: crypto18.constants.RSA_PKCS1_PSS_PADDING,
-          saltLength: crypto18.constants.RSA_PSS_SALTLEN_DIGEST
+          padding: crypto20.constants.RSA_PKCS1_PSS_PADDING,
+          saltLength: crypto20.constants.RSA_PSS_SALTLEN_DIGEST
         }, signature, "base64");
       };
     }
@@ -44302,14 +44302,14 @@ var require_awsrequestsigner = __commonJS({
       }
     };
     exports.AwsRequestSigner = AwsRequestSigner;
-    async function sign2(crypto18, key, msg) {
-      return await crypto18.signWithHmacSha256(key, msg);
+    async function sign2(crypto20, key, msg) {
+      return await crypto20.signWithHmacSha256(key, msg);
     }
-    async function getSigningKey(crypto18, key, dateStamp, region, serviceName) {
-      const kDate = await sign2(crypto18, `AWS4${key}`, dateStamp);
-      const kRegion = await sign2(crypto18, kDate, region);
-      const kService = await sign2(crypto18, kRegion, serviceName);
-      const kSigning = await sign2(crypto18, kService, "aws4_request");
+    async function getSigningKey(crypto20, key, dateStamp, region, serviceName) {
+      const kDate = await sign2(crypto20, `AWS4${key}`, dateStamp);
+      const kRegion = await sign2(crypto20, kDate, region);
+      const kService = await sign2(crypto20, kRegion, serviceName);
+      const kSigning = await sign2(crypto20, kService, "aws4_request");
       return kSigning;
     }
     async function generateAuthenticationHeaderMap(options) {
@@ -45275,7 +45275,7 @@ var require_gdchclient = __commonJS({
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.GdchClient = exports.GDCH_SERVICE_ACCOUNT_TYPE = void 0;
-    var crypto18 = __require("crypto");
+    var crypto20 = __require("crypto");
     var fs8 = __require("fs");
     var https3 = __require("https");
     var oauth2client_1 = require_oauth2client();
@@ -45466,7 +45466,7 @@ var require_gdchclient = __commonJS({
         const encodedHeader = this.base64UrlEncode(JSON.stringify(header));
         const encodedPayload = this.base64UrlEncode(JSON.stringify(payload));
         const signingInput = `${encodedHeader}.${encodedPayload}`;
-        const signature = crypto18.sign("sha256", Buffer.from(signingInput), {
+        const signature = crypto20.sign("sha256", Buffer.from(signingInput), {
           key: this.privateKey,
           dsaEncoding: "ieee-p1363"
         });
@@ -46329,24 +46329,24 @@ var require_googleauth = __commonJS({
           const signed = await client.sign(data);
           return signed.signedBlob;
         }
-        const crypto18 = (0, crypto_1.createCrypto)();
+        const crypto20 = (0, crypto_1.createCrypto)();
         if (client instanceof jwtclient_1.JWT && client.key) {
-          const sign2 = await crypto18.sign(client.key, data);
+          const sign2 = await crypto20.sign(client.key, data);
           return sign2;
         }
         const creds = await this.getCredentials();
         if (!creds.client_email) {
           throw new Error("Cannot sign data without `client_email`.");
         }
-        return this.signBlob(crypto18, creds.client_email, data, endpoint);
+        return this.signBlob(crypto20, creds.client_email, data, endpoint);
       }
-      async signBlob(crypto18, emailOrUniqueId, data, endpoint) {
+      async signBlob(crypto20, emailOrUniqueId, data, endpoint) {
         const url = new URL(endpoint + `${emailOrUniqueId}:signBlob`);
         const res = await this.request({
           method: "POST",
           url: url.href,
           data: {
-            payload: crypto18.encodeBase64StringUtf8(data)
+            payload: crypto20.encodeBase64StringUtf8(data)
           },
           retry: true,
           retryConfig: {
@@ -70060,7 +70060,7 @@ var init_node = __esm({
 
 // server/index.ts
 var import_express = __toESM(require_express2(), 1);
-import crypto17 from "node:crypto";
+import crypto19 from "node:crypto";
 import path7 from "node:path";
 
 // server/db.ts
@@ -75616,6 +75616,221 @@ var CORE_SCHEMA_SQL = `
     updated_at TEXT NOT NULL,
     updated_by TEXT
   );
+
+  CREATE TABLE IF NOT EXISTS tax_income (
+    id TEXT PRIMARY KEY,
+    transaction_id TEXT,
+    date TEXT NOT NULL,
+    client_name TEXT NOT NULL,
+    client_email TEXT,
+    client_phone TEXT,
+    service_category TEXT NOT NULL,
+    gross_amount REAL NOT NULL,
+    tax_rate REAL DEFAULT 0,
+    tax_amount REAL DEFAULT 0,
+    net_amount REAL NOT NULL,
+    payment_mode TEXT NOT NULL DEFAULT 'UPI',
+    reference_no TEXT,
+    bank_account_id TEXT,
+    invoice_id TEXT,
+    notes TEXT,
+    created_at TEXT NOT NULL,
+    created_by TEXT
+  );
+  CREATE INDEX IF NOT EXISTS idx_tax_inc_date ON tax_income(date);
+
+  CREATE TABLE IF NOT EXISTS tax_expenses (
+    id TEXT PRIMARY KEY,
+    expense_id TEXT,
+    date TEXT NOT NULL,
+    vendor_name TEXT NOT NULL,
+    category TEXT NOT NULL,
+    subcategory TEXT,
+    payment_mode TEXT NOT NULL DEFAULT 'Bank Transfer',
+    reference_no TEXT,
+    gross_amount REAL NOT NULL,
+    tax_rate REAL DEFAULT 0,
+    tax_amount REAL DEFAULT 0,
+    net_amount REAL NOT NULL,
+    bank_account_id TEXT,
+    invoice_receipt_url TEXT,
+    notes TEXT,
+    is_recurring INTEGER DEFAULT 0,
+    created_at TEXT NOT NULL,
+    created_by TEXT
+  );
+  CREATE INDEX IF NOT EXISTS idx_tax_exp_date ON tax_expenses(date);
+
+  CREATE TABLE IF NOT EXISTS tax_refunds (
+    id TEXT PRIMARY KEY,
+    refund_id TEXT,
+    original_income_id TEXT,
+    original_invoice_id TEXT,
+    client_name TEXT NOT NULL,
+    refund_date TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    original_amount REAL NOT NULL,
+    refund_amount REAL NOT NULL,
+    tax_adjustment_amount REAL DEFAULT 0,
+    net_refund_deduction REAL NOT NULL,
+    refund_mode TEXT NOT NULL DEFAULT 'UPI',
+    bank_transaction_ref TEXT,
+    bank_account_id TEXT,
+    status TEXT NOT NULL DEFAULT 'COMPLETED',
+    created_at TEXT NOT NULL,
+    created_by TEXT
+  );
+  CREATE INDEX IF NOT EXISTS idx_tax_ref_date ON tax_refunds(refund_date);
+
+  CREATE TABLE IF NOT EXISTS bank_accounts (
+    id TEXT PRIMARY KEY,
+    bank_name TEXT NOT NULL,
+    account_number TEXT NOT NULL,
+    ifsc_code TEXT NOT NULL,
+    branch TEXT,
+    account_type TEXT DEFAULT 'CURRENT',
+    opening_balance REAL DEFAULT 0,
+    current_balance REAL DEFAULT 0,
+    currency TEXT DEFAULT 'INR',
+    is_primary INTEGER DEFAULT 0,
+    is_active INTEGER DEFAULT 1,
+    created_at TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS bank_transactions (
+    id TEXT PRIMARY KEY,
+    bank_account_id TEXT NOT NULL,
+    transaction_date TEXT NOT NULL,
+    value_date TEXT,
+    type TEXT NOT NULL,
+    amount REAL NOT NULL,
+    balance_after REAL,
+    party_name TEXT,
+    reference_no TEXT,
+    linked_income_id TEXT,
+    linked_expense_id TEXT,
+    linked_refund_id TEXT,
+    description TEXT,
+    status TEXT DEFAULT 'CLEARED',
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_bank_tx_date ON bank_transactions(transaction_date);
+
+  CREATE TABLE IF NOT EXISTS tax_settings (
+    id TEXT PRIMARY KEY,
+    business_name TEXT NOT NULL DEFAULT 'VIB Digital Services',
+    legal_entity TEXT NOT NULL DEFAULT 'Sole Proprietorship',
+    gstin TEXT,
+    pan TEXT,
+    state TEXT DEFAULT 'Assam',
+    state_code TEXT DEFAULT '18',
+    registered_address TEXT,
+    default_currency TEXT DEFAULT 'INR',
+    fiscal_year_start TEXT DEFAULT '04-01',
+    bank_details_json TEXT DEFAULT '{}',
+    invoice_prefix TEXT DEFAULT 'VIB-INV-',
+    next_invoice_number INTEGER DEFAULT 1001,
+    tax_rules_json TEXT DEFAULT '{}',
+    updated_at TEXT NOT NULL,
+    updated_by TEXT
+  );
+
+  CREATE TABLE IF NOT EXISTS invoice_templates (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    template_type TEXT DEFAULT 'standard',
+    header_logo_url TEXT,
+    show_tax_breakdown INTEGER DEFAULT 1,
+    show_hsn_sac INTEGER DEFAULT 1,
+    payment_terms_text TEXT,
+    declaration_text TEXT,
+    authorized_signatory_title TEXT DEFAULT 'Authorized Signatory',
+    signature_image_url TEXT,
+    primary_color TEXT DEFAULT '#7c3aed',
+    font_family TEXT DEFAULT 'Inter',
+    is_default INTEGER DEFAULT 0,
+    created_at TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS customer_reviews (
+    id TEXT PRIMARY KEY,
+    order_id TEXT,
+    service_type TEXT NOT NULL,
+    rating INTEGER NOT NULL DEFAULT 5,
+    review_text TEXT NOT NULL,
+    reviewer_name TEXT NOT NULL,
+    reviewer_phone_masked TEXT,
+    reviewer_ign TEXT,
+    screenshot_url TEXT,
+    is_verified INTEGER DEFAULT 1,
+    is_approved INTEGER DEFAULT 1,
+    admin_notes TEXT,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_reviews_app ON customer_reviews(is_approved);
+
+  CREATE TABLE IF NOT EXISTS customer_demands (
+    id TEXT PRIMARY KEY,
+    user_id TEXT,
+    contact_name TEXT NOT NULL,
+    contact_whatsapp TEXT NOT NULL,
+    contact_email TEXT,
+    target_rank TEXT,
+    desired_skins TEXT,
+    budget_inr REAL,
+    tier TEXT NOT NULL DEFAULT 'standard',
+    advance_amount_paid REAL DEFAULT 0,
+    payment_reference TEXT,
+    screenshot_url TEXT,
+    status TEXT NOT NULL DEFAULT 'pending',
+    admin_notes TEXT,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_demands_status ON customer_demands(status);
+
+  CREATE TABLE IF NOT EXISTS trading_club_members (
+    id TEXT PRIMARY KEY,
+    user_id TEXT,
+    tag_name TEXT NOT NULL UNIQUE,
+    display_name TEXT NOT NULL,
+    phone_number TEXT NOT NULL,
+    discord_id TEXT,
+    membership_status TEXT NOT NULL DEFAULT 'active',
+    membership_fee_paid REAL DEFAULT 199,
+    payment_ref TEXT,
+    joined_at TEXT NOT NULL,
+    expires_at TEXT
+  );
+
+  CREATE TABLE IF NOT EXISTS trading_club_messages (
+    id TEXT PRIMARY KEY,
+    member_id TEXT,
+    tag_name TEXT NOT NULL,
+    display_name TEXT,
+    content TEXT NOT NULL,
+    image_url TEXT,
+    message_type TEXT NOT NULL DEFAULT 'chat',
+    trade_details_json TEXT,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_club_msg_time ON trading_club_messages(created_at);
+
+  CREATE TABLE IF NOT EXISTS referrals (
+    id TEXT PRIMARY KEY,
+    user_id TEXT,
+    referral_code TEXT NOT NULL UNIQUE,
+    referrer_name TEXT NOT NULL,
+    referrer_phone TEXT NOT NULL,
+    referrer_upi TEXT,
+    role_type TEXT DEFAULT 'affiliate',
+    total_sales_count INTEGER DEFAULT 0,
+    total_sales_inr REAL DEFAULT 0,
+    total_earnings_inr REAL DEFAULT 0,
+    paid_earnings_inr REAL DEFAULT 0,
+    pending_earnings_inr REAL DEFAULT 0,
+    status TEXT DEFAULT 'active',
+    created_at TEXT NOT NULL
+  );
 `;
 var COLUMN_MIGRATIONS = [
   ["users", "firebase_uid", "TEXT"],
@@ -75738,7 +75953,16 @@ var COLUMN_MIGRATIONS = [
   ["auction_deposits", "rejection_reason", "TEXT"],
   ["auction_deposits", "verified_by", "TEXT"],
   ["auction_deposits", "verified_at", "TEXT"],
-  ["auction_deposits", "submitted_at", "TEXT"]
+  ["auction_deposits", "submitted_at", "TEXT"],
+  ["invoices", "invoice_number", "TEXT"],
+  ["invoices", "invoice_type", "TEXT DEFAULT 'tax_invoice'"],
+  ["invoices", "hsn_sac", "TEXT"],
+  ["invoices", "tax_rate", "REAL DEFAULT 0"],
+  ["invoices", "cgst_amount", "REAL DEFAULT 0"],
+  ["invoices", "sgst_amount", "REAL DEFAULT 0"],
+  ["invoices", "igst_amount", "REAL DEFAULT 0"],
+  ["invoices", "template_id", "TEXT"],
+  ["invoices", "terms_text", "TEXT"]
 ];
 var BOOTSTRAP_TABLE_ORDER = [
   "users",
@@ -75755,12 +75979,24 @@ var BOOTSTRAP_TABLE_ORDER = [
   "legal_policies",
   "legal_policy_versions",
   "emi_settings",
+  "tax_settings",
+  "invoice_templates",
+  "bank_accounts",
   "staff_permissions",
   "riot_accounts",
   "orders",
   "transactions",
   "order_messages",
   "invoices",
+  "tax_income",
+  "tax_expenses",
+  "tax_refunds",
+  "bank_transactions",
+  "customer_reviews",
+  "customer_demands",
+  "trading_club_members",
+  "trading_club_messages",
+  "referrals",
   "notifications",
   "audit_logs",
   "support_tickets",
@@ -76101,6 +76337,12 @@ async function seedDatabaseInternal() {
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const adminPass = hashPassword("AdminPassword@123");
     const adminId = "usr_superadmin_01";
+    const modPass = hashPassword("Moderator@123");
+    const modId = "usr_admin_02";
+    const sellerPass = hashPassword("SellerPassword@123");
+    const sellerId = "usr_seller_03";
+    const userPass = hashPassword("CustomerPassword@123");
+    const userId = "usr_customer_04";
     await db.batch([
       {
         sql: `
@@ -76135,6 +76377,225 @@ async function seedDatabaseInternal() {
           0,
           "verified",
           0,
+          now
+        ]
+      },
+      {
+        sql: `
+          INSERT INTO users (id, email, password_hash, salt, name, phone, riot_id, role, status, email_verified, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          modId,
+          "moderator@vib.gg",
+          modPass.hash,
+          modPass.salt,
+          "VIB Operations Moderator",
+          "+91 91818 01767",
+          "VIB_Officer#9999",
+          "moderator",
+          "active",
+          1,
+          now,
+          now
+        ]
+      },
+      {
+        sql: `
+          INSERT INTO profiles (user_id, bio, avatar, discord_tag, wallet_balance, kyc_status, total_orders, created_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          modId,
+          "Escrow Officer & Customer Care Lead.",
+          null,
+          "VIB_Escrow#7777",
+          5e3,
+          "verified",
+          0,
+          now
+        ]
+      },
+      {
+        sql: `
+          INSERT INTO users (id, email, password_hash, salt, name, phone, riot_id, role, status, email_verified, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          sellerId,
+          "seller@vib.gg",
+          sellerPass.hash,
+          sellerPass.salt,
+          "Radiant Market Seller",
+          "+91 98765 43210",
+          "RadiantSeller#PRO",
+          "seller",
+          "active",
+          1,
+          now,
+          now
+        ]
+      },
+      {
+        sql: `
+          INSERT INTO profiles (user_id, bio, avatar, discord_tag, wallet_balance, kyc_status, total_orders, created_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          sellerId,
+          "Top rated digital profile provider and high-tier account collector.",
+          null,
+          "RadiantSeller#1337",
+          18450,
+          "verified",
+          0,
+          now
+        ]
+      },
+      {
+        sql: `
+          INSERT INTO users (id, email, password_hash, salt, name, phone, riot_id, role, status, email_verified, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          userId,
+          "customer@vib.gg",
+          userPass.hash,
+          userPass.salt,
+          "Alex Mercer",
+          "+91 91234 56789",
+          "AlexMercer#VAL",
+          "user",
+          "active",
+          1,
+          now,
+          now
+        ]
+      },
+      {
+        sql: `
+          INSERT INTO profiles (user_id, bio, avatar, discord_tag, wallet_balance, kyc_status, total_orders, created_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          userId,
+          "Ascendant 2 player, aiming for Immortal rank this season.",
+          null,
+          "AlexM#1234",
+          1200,
+          "verified",
+          2,
+          now
+        ]
+      },
+      {
+        sql: `
+          INSERT INTO orders (id, user_id, type, title, amount, currency, status, payment_status, fulfillment_status, payment_method, details_json, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          "ord_1001",
+          userId,
+          "vp",
+          "5,350 VP Indian Region Pack",
+          4499,
+          "INR",
+          "completed",
+          "PAYMENT_VERIFIED",
+          "COMPLETED",
+          "UPI / PhonePe",
+          JSON.stringify({ riotId: "AlexMercer#VAL", deliveryTime: "Instant (14 mins)" }),
+          now,
+          now
+        ]
+      },
+      {
+        sql: `
+          INSERT INTO transactions (id, user_id, order_id, type, amount, currency, status, reference_no, created_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          "txn_1001",
+          userId,
+          "ord_1001",
+          "payment",
+          4499,
+          "INR",
+          "success",
+          "VIB-UPI-20261013-0941",
+          now
+        ]
+      },
+      {
+        sql: `
+          INSERT INTO invoices (
+            id, order_id, customer_id, customer_name, customer_email, customer_phone, billing_address,
+            seller_name, product_name, description, quantity, unit_price, subtotal, platform_fee,
+            tax_amount, discount_amount, final_total, currency, status, payment_method, payment_reference,
+            invoice_date, created_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          "VIB-INV-0001",
+          "ord_1001",
+          userId,
+          "Alex Mercer",
+          "customer@vib.gg",
+          "+91 91234 56789",
+          "Bangalore, Karnataka, India",
+          "VIB Official Store",
+          "5,350 VP Indian Region Pack",
+          "Indian Region Valorant Points Top-Up via Riot direct gateway.",
+          1,
+          4499,
+          4499,
+          0,
+          0,
+          0,
+          4499,
+          "INR",
+          "paid",
+          "UPI / PhonePe",
+          "VIB-UPI-20261013-0941",
+          now.split("T")[0],
+          now
+        ]
+      },
+      {
+        sql: `
+          INSERT INTO orders (id, user_id, type, title, amount, currency, status, payment_status, fulfillment_status, payment_method, details_json, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          "ord_1002",
+          userId,
+          "rankup",
+          "Platinum 2 to Diamond 1 Journey Assistance",
+          2999,
+          "INR",
+          "pending",
+          "AWAITING_PAYMENT",
+          "PENDING",
+          "UPI",
+          JSON.stringify({ currentRank: "Platinum 2", targetRank: "Diamond 1" }),
+          now,
+          now
+        ]
+      },
+      {
+        sql: `
+          INSERT INTO transactions (id, user_id, order_id, type, amount, currency, status, reference_no, created_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          "txn_1002",
+          userId,
+          "ord_1002",
+          "payment",
+          2999,
+          "INR",
+          "pending",
+          "VIB-UPI-20261015-1822",
           now
         ]
       },
@@ -77378,13 +77839,14 @@ async function verifyRiotId(rawName, rawTag) {
   } catch {
   }
   return {
-    exists: true,
+    exists: false,
     verified: false,
     syntaxOnly: true,
     gameName,
     tagLine,
     riotId,
     source: "format_validation",
+    error: "Live Riot ID verification is unavailable without official API credentials.",
     message: "Riot ID format valid (live Riot API check unavailable)."
   };
 }
@@ -78122,48 +78584,59 @@ function registerOverhaulRoutes(app2, db2, authenticate2, staffOnly2, adminOnly2
         });
         return;
       }
-      const deposit = await db2.prepare(`
-        SELECT * FROM auction_deposits
-        WHERE id = ? AND lot_id = ? AND user_id = ?
-      `).get(depositTxId, lot.id, req.user.id);
-      if (!deposit) {
-        res.status(402).json({
-          error: "Bid Rejected: No security deposit record found for this bid."
-        });
-        return;
-      }
-      if (deposit.status === "submitted_for_verification") {
-        res.status(402).json({
-          error: "Deposit payment is awaiting Admin verification. Bids are only accepted after staff verifies your UTR & payment receipt."
-        });
-        return;
-      }
-      if (deposit.status === "rejected") {
-        res.status(402).json({
-          error: `Deposit rejected by Admin${deposit.rejection_reason ? `: ${deposit.rejection_reason}` : ". Please submit a valid payment proof."}`
-        });
-        return;
-      }
-      if (deposit.status !== "held") {
-        res.status(402).json({
-          error: "Bid Rejected: Bid-security deposit has not been verified and held in escrow."
-        });
-        return;
-      }
-      const depositPct = Number(lot.deposit_pct ?? 50);
+      const depositPct = Number(lot.deposit_pct ?? 0);
       const minDeposit = Number(lot.min_deposit_amount ?? 0);
       const requiredDeposit = Math.max(minDeposit, Math.round(numAmount * (depositPct / 100)));
-      const heldRow = await db2.prepare(`
-        SELECT COALESCE(SUM(amount - refund_amount), 0) as total_held
-        FROM auction_deposits
-        WHERE lot_id = ? AND user_id = ? AND status = 'held'
-      `).get(lot.id, req.user.id);
-      const totalHeld = Number(heldRow?.total_held) || 0;
-      if (totalHeld < requiredDeposit || totalHeld <= 0) {
-        res.status(402).json({
-          error: `Insufficient verified deposit (\u20B9${totalHeld.toLocaleString()} verified of \u20B9${requiredDeposit.toLocaleString()} required). Please pay and wait for Admin verification.`
-        });
-        return;
+      let deposit = null;
+      let totalHeld = 0;
+      if (requiredDeposit > 0) {
+        deposit = depositTxId ? await db2.prepare(`
+          SELECT * FROM auction_deposits
+          WHERE id = ? AND lot_id = ? AND user_id = ?
+        `).get(depositTxId, lot.id, req.user.id) : null;
+        if (!deposit) {
+          deposit = await db2.prepare(`
+            SELECT * FROM auction_deposits
+            WHERE lot_id = ? AND user_id = ? AND status = 'held'
+            ORDER BY created_at DESC LIMIT 1
+          `).get(lot.id, req.user.id);
+        }
+        if (!deposit) {
+          res.status(402).json({
+            error: "Bid Rejected: No security deposit record found for this bid."
+          });
+          return;
+        }
+        if (deposit.status === "submitted_for_verification") {
+          res.status(402).json({
+            error: "Deposit payment is awaiting Admin verification. Bids are only accepted after staff verifies your UTR & payment receipt."
+          });
+          return;
+        }
+        if (deposit.status === "rejected") {
+          res.status(402).json({
+            error: `Deposit rejected by Admin${deposit.rejection_reason ? `: ${deposit.rejection_reason}` : ". Please submit a valid payment proof."}`
+          });
+          return;
+        }
+        if (deposit.status !== "held") {
+          res.status(402).json({
+            error: "Bid Rejected: Bid-security deposit has not been verified and held in escrow."
+          });
+          return;
+        }
+        const heldRow = await db2.prepare(`
+          SELECT COALESCE(SUM(amount - refund_amount), 0) as total_held
+          FROM auction_deposits
+          WHERE lot_id = ? AND user_id = ? AND status = 'held'
+        `).get(lot.id, req.user.id);
+        totalHeld = Number(heldRow?.total_held) || 0;
+        if (totalHeld < requiredDeposit || totalHeld <= 0) {
+          res.status(402).json({
+            error: `Insufficient verified deposit (\u20B9${totalHeld.toLocaleString()} verified of \u20B9${requiredDeposit.toLocaleString()} required). Please pay and wait for Admin verification.`
+          });
+          return;
+        }
       }
       const bidId = "bid_" + crypto4.randomBytes(6).toString("hex");
       const now = (/* @__PURE__ */ new Date()).toISOString();
@@ -78172,7 +78645,7 @@ function registerOverhaulRoutes(app2, db2, authenticate2, staffOnly2, adminOnly2
           INSERT INTO auction_bids (
             id, lot_id, user_id, bidder_name, amount, status,
             deposit_required, deposit_paid, deposit_status, deposit_tx_id, created_at, updated_at
-          ) VALUES (?, ?, ?, ?, ?, 'active', ?, ?, 'HELD', ?, ?, ?)
+          ) VALUES (?, ?, ?, ?, ?, 'active', ?, ?, ?, ?, ?, ?)
         `).run(
           bidId,
           lot.id,
@@ -78181,7 +78654,8 @@ function registerOverhaulRoutes(app2, db2, authenticate2, staffOnly2, adminOnly2
           numAmount,
           requiredDeposit,
           totalHeld,
-          deposit.id,
+          deposit ? "HELD" : "EXEMPT",
+          deposit?.id || null,
           now,
           now
         );
@@ -78194,15 +78668,27 @@ function registerOverhaulRoutes(app2, db2, authenticate2, staffOnly2, adminOnly2
             updated_at = ?
           WHERE id = ?
         `).run(numAmount, req.user.id, req.user.name, now, lot.id);
-        await tx.prepare(`
-          UPDATE auction_deposits SET bid_id = ? WHERE id = ?
-        `).run(bidId, deposit.id);
+        if (deposit?.id) {
+          await tx.prepare(`
+            UPDATE auction_deposits SET bid_id = ? WHERE id = ?
+          `).run(bidId, deposit.id);
+        }
       });
       const updatedLot = await db2.prepare("SELECT * FROM auction_lots WHERE id = ?").get(lot.id);
       const bids = await db2.prepare("SELECT id, lot_id, bidder_name, amount, created_at FROM auction_bids WHERE lot_id = ? ORDER BY amount DESC, created_at DESC LIMIT 25").all(lot.id);
-      res.status(201).json({
+      const bidData = {
+        id: bidId,
+        lot_id: lot.id,
+        user_id: req.user.id,
+        bidder_name: req.user.name,
+        amount: numAmount,
+        status: "active",
+        created_at: now
+      };
+      res.status(200).json({
         message: `Verified bid of \u20B9${numAmount.toLocaleString()} accepted! You are currently the highest bidder.`,
         lot: updatedLot,
+        bid: bidData,
         bidId,
         bids
       });
@@ -94023,32 +94509,43 @@ var DEFAULT_VP_SETTINGS = {
         id: "vp-in-2050",
         vpAmount: 2050,
         name: "2,050 Valorant Points",
-        priceINR: 2290,
+        priceINR: 2150,
         downPaymentPct: 0,
         downPaymentINR: 0,
-        payAfter15DaysPrice: 2290,
+        payAfter15DaysPrice: 2150,
         plans: [
           {
-            id: "in-2k-w6",
-            name: "\u20B9395 \xD7 6 Weeks",
+            id: "in-2k-w10",
+            name: "\u20B9395 \xD7 10 Weeks",
             frequency: "weekly",
-            duration: 6,
+            duration: 10,
             installmentAmount: 395,
             downPayment: 0,
-            balance: 2370,
-            totalPayable: 2370,
-            description: "Pay \u20B9395 every week for 6 weeks."
+            balance: 3950,
+            totalPayable: 3950,
+            description: "Pay \u20B9395 every week for 10 weeks."
           },
           {
-            id: "in-2k-m3",
-            name: "\u20B9790 \xD7 3 Months",
+            id: "in-2k-m6",
+            name: "\u20B9808 \xD7 6 Months",
             frequency: "monthly",
-            duration: 3,
-            installmentAmount: 790,
+            duration: 6,
+            installmentAmount: 808,
             downPayment: 0,
-            balance: 2370,
-            totalPayable: 2370,
-            description: "Pay \u20B9790 every month for 3 months."
+            balance: 4848,
+            totalPayable: 4848,
+            description: "Pay \u20B9808 every month for 6 months."
+          },
+          {
+            id: "in-2k-m12",
+            name: "\u20B9571 \xD7 12 Months",
+            frequency: "monthly",
+            duration: 12,
+            installmentAmount: 571,
+            downPayment: 0,
+            balance: 6852,
+            totalPayable: 6852,
+            description: "Pay \u20B9571 every month for 12 months."
           }
         ]
       },
@@ -94056,32 +94553,54 @@ var DEFAULT_VP_SETTINGS = {
         id: "vp-in-5350",
         vpAmount: 5350,
         name: "5,350 Valorant Points",
-        priceINR: 5490,
+        priceINR: 4899,
         downPaymentPct: 0,
         downPaymentINR: 0,
-        payAfter15DaysPrice: 5490,
+        payAfter15DaysPrice: 4899,
         plans: [
           {
-            id: "in-5k-w12",
-            name: "\u20B9506 \xD7 12 Weeks",
+            id: "in-5k-w10",
+            name: "\u20B9760 \xD7 10 Weeks",
             frequency: "weekly",
-            duration: 12,
-            installmentAmount: 506,
+            duration: 10,
+            installmentAmount: 760,
             downPayment: 0,
-            balance: 6072,
-            totalPayable: 6072,
-            description: "Pay \u20B9506 every week for 12 weeks."
+            balance: 7600,
+            totalPayable: 7600,
+            description: "Pay \u20B9760 every week for 10 weeks."
           },
           {
-            id: "in-5k-m4",
-            name: "\u20B91,490 \xD7 4 Months",
-            frequency: "monthly",
-            duration: 4,
-            installmentAmount: 1490,
+            id: "in-5k-w16",
+            name: "\u20B9506 \xD7 16 Weeks",
+            frequency: "weekly",
+            duration: 16,
+            installmentAmount: 506,
             downPayment: 0,
-            balance: 5960,
-            totalPayable: 5960,
-            description: "Pay \u20B91,490 every month for 4 months."
+            balance: 8096,
+            totalPayable: 8096,
+            description: "Pay \u20B9506 every week for 16 weeks."
+          },
+          {
+            id: "in-5k-m6",
+            name: "\u20B91,516 \xD7 6 Months",
+            frequency: "monthly",
+            duration: 6,
+            installmentAmount: 1516,
+            downPayment: 0,
+            balance: 9096,
+            totalPayable: 9096,
+            description: "Pay \u20B91,516 every month for 6 months."
+          },
+          {
+            id: "in-5k-m12",
+            name: "\u20B9966 \xD7 12 Months",
+            frequency: "monthly",
+            duration: 12,
+            installmentAmount: 966,
+            downPayment: 0,
+            balance: 11592,
+            totalPayable: 11592,
+            description: "Pay \u20B9966 every month for 12 months."
           }
         ]
       },
@@ -94089,132 +94608,55 @@ var DEFAULT_VP_SETTINGS = {
         id: "vp-in-11000",
         vpAmount: 11e3,
         name: "11,000 Valorant Points",
-        priceINR: 8990,
+        priceINR: 9450,
         downPaymentPct: 0,
         downPaymentINR: 0,
         badge: "MOST POPULAR",
-        payAfter15DaysPrice: 8990,
+        payAfter15DaysPrice: 9450,
         plans: [
           {
-            id: "in-11k-w12",
-            name: "\u20B9747 \xD7 12 Weeks",
+            id: "in-11k-w10",
+            name: "\u20B91,295 \xD7 10 Weeks",
             frequency: "weekly",
-            duration: 12,
+            duration: 10,
+            installmentAmount: 1295,
+            downPayment: 0,
+            balance: 12950,
+            totalPayable: 12950,
+            description: "Pay \u20B91,295 every week for 10 weeks."
+          },
+          {
+            id: "in-11k-w20",
+            name: "\u20B9747 \xD7 20 Weeks",
+            frequency: "weekly",
+            duration: 20,
             installmentAmount: 747,
             downPayment: 0,
-            balance: 8964,
-            totalPayable: 8964,
-            description: "Pay \u20B9747 every week for 12 weeks."
+            balance: 14940,
+            totalPayable: 14940,
+            description: "Pay \u20B9747 every week for 20 weeks."
           },
           {
-            id: "in-11k-m4",
-            name: "\u20B92,190 \xD7 4 Months",
+            id: "in-11k-m12",
+            name: "\u20B91,412 \xD7 12 Months",
             frequency: "monthly",
-            duration: 4,
-            installmentAmount: 2190,
-            downPayment: 0,
-            balance: 8760,
-            totalPayable: 8760,
-            description: "Pay \u20B92,190 every month for 4 months."
-          }
-        ]
-      },
-      {
-        id: "vp-in-16500",
-        vpAmount: 16500,
-        name: "16,500 Valorant Points",
-        priceINR: 12490,
-        downPaymentPct: 0,
-        downPaymentINR: 0,
-        payAfter15DaysPrice: 12490,
-        plans: [
-          {
-            id: "in-16k-w12",
-            name: "\u20B9990 \xD7 12 Weeks",
-            frequency: "weekly",
             duration: 12,
-            installmentAmount: 990,
+            installmentAmount: 1412,
             downPayment: 0,
-            balance: 11880,
-            totalPayable: 11880,
-            description: "Pay \u20B9990 every week for 12 weeks."
+            balance: 16944,
+            totalPayable: 16944,
+            description: "Pay \u20B91,412 every month for 12 months."
           },
           {
-            id: "in-16k-m4",
-            name: "\u20B92,890 \xD7 4 Months",
+            id: "in-11k-m24",
+            name: "\u20B9957 \xD7 24 Months",
             frequency: "monthly",
-            duration: 4,
-            installmentAmount: 2890,
+            duration: 24,
+            installmentAmount: 957,
             downPayment: 0,
-            balance: 11560,
-            totalPayable: 11560,
-            description: "Pay \u20B92,890 every month for 4 months."
-          }
-        ]
-      },
-      {
-        id: "vp-in-22000",
-        vpAmount: 22e3,
-        name: "22,000 Valorant Points",
-        priceINR: 15990,
-        downPaymentPct: 0,
-        downPaymentINR: 0,
-        payAfter15DaysPrice: 15990,
-        plans: [
-          {
-            id: "in-22k-w12",
-            name: "\u20B91,290 \xD7 12 Weeks",
-            frequency: "weekly",
-            duration: 12,
-            installmentAmount: 1290,
-            downPayment: 0,
-            balance: 15480,
-            totalPayable: 15480,
-            description: "Pay \u20B91,290 every week for 12 weeks."
-          },
-          {
-            id: "in-22k-m4",
-            name: "\u20B93,750 \xD7 4 Months",
-            frequency: "monthly",
-            duration: 4,
-            installmentAmount: 3750,
-            downPayment: 0,
-            balance: 15e3,
-            totalPayable: 15e3,
-            description: "Pay \u20B93,750 every month for 4 months."
-          }
-        ]
-      },
-      {
-        id: "vp-in-35000",
-        vpAmount: 35e3,
-        name: "35,000 Valorant Points",
-        priceINR: 24990,
-        downPaymentPct: 0,
-        downPaymentINR: 0,
-        payAfter15DaysPrice: 24990,
-        plans: [
-          {
-            id: "in-35k-w14",
-            name: "\u20B91,869 \xD7 14 Weeks",
-            frequency: "weekly",
-            duration: 14,
-            installmentAmount: 1869,
-            downPayment: 0,
-            balance: 26166,
-            totalPayable: 26166,
-            description: "Pay \u20B91,869 every week for 14 weeks."
-          },
-          {
-            id: "in-35k-m4",
-            name: "\u20B95,490 \xD7 4 Months",
-            frequency: "monthly",
-            duration: 4,
-            installmentAmount: 5490,
-            downPayment: 0,
-            balance: 21960,
-            totalPayable: 21960,
-            description: "Pay \u20B95,490 every month for 4 months."
+            balance: 22968,
+            totalPayable: 22968,
+            description: "Pay \u20B9957 every month for 24 months."
           }
         ]
       }
@@ -94224,134 +94666,322 @@ var DEFAULT_VP_SETTINGS = {
     enabled: true,
     packages: [
       {
-        id: "vp-php-5400",
-        vpAmount: 5400,
-        name: "5,400 PHP Region VP",
-        priceINR: 2800,
+        id: "vp-php-1475",
+        vpAmount: 1475,
+        name: "1,475 Valorant Points",
+        priceINR: 1399,
         downPaymentPct: 0,
         downPaymentINR: 0,
-        payAfter15DaysPrice: 2800,
+        payAfter15DaysPrice: 1399,
         plans: [
           {
-            id: "php-5k-w8",
-            name: "\u20B1350 \xD7 8 Weeks",
+            id: "php-1475-w8",
+            name: "\u20B9199 \xD7 8 Weeks",
             frequency: "weekly",
             duration: 8,
-            installmentAmount: 350,
+            installmentAmount: 199,
             downPayment: 0,
-            balance: 2800,
-            totalPayable: 2800,
-            description: "Pay \u20B1350 every week for 8 weeks."
+            balance: 1592,
+            totalPayable: 1592,
+            description: "Pay \u20B9199 every week for 8 weeks."
           },
           {
-            id: "php-5k-m4",
-            name: "\u20B1700 \xD7 4 Months",
+            id: "php-1475-m4",
+            name: "\u20B9499 \xD7 4 Months",
             frequency: "monthly",
             duration: 4,
-            installmentAmount: 700,
+            installmentAmount: 499,
             downPayment: 0,
-            balance: 2800,
-            totalPayable: 2800,
-            description: "Pay \u20B1700 every month for 4 months."
+            balance: 1996,
+            totalPayable: 1996,
+            description: "Pay \u20B9499 every month for 4 months."
           }
         ]
       },
       {
-        id: "vp-php-13750",
-        vpAmount: 13750,
-        name: "13,750 PHP Region VP",
-        priceINR: 6200,
+        id: "vp-php-2050",
+        vpAmount: 2050,
+        name: "2,050 Valorant Points",
+        priceINR: 2099,
         downPaymentPct: 0,
         downPaymentINR: 0,
-        payAfter15DaysPrice: 6200,
+        payAfter15DaysPrice: 2099,
         plans: [
           {
-            id: "php-13k-w12",
-            name: "\u20B1550 \xD7 12 Weeks",
+            id: "php-2050-w5",
+            name: "\u20B9510 \xD7 5 Weeks",
             frequency: "weekly",
-            duration: 12,
-            installmentAmount: 550,
+            duration: 5,
+            installmentAmount: 510,
             downPayment: 0,
-            balance: 6600,
-            totalPayable: 6600,
-            description: "Pay \u20B1550 every week for 12 weeks."
+            balance: 2550,
+            totalPayable: 2550,
+            description: "Pay \u20B9510 every week for 5 weeks."
           },
           {
-            id: "php-13k-m4",
-            name: "\u20B11,650 \xD7 4 Months",
+            id: "php-2050-m4",
+            name: "\u20B9882 \xD7 4 Months",
             frequency: "monthly",
             duration: 4,
-            installmentAmount: 1650,
+            installmentAmount: 882,
             downPayment: 0,
-            balance: 6600,
-            totalPayable: 6600,
-            description: "Pay \u20B11,650 every month for 4 months."
+            balance: 3528,
+            totalPayable: 3528,
+            description: "Pay \u20B9882 every month for 4 months."
+          },
+          {
+            id: "php-2050-m8",
+            name: "\u20B9565 \xD7 8 Months",
+            frequency: "monthly",
+            duration: 8,
+            installmentAmount: 565,
+            downPayment: 0,
+            balance: 4520,
+            totalPayable: 4520,
+            description: "Pay \u20B9565 every month for 8 months."
           }
         ]
       },
       {
-        id: "vp-php-20500",
-        vpAmount: 20500,
-        name: "20,500 PHP Region VP",
-        priceINR: 8900,
+        id: "vp-php-3650",
+        vpAmount: 3650,
+        name: "3,650 Valorant Points",
+        priceINR: 3350,
         downPaymentPct: 0,
         downPaymentINR: 0,
-        payAfter15DaysPrice: 8900,
+        payAfter15DaysPrice: 3350,
         plans: [
           {
-            id: "php-20k-w12",
-            name: "\u20B1780 \xD7 12 Weeks",
+            id: "php-3650-w9",
+            name: "\u20B9475 \xD7 9 Weeks",
             frequency: "weekly",
-            duration: 12,
-            installmentAmount: 780,
+            duration: 9,
+            installmentAmount: 475,
             downPayment: 0,
-            balance: 9360,
-            totalPayable: 9360,
-            description: "Pay \u20B1780 every week for 12 weeks."
+            balance: 4275,
+            totalPayable: 4275,
+            description: "Pay \u20B9475 every week for 9 weeks."
           },
           {
-            id: "php-20k-m4",
-            name: "\u20B12,340 \xD7 4 Months",
+            id: "php-3650-m5",
+            name: "\u20B9959 \xD7 5 Months",
             frequency: "monthly",
-            duration: 4,
-            installmentAmount: 2340,
+            duration: 5,
+            installmentAmount: 959,
             downPayment: 0,
-            balance: 9360,
-            totalPayable: 9360,
-            description: "Pay \u20B12,340 every month for 4 months."
+            balance: 4795,
+            totalPayable: 4795,
+            description: "Pay \u20B9959 every month for 5 months."
+          },
+          {
+            id: "php-3650-m12",
+            name: "\u20B9566 \xD7 12 Months",
+            frequency: "monthly",
+            duration: 12,
+            installmentAmount: 566,
+            downPayment: 0,
+            balance: 6792,
+            totalPayable: 6792,
+            description: "Pay \u20B9566 every month for 12 months."
           }
         ]
       },
       {
-        id: "vp-php-28000",
-        vpAmount: 28e3,
-        name: "28,000 PHP Region VP",
-        priceINR: 11900,
+        id: "vp-php-5350",
+        vpAmount: 5350,
+        name: "5,350 Valorant Points",
+        priceINR: 4420,
         downPaymentPct: 0,
         downPaymentINR: 0,
-        payAfter15DaysPrice: 11900,
+        payAfter15DaysPrice: 4420,
         plans: [
           {
-            id: "php-28k-w12",
-            name: "\u20B1990 \xD7 12 Weeks",
+            id: "php-5350-w8",
+            name: "\u20B9639 \xD7 8 Weeks",
             frequency: "weekly",
-            duration: 12,
-            installmentAmount: 990,
+            duration: 8,
+            installmentAmount: 639,
             downPayment: 0,
-            balance: 11880,
-            totalPayable: 11880,
-            description: "Pay \u20B1990 every week for 12 weeks."
+            balance: 5112,
+            totalPayable: 5112,
+            description: "Pay \u20B9639 every week for 8 weeks."
           },
           {
-            id: "php-28k-m4",
-            name: "\u20B12,970 \xD7 4 Months",
+            id: "php-5350-m5",
+            name: "\u20B91,423 \xD7 5 Months",
             frequency: "monthly",
-            duration: 4,
-            installmentAmount: 2970,
+            duration: 5,
+            installmentAmount: 1423,
             downPayment: 0,
-            balance: 11880,
-            totalPayable: 11880,
-            description: "Pay \u20B12,970 every month for 4 months."
+            balance: 7115,
+            totalPayable: 7115,
+            description: "Pay \u20B91,423 every month for 5 months."
+          },
+          {
+            id: "php-5350-m12",
+            name: "\u20B9911 \xD7 12 Months",
+            frequency: "monthly",
+            duration: 12,
+            installmentAmount: 911,
+            downPayment: 0,
+            balance: 10932,
+            totalPayable: 10932,
+            description: "Pay \u20B9911 every month for 12 months."
+          }
+        ]
+      },
+      {
+        id: "vp-php-8400",
+        vpAmount: 8400,
+        name: "8,400 Valorant Points",
+        priceINR: 7210,
+        downPaymentPct: 0,
+        downPaymentINR: 0,
+        payAfter15DaysPrice: 7210,
+        plans: [
+          {
+            id: "php-8400-w8",
+            name: "\u20B91,125 \xD7 8 Weeks",
+            frequency: "weekly",
+            duration: 8,
+            installmentAmount: 1125,
+            downPayment: 0,
+            balance: 9e3,
+            totalPayable: 9e3,
+            description: "Pay \u20B91,125 every week for 8 weeks."
+          },
+          {
+            id: "php-8400-m6",
+            name: "\u20B91,834 \xD7 6 Months",
+            frequency: "monthly",
+            duration: 6,
+            installmentAmount: 1834,
+            downPayment: 0,
+            balance: 11004,
+            totalPayable: 11004,
+            description: "Pay \u20B91,834 every month for 6 months."
+          },
+          {
+            id: "php-8400-m12",
+            name: "\u20B91,083 \xD7 12 Months",
+            frequency: "monthly",
+            duration: 12,
+            installmentAmount: 1083,
+            downPayment: 0,
+            balance: 12996,
+            totalPayable: 12996,
+            description: "Pay \u20B91,083 every month for 12 months."
+          }
+        ]
+      },
+      {
+        id: "vp-php-11000",
+        vpAmount: 11e3,
+        name: "11,000 Valorant Points",
+        priceINR: 9440,
+        downPaymentPct: 0,
+        downPaymentINR: 0,
+        badge: "MOST POPULAR",
+        payAfter15DaysPrice: 9440,
+        plans: [
+          {
+            id: "php-11000-w8",
+            name: "\u20B91,318 \xD7 8 Weeks",
+            frequency: "weekly",
+            duration: 8,
+            installmentAmount: 1318,
+            downPayment: 0,
+            balance: 10544,
+            totalPayable: 10544,
+            description: "Pay \u20B91,318 every week for 8 weeks."
+          },
+          {
+            id: "php-11000-m6",
+            name: "\u20B92,258 \xD7 6 Months",
+            frequency: "monthly",
+            duration: 6,
+            installmentAmount: 2258,
+            downPayment: 0,
+            balance: 13548,
+            totalPayable: 13548,
+            description: "Pay \u20B92,258 every month for 6 months."
+          },
+          {
+            id: "php-11000-m12",
+            name: "\u20B91,629 \xD7 12 Months",
+            frequency: "monthly",
+            duration: 12,
+            installmentAmount: 1629,
+            downPayment: 0,
+            balance: 19548,
+            totalPayable: 19548,
+            description: "Pay \u20B91,629 every month for 12 months."
+          }
+        ]
+      },
+      {
+        id: "vp-php-22000",
+        vpAmount: 22e3,
+        name: "22,000 Valorant Points",
+        priceINR: 18505,
+        downPaymentPct: 0,
+        downPaymentINR: 0,
+        payAfter15DaysPrice: 18505,
+        plans: [
+          {
+            id: "php-22000-w8",
+            name: "\u20B92,626 \xD7 8 Weeks",
+            frequency: "weekly",
+            duration: 8,
+            installmentAmount: 2626,
+            downPayment: 0,
+            balance: 21008,
+            totalPayable: 21008,
+            description: "Pay \u20B92,626 every week for 8 weeks."
+          },
+          {
+            id: "php-22000-w16",
+            name: "\u20B91,563 \xD7 16 Weeks",
+            frequency: "weekly",
+            duration: 16,
+            installmentAmount: 1563,
+            downPayment: 0,
+            balance: 25008,
+            totalPayable: 25008,
+            description: "Pay \u20B91,563 every week for 16 weeks."
+          },
+          {
+            id: "php-22000-m8",
+            name: "\u20B93,851 \xD7 8 Months",
+            frequency: "monthly",
+            duration: 8,
+            installmentAmount: 3851,
+            downPayment: 0,
+            balance: 30808,
+            totalPayable: 30808,
+            description: "Pay \u20B93,851 every month for 8 months."
+          },
+          {
+            id: "php-22000-m12",
+            name: "\u20B92,018 \xD7 12 Months",
+            frequency: "monthly",
+            duration: 12,
+            installmentAmount: 2018,
+            downPayment: 0,
+            balance: 24216,
+            totalPayable: 24216,
+            description: "Pay \u20B92,018 every month for 12 months."
+          },
+          {
+            id: "php-22000-m22",
+            name: "\u20B91,864 \xD7 22 Months",
+            frequency: "monthly",
+            duration: 22,
+            installmentAmount: 1864,
+            downPayment: 0,
+            balance: 41008,
+            totalPayable: 41008,
+            description: "Pay \u20B91,864 every month for 22 months."
           }
         ]
       }
@@ -94367,53 +94997,120 @@ var DEFAULT_ACCOUNT_SETTINGS = {
   slabs: [
     {
       id: "slab-1",
-      name: "Entry Tier (\u20B91,500 \u2013 \u20B95,000)",
-      minPrice: 1500,
+      name: "Slab 1 (Up to \u20B95,000)",
+      minPrice: 0,
       maxPrice: 5e3,
-      downPaymentPct: 30,
-      fixedProfit: 450,
+      downPaymentPct: 40,
+      fixedProfit: 300,
       options: [
-        { name: "4 Weeks (Weekly)", frequency: "weekly", installments: 4 },
-        { name: "2 Months (Monthly)", frequency: "monthly", installments: 2 }
+        { name: "6 Weeks (Weekly)", frequency: "weekly", installments: 6, downPaymentPct: 40, fixedProfit: 300 },
+        { name: "8 Weeks (Weekly)", frequency: "weekly", installments: 8, downPaymentPct: 30, fixedProfit: 1e3 },
+        { name: "4 Months (Monthly)", frequency: "monthly", installments: 4, downPaymentPct: 40, fixedProfit: 2e3 },
+        { name: "8 Months (Monthly)", frequency: "monthly", installments: 8, downPaymentPct: 30, fixedProfit: 4e3 },
+        { name: "12 Months (Monthly)", frequency: "monthly", installments: 12, downPaymentPct: 20, fixedProfit: 6e3 },
+        { name: "16 Months (Monthly)", frequency: "monthly", installments: 16, downPaymentPct: 10, fixedProfit: 8e3 }
       ]
     },
     {
       id: "slab-2",
-      name: "Mid Tier (\u20B95,001 \u2013 \u20B912,000)",
+      name: "Slab 2 (\u20B95,001 to \u20B910,000)",
       minPrice: 5001,
-      maxPrice: 12e3,
-      downPaymentPct: 30,
-      fixedProfit: 950,
+      maxPrice: 1e4,
+      downPaymentPct: 40,
+      fixedProfit: 500,
       options: [
-        { name: "6 Weeks (Weekly)", frequency: "weekly", installments: 6 },
-        { name: "8 Weeks (Weekly)", frequency: "weekly", installments: 8 },
-        { name: "3 Months (Monthly)", frequency: "monthly", installments: 3 }
+        { name: "6 Weeks (Weekly)", frequency: "weekly", installments: 6, downPaymentPct: 40, fixedProfit: 500 },
+        { name: "8 Weeks (Weekly)", frequency: "weekly", installments: 8, downPaymentPct: 30, fixedProfit: 1500 },
+        { name: "4 Months (Monthly)", frequency: "monthly", installments: 4, downPaymentPct: 40, fixedProfit: 3e3 },
+        { name: "8 Months (Monthly)", frequency: "monthly", installments: 8, downPaymentPct: 30, fixedProfit: 6e3 },
+        { name: "12 Months (Monthly)", frequency: "monthly", installments: 12, downPaymentPct: 20, fixedProfit: 9e3 },
+        { name: "16 Months (Monthly)", frequency: "monthly", installments: 16, downPaymentPct: 10, fixedProfit: 13e3 }
       ]
     },
     {
       id: "slab-3",
-      name: "High Tier (\u20B912,001 \u2013 \u20B925,000)",
-      minPrice: 12001,
-      maxPrice: 25e3,
-      downPaymentPct: 35,
-      fixedProfit: 1850,
+      name: "Slab 3 (\u20B910,001 to \u20B920,000)",
+      minPrice: 10001,
+      maxPrice: 2e4,
+      downPaymentPct: 40,
+      fixedProfit: 500,
       options: [
-        { name: "8 Weeks (Weekly)", frequency: "weekly", installments: 8 },
-        { name: "3 Months (Monthly)", frequency: "monthly", installments: 3 },
-        { name: "4 Months (Monthly)", frequency: "monthly", installments: 4 }
+        { name: "6 Weeks (Weekly)", frequency: "weekly", installments: 6, downPaymentPct: 40, fixedProfit: 500 },
+        { name: "8 Weeks (Weekly)", frequency: "weekly", installments: 8, downPaymentPct: 30, fixedProfit: 1e3 },
+        { name: "12 Weeks (Weekly)", frequency: "weekly", installments: 12, downPaymentPct: 20, fixedProfit: 3e3 },
+        { name: "6 Months (Monthly)", frequency: "monthly", installments: 6, downPaymentPct: 40, fixedProfit: 5e3 },
+        { name: "9 Months (Monthly)", frequency: "monthly", installments: 9, downPaymentPct: 30, fixedProfit: 7e3 },
+        { name: "12 Months (Monthly)", frequency: "monthly", installments: 12, downPaymentPct: 20, fixedProfit: 9e3 },
+        { name: "16 Months (Monthly)", frequency: "monthly", installments: 16, downPaymentPct: 10, fixedProfit: 12e3 }
       ]
     },
     {
       id: "slab-4",
-      name: "Elite Tier (\u20B925,001+)",
-      minPrice: 25001,
-      maxPrice: 999999,
-      downPaymentPct: 40,
-      fixedProfit: 2800,
+      name: "Slab 4 (\u20B920,001 to \u20B930,000)",
+      minPrice: 20001,
+      maxPrice: 3e4,
+      downPaymentPct: 30,
+      fixedProfit: 1e3,
       options: [
-        { name: "3 Months (Monthly)", frequency: "monthly", installments: 3 },
-        { name: "4 Months (Monthly)", frequency: "monthly", installments: 4 },
-        { name: "6 Months (Monthly)", frequency: "monthly", installments: 6 }
+        { name: "8 Weeks (Weekly)", frequency: "weekly", installments: 8, downPaymentPct: 30, fixedProfit: 1e3 },
+        { name: "12 Weeks (Weekly)", frequency: "weekly", installments: 12, downPaymentPct: 20, fixedProfit: 2e3 },
+        { name: "16 Weeks (Weekly)", frequency: "weekly", installments: 16, downPaymentPct: 10, fixedProfit: 3500 },
+        { name: "8 Months (Monthly)", frequency: "monthly", installments: 8, downPaymentPct: 30, fixedProfit: 5e3 },
+        { name: "12 Months (Monthly)", frequency: "monthly", installments: 12, downPaymentPct: 20, fixedProfit: 1e4 },
+        { name: "16 Months (Monthly)", frequency: "monthly", installments: 16, downPaymentPct: 10, fixedProfit: 14e3 },
+        { name: "19 Months (Monthly)", frequency: "monthly", installments: 19, downPaymentPct: 10, fixedProfit: 16e3 }
+      ]
+    },
+    {
+      id: "slab-5",
+      name: "Slab 5 (\u20B930,001 to \u20B940,000)",
+      minPrice: 30001,
+      maxPrice: 4e4,
+      downPaymentPct: 20,
+      fixedProfit: 500,
+      options: [
+        { name: "10 Weeks (Weekly)", frequency: "weekly", installments: 10, downPaymentPct: 20, fixedProfit: 500 },
+        { name: "12 Weeks (Weekly)", frequency: "weekly", installments: 12, downPaymentPct: 20, fixedProfit: 2e3 },
+        { name: "16 Weeks (Weekly)", frequency: "weekly", installments: 16, downPaymentPct: 10, fixedProfit: 3e3 },
+        { name: "8 Months (Monthly)", frequency: "monthly", installments: 8, downPaymentPct: 20, fixedProfit: 5e3 },
+        { name: "12 Months (Monthly)", frequency: "monthly", installments: 12, downPaymentPct: 20, fixedProfit: 1e4 },
+        { name: "16 Months (Monthly)", frequency: "monthly", installments: 16, downPaymentPct: 10, fixedProfit: 14e3 },
+        { name: "19 Months (Monthly)", frequency: "monthly", installments: 19, downPaymentPct: 10, fixedProfit: 17e3 }
+      ]
+    },
+    {
+      id: "slab-6",
+      name: "Slab 6 (\u20B940,001 to \u20B950,000)",
+      minPrice: 40001,
+      maxPrice: 5e4,
+      downPaymentPct: 20,
+      fixedProfit: 3e3,
+      options: [
+        { name: "12 Weeks (Weekly)", frequency: "weekly", installments: 12, downPaymentPct: 20, fixedProfit: 3e3 },
+        { name: "16 Weeks (Weekly)", frequency: "weekly", installments: 16, downPaymentPct: 10, fixedProfit: 4e3 },
+        { name: "20 Weeks (Weekly)", frequency: "weekly", installments: 20, downPaymentPct: 5, fixedProfit: 5e3 },
+        { name: "8 Months (Monthly)", frequency: "monthly", installments: 8, downPaymentPct: 20, fixedProfit: 6e3 },
+        { name: "12 Months (Monthly)", frequency: "monthly", installments: 12, downPaymentPct: 20, fixedProfit: 12e3 },
+        { name: "14 Months (Monthly)", frequency: "monthly", installments: 14, downPaymentPct: 10, fixedProfit: 14e3 },
+        { name: "19 Months (Monthly)", frequency: "monthly", installments: 19, downPaymentPct: 10, fixedProfit: 19e3 }
+      ]
+    },
+    {
+      id: "slab-7",
+      name: "Slab 7 (Above \u20B950,000)",
+      minPrice: 50001,
+      maxPrice: 9999999,
+      downPaymentPct: 20,
+      fixedProfit: 4e3,
+      options: [
+        { name: "16 Weeks (Weekly)", frequency: "weekly", installments: 16, downPaymentPct: 20, fixedProfit: 4e3 },
+        { name: "22 Weeks (Weekly)", frequency: "weekly", installments: 22, downPaymentPct: 20, fixedProfit: 6e3 },
+        { name: "28 Weeks (Weekly)", frequency: "weekly", installments: 28, downPaymentPct: 10, fixedProfit: 7e3 },
+        { name: "8 Months (Monthly)", frequency: "monthly", installments: 8, downPaymentPct: 20, fixedProfit: 8e3 },
+        { name: "10 Months (Monthly)", frequency: "monthly", installments: 10, downPaymentPct: 20, fixedProfit: 1e4 },
+        { name: "14 Months (Monthly)", frequency: "monthly", installments: 14, downPaymentPct: 10, fixedProfit: 14e3 },
+        { name: "18 Months (Monthly)", frequency: "monthly", installments: 18, downPaymentPct: 10, fixedProfit: 18e3 },
+        { name: "24 Months (Monthly)", frequency: "monthly", installments: 24, downPaymentPct: 5, fixedProfit: 24e3 }
       ]
     }
   ],
@@ -94468,7 +95165,12 @@ async function getAccountFlexibleSettings() {
   try {
     const row = await db.prepare("SELECT settings_json FROM emi_settings WHERE category = ?").get("account");
     if (row?.settings_json) {
-      return JSON.parse(row.settings_json);
+      const parsed = JSON.parse(row.settings_json);
+      if (Array.isArray(parsed.slabs) && parsed.slabs.length >= 7) {
+        return parsed;
+      }
+      parsed.slabs = DEFAULT_ACCOUNT_SETTINGS.slabs;
+      return parsed;
     }
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const id = "set_" + crypto15.randomBytes(6).toString("hex");
@@ -94507,24 +95209,27 @@ async function saveAccountFlexibleSettings(settings, adminId) {
 }
 async function calculateAccountPlans(priceINR) {
   const cfg = await getAccountFlexibleSettings();
-  if (!cfg.enabled || priceINR < cfg.minAmount) return [];
+  if (!cfg.enabled || priceINR < (cfg.minAmount ?? 0)) return [];
   const slab = cfg.slabs.find((s2) => priceINR >= s2.minPrice && priceINR <= s2.maxPrice) || cfg.slabs[cfg.slabs.length - 1];
   if (!slab) return [];
-  const downPaymentAmount = Math.round(priceINR * (slab.downPaymentPct / 100));
-  const principalBalance = priceINR - downPaymentAmount;
-  const totalPayable = principalBalance + slab.fixedProfit;
   return slab.options.map((opt, idx) => {
-    const installmentAmount = Math.round(totalPayable / opt.installments);
+    const dpPct = opt.downPaymentPct ?? slab.downPaymentPct ?? 30;
+    const profit = opt.fixedProfit ?? slab.fixedProfit ?? 1e3;
+    const downPaymentAmount = Math.round(priceINR * (dpPct / 100));
+    const principalBalance = priceINR - downPaymentAmount;
+    const totalRemainingPayable = principalBalance + profit;
+    const totalPayable = downPaymentAmount + totalRemainingPayable;
+    const installmentAmount = Math.round(totalRemainingPayable / opt.installments);
     return {
       id: `acc-plan-${opt.frequency}-${opt.installments}-${idx}`,
       name: opt.name,
       frequency: opt.frequency,
       installments: opt.installments,
       serviceCost: priceINR,
-      downPaymentPct: slab.downPaymentPct,
+      downPaymentPct: dpPct,
       downPaymentAmount,
       principalBalance,
-      fixedProfit: slab.fixedProfit,
+      fixedProfit: profit,
       totalPayable,
       installmentAmount,
       slabName: slab.name
@@ -95731,6 +96436,1125 @@ function registerEmiRoutes(app2, helpers) {
   });
 }
 
+// server/taxFinanceRoutes.ts
+import crypto17 from "node:crypto";
+function registerTaxFinanceRoutes(app2, helpers) {
+  const { authenticate: authenticate2, staffOnly: staffOnly2, logAudit: logAudit2 } = helpers;
+  app2.get("/api/admin/tax/income", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const { startDate, endDate, category, paymentMode } = req.query;
+      let query = "SELECT * FROM tax_income WHERE 1=1";
+      const params = [];
+      if (startDate) {
+        query += " AND date >= ?";
+        params.push(String(startDate));
+      }
+      if (endDate) {
+        query += " AND date <= ?";
+        params.push(String(endDate));
+      }
+      if (category && category !== "ALL") {
+        query += " AND service_category = ?";
+        params.push(String(category));
+      }
+      if (paymentMode && paymentMode !== "ALL") {
+        query += " AND payment_mode = ?";
+        params.push(String(paymentMode));
+      }
+      query += " ORDER BY date DESC, created_at DESC";
+      const rows = await db.prepare(query).all(...params);
+      res.json(rows);
+    } catch (e2) {
+      console.error("[GET /api/admin/tax/income error]:", e2);
+      res.status(500).json({ error: "Failed to fetch tax income entries" });
+    }
+  });
+  app2.post("/api/admin/tax/income", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const user = req.user;
+      const {
+        transaction_id,
+        date,
+        client_name,
+        client_email,
+        client_phone,
+        service_category,
+        gross_amount,
+        tax_rate = 0,
+        payment_mode = "UPI",
+        reference_no,
+        bank_account_id,
+        invoice_id,
+        notes
+      } = req.body;
+      if (!client_name || !gross_amount || Number(gross_amount) <= 0) {
+        res.status(400).json({ error: "Client name and valid gross amount are required" });
+        return;
+      }
+      const gross = Number(gross_amount);
+      const rate = Number(tax_rate) || 0;
+      const taxAmount = rate > 0 ? Math.round(gross * (rate / 100) * 100) / 100 : 0;
+      const netAmount = Math.round((gross - taxAmount) * 100) / 100;
+      const id = "inc_" + crypto17.randomBytes(8).toString("hex");
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      await db.prepare(`
+        INSERT INTO tax_income (
+          id, transaction_id, date, client_name, client_email, client_phone,
+          service_category, gross_amount, tax_rate, tax_amount, net_amount,
+          payment_mode, reference_no, bank_account_id, invoice_id, notes,
+          created_at, created_by
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(
+        id,
+        transaction_id || "TXN-" + Date.now(),
+        date || now.split("T")[0],
+        client_name.trim(),
+        client_email?.trim() || null,
+        client_phone?.trim() || null,
+        service_category || "General Digital Services",
+        gross,
+        rate,
+        taxAmount,
+        netAmount,
+        payment_mode,
+        reference_no || null,
+        bank_account_id || null,
+        invoice_id || null,
+        notes || null,
+        now,
+        user?.id || "admin"
+      );
+      if (bank_account_id) {
+        await db.prepare(`
+          UPDATE bank_accounts
+          SET current_balance = current_balance + ?
+          WHERE id = ?
+        `).run(gross, bank_account_id);
+        const txId = "btx_" + crypto17.randomBytes(8).toString("hex");
+        await db.prepare(`
+          INSERT INTO bank_transactions (
+            id, bank_account_id, transaction_date, type, amount,
+            party_name, reference_no, linked_income_id, description, status, created_at
+          ) VALUES (?, ?, ?, 'DEPOSIT', ?, ?, ?, ?, ?, 'CLEARED', ?)
+        `).run(
+          txId,
+          bank_account_id,
+          date || now.split("T")[0],
+          gross,
+          client_name.trim(),
+          reference_no || null,
+          id,
+          `Income: ${service_category || "Service"}`,
+          now
+        );
+      }
+      await logAudit2(user?.id, user?.username || "admin", "CREATE_TAX_INCOME", "tax_income", id, { gross, netAmount }, req);
+      res.status(201).json({ success: true, id, gross_amount: gross, net_amount: netAmount });
+    } catch (e2) {
+      console.error("[POST /api/admin/tax/income error]:", e2);
+      res.status(500).json({ error: "Failed to record income entry" });
+    }
+  });
+  app2.put("/api/admin/tax/income/:id", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const user = req.user;
+      const { id } = req.params;
+      const {
+        date,
+        client_name,
+        client_email,
+        client_phone,
+        service_category,
+        gross_amount,
+        tax_rate = 0,
+        payment_mode,
+        reference_no,
+        notes
+      } = req.body;
+      const gross = Number(gross_amount);
+      const rate = Number(tax_rate) || 0;
+      const taxAmount = rate > 0 ? Math.round(gross * (rate / 100) * 100) / 100 : 0;
+      const netAmount = Math.round((gross - taxAmount) * 100) / 100;
+      await db.prepare(`
+        UPDATE tax_income
+        SET date = ?, client_name = ?, client_email = ?, client_phone = ?,
+            service_category = ?, gross_amount = ?, tax_rate = ?, tax_amount = ?,
+            net_amount = ?, payment_mode = ?, reference_no = ?, notes = ?
+        WHERE id = ?
+      `).run(
+        date,
+        client_name,
+        client_email,
+        client_phone,
+        service_category,
+        gross,
+        rate,
+        taxAmount,
+        netAmount,
+        payment_mode,
+        reference_no,
+        notes,
+        id
+      );
+      await logAudit2(user?.id, user?.username || "admin", "UPDATE_TAX_INCOME", "tax_income", id, { gross }, req);
+      res.json({ success: true });
+    } catch (e2) {
+      console.error("[PUT /api/admin/tax/income/:id error]:", e2);
+      res.status(500).json({ error: "Failed to update income entry" });
+    }
+  });
+  app2.delete("/api/admin/tax/income/:id", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const user = req.user;
+      const { id } = req.params;
+      await db.prepare("DELETE FROM tax_income WHERE id = ?").run(id);
+      await logAudit2(user?.id, user?.username || "admin", "DELETE_TAX_INCOME", "tax_income", id, {}, req);
+      res.json({ success: true });
+    } catch (e2) {
+      console.error("[DELETE /api/admin/tax/income/:id error]:", e2);
+      res.status(500).json({ error: "Failed to delete income entry" });
+    }
+  });
+  app2.get("/api/admin/tax/expenses", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const { startDate, endDate, category, vendor } = req.query;
+      let query = "SELECT * FROM tax_expenses WHERE 1=1";
+      const params = [];
+      if (startDate) {
+        query += " AND date >= ?";
+        params.push(String(startDate));
+      }
+      if (endDate) {
+        query += " AND date <= ?";
+        params.push(String(endDate));
+      }
+      if (category && category !== "ALL") {
+        query += " AND category = ?";
+        params.push(String(category));
+      }
+      if (vendor) {
+        query += " AND vendor_name LIKE ?";
+        params.push(`%${vendor}%`);
+      }
+      query += " ORDER BY date DESC, created_at DESC";
+      const rows = await db.prepare(query).all(...params);
+      res.json(rows);
+    } catch (e2) {
+      console.error("[GET /api/admin/tax/expenses error]:", e2);
+      res.status(500).json({ error: "Failed to fetch tax expense entries" });
+    }
+  });
+  app2.post("/api/admin/tax/expenses", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const user = req.user;
+      const {
+        expense_id,
+        date,
+        vendor_name,
+        category,
+        subcategory,
+        payment_mode = "Bank Transfer",
+        reference_no,
+        gross_amount,
+        tax_rate = 0,
+        bank_account_id,
+        invoice_receipt_url,
+        notes,
+        is_recurring = 0
+      } = req.body;
+      if (!vendor_name || !gross_amount || Number(gross_amount) <= 0) {
+        res.status(400).json({ error: "Vendor name and valid gross amount are required" });
+        return;
+      }
+      const gross = Number(gross_amount);
+      const rate = Number(tax_rate) || 0;
+      const taxAmount = rate > 0 ? Math.round(gross * (rate / 100) * 100) / 100 : 0;
+      const netAmount = Math.round((gross - taxAmount) * 100) / 100;
+      const id = "exp_" + crypto17.randomBytes(8).toString("hex");
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      await db.prepare(`
+        INSERT INTO tax_expenses (
+          id, expense_id, date, vendor_name, category, subcategory,
+          payment_mode, reference_no, gross_amount, tax_rate, tax_amount,
+          net_amount, bank_account_id, invoice_receipt_url, notes,
+          is_recurring, created_at, created_by
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(
+        id,
+        expense_id || "EXP-" + Date.now(),
+        date || now.split("T")[0],
+        vendor_name.trim(),
+        category || "Operating Expense",
+        subcategory || null,
+        payment_mode,
+        reference_no || null,
+        gross,
+        rate,
+        taxAmount,
+        netAmount,
+        bank_account_id || null,
+        invoice_receipt_url || null,
+        notes || null,
+        is_recurring ? 1 : 0,
+        now,
+        user?.id || "admin"
+      );
+      if (bank_account_id) {
+        await db.prepare(`
+          UPDATE bank_accounts
+          SET current_balance = current_balance - ?
+          WHERE id = ?
+        `).run(gross, bank_account_id);
+        const txId = "btx_" + crypto17.randomBytes(8).toString("hex");
+        await db.prepare(`
+          INSERT INTO bank_transactions (
+            id, bank_account_id, transaction_date, type, amount,
+            party_name, reference_no, linked_expense_id, description, status, created_at
+          ) VALUES (?, ?, ?, 'WITHDRAWAL', ?, ?, ?, ?, ?, 'CLEARED', ?)
+        `).run(
+          txId,
+          bank_account_id,
+          date || now.split("T")[0],
+          gross,
+          vendor_name.trim(),
+          reference_no || null,
+          id,
+          `Expense: ${category}`,
+          now
+        );
+      }
+      await logAudit2(user?.id, user?.username || "admin", "CREATE_TAX_EXPENSE", "tax_expenses", id, { gross }, req);
+      res.status(201).json({ success: true, id, gross_amount: gross });
+    } catch (e2) {
+      console.error("[POST /api/admin/tax/expenses error]:", e2);
+      res.status(500).json({ error: "Failed to record expense entry" });
+    }
+  });
+  app2.put("/api/admin/tax/expenses/:id", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const user = req.user;
+      const { id } = req.params;
+      const {
+        date,
+        vendor_name,
+        category,
+        subcategory,
+        payment_mode,
+        reference_no,
+        gross_amount,
+        tax_rate = 0,
+        notes,
+        is_recurring
+      } = req.body;
+      const gross = Number(gross_amount);
+      const rate = Number(tax_rate) || 0;
+      const taxAmount = rate > 0 ? Math.round(gross * (rate / 100) * 100) / 100 : 0;
+      const netAmount = Math.round((gross - taxAmount) * 100) / 100;
+      await db.prepare(`
+        UPDATE tax_expenses
+        SET date = ?, vendor_name = ?, category = ?, subcategory = ?,
+            payment_mode = ?, reference_no = ?, gross_amount = ?, tax_rate = ?,
+            tax_amount = ?, net_amount = ?, notes = ?, is_recurring = ?
+        WHERE id = ?
+      `).run(
+        date,
+        vendor_name,
+        category,
+        subcategory,
+        payment_mode,
+        reference_no,
+        gross,
+        rate,
+        taxAmount,
+        netAmount,
+        notes,
+        is_recurring ? 1 : 0,
+        id
+      );
+      await logAudit2(user?.id, user?.username || "admin", "UPDATE_TAX_EXPENSE", "tax_expenses", id, { gross }, req);
+      res.json({ success: true });
+    } catch (e2) {
+      console.error("[PUT /api/admin/tax/expenses/:id error]:", e2);
+      res.status(500).json({ error: "Failed to update expense entry" });
+    }
+  });
+  app2.delete("/api/admin/tax/expenses/:id", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const user = req.user;
+      const { id } = req.params;
+      await db.prepare("DELETE FROM tax_expenses WHERE id = ?").run(id);
+      await logAudit2(user?.id, user?.username || "admin", "DELETE_TAX_EXPENSE", "tax_expenses", id, {}, req);
+      res.json({ success: true });
+    } catch (e2) {
+      console.error("[DELETE /api/admin/tax/expenses/:id error]:", e2);
+      res.status(500).json({ error: "Failed to delete expense entry" });
+    }
+  });
+  app2.get("/api/admin/tax/refunds", authenticate2, staffOnly2, async (_req, res) => {
+    try {
+      const rows = await db.prepare("SELECT * FROM tax_refunds ORDER BY refund_date DESC, created_at DESC").all();
+      res.json(rows);
+    } catch (e2) {
+      console.error("[GET /api/admin/tax/refunds error]:", e2);
+      res.status(500).json({ error: "Failed to fetch refunds" });
+    }
+  });
+  app2.post("/api/admin/tax/refunds", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const user = req.user;
+      const {
+        original_income_id,
+        original_invoice_id,
+        client_name,
+        refund_date,
+        reason,
+        original_amount,
+        refund_amount,
+        tax_adjustment_amount = 0,
+        refund_mode = "UPI",
+        bank_transaction_ref,
+        bank_account_id
+      } = req.body;
+      if (!client_name || !refund_amount || Number(refund_amount) <= 0) {
+        res.status(400).json({ error: "Client name and valid refund amount are required" });
+        return;
+      }
+      const refAmt = Number(refund_amount);
+      const taxAdj = Number(tax_adjustment_amount) || 0;
+      const netDed = Math.round((refAmt - taxAdj) * 100) / 100;
+      const id = "ref_" + crypto17.randomBytes(8).toString("hex");
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      await db.prepare(`
+        INSERT INTO tax_refunds (
+          id, refund_id, original_income_id, original_invoice_id,
+          client_name, refund_date, reason, original_amount, refund_amount,
+          tax_adjustment_amount, net_refund_deduction, refund_mode,
+          bank_transaction_ref, bank_account_id, status, created_at, created_by
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'COMPLETED', ?, ?)
+      `).run(
+        id,
+        "REF-" + Date.now(),
+        original_income_id || null,
+        original_invoice_id || null,
+        client_name.trim(),
+        refund_date || now.split("T")[0],
+        reason || "Customer Refund",
+        Number(original_amount) || refAmt,
+        refAmt,
+        taxAdj,
+        netDed,
+        refund_mode,
+        bank_transaction_ref || null,
+        bank_account_id || null,
+        now,
+        user?.id || "admin"
+      );
+      if (bank_account_id) {
+        await db.prepare(`
+          UPDATE bank_accounts
+          SET current_balance = current_balance - ?
+          WHERE id = ?
+        `).run(refAmt, bank_account_id);
+        const txId = "btx_" + crypto17.randomBytes(8).toString("hex");
+        await db.prepare(`
+          INSERT INTO bank_transactions (
+            id, bank_account_id, transaction_date, type, amount,
+            party_name, reference_no, linked_refund_id, description, status, created_at
+          ) VALUES (?, ?, ?, 'WITHDRAWAL', ?, ?, ?, ?, ?, 'CLEARED', ?)
+        `).run(
+          txId,
+          bank_account_id,
+          refund_date || now.split("T")[0],
+          refAmt,
+          client_name.trim(),
+          bank_transaction_ref || null,
+          id,
+          `Refund: ${reason || "Customer refund"}`,
+          now
+        );
+      }
+      await logAudit2(user?.id, user?.username || "admin", "CREATE_TAX_REFUND", "tax_refunds", id, { refund_amount: refAmt }, req);
+      res.status(201).json({ success: true, id, refund_amount: refAmt });
+    } catch (e2) {
+      console.error("[POST /api/admin/tax/refunds error]:", e2);
+      res.status(500).json({ error: "Failed to record refund" });
+    }
+  });
+  app2.get("/api/admin/tax/bank", authenticate2, staffOnly2, async (_req, res) => {
+    try {
+      const accounts = await db.prepare("SELECT * FROM bank_accounts ORDER BY is_primary DESC, created_at ASC").all();
+      const transactions = await db.prepare("SELECT * FROM bank_transactions ORDER BY transaction_date DESC, created_at DESC LIMIT 200").all();
+      res.json({ accounts, transactions });
+    } catch (e2) {
+      console.error("[GET /api/admin/tax/bank error]:", e2);
+      res.status(500).json({ error: "Failed to fetch bank data" });
+    }
+  });
+  app2.post("/api/admin/tax/bank/accounts", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const { bank_name, account_number, ifsc_code, branch, account_type = "CURRENT", opening_balance = 0, is_primary = 0 } = req.body;
+      if (!bank_name || !account_number || !ifsc_code) {
+        res.status(400).json({ error: "Bank name, account number, and IFSC code are required" });
+        return;
+      }
+      const id = "bank_" + crypto17.randomBytes(6).toString("hex");
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      const bal = Number(opening_balance) || 0;
+      if (is_primary) {
+        await db.prepare("UPDATE bank_accounts SET is_primary = 0").run();
+      }
+      await db.prepare(`
+        INSERT INTO bank_accounts (
+          id, bank_name, account_number, ifsc_code, branch,
+          account_type, opening_balance, current_balance, currency,
+          is_primary, is_active, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'INR', ?, 1, ?)
+      `).run(id, bank_name.trim(), account_number.trim(), ifsc_code.trim(), branch || null, account_type, bal, bal, is_primary ? 1 : 0, now);
+      res.status(201).json({ success: true, id });
+    } catch (e2) {
+      console.error("[POST /api/admin/tax/bank/accounts error]:", e2);
+      res.status(500).json({ error: "Failed to create bank account" });
+    }
+  });
+  app2.post("/api/admin/tax/bank/transactions", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const { bank_account_id, transaction_date, type, amount, party_name, reference_no, description } = req.body;
+      if (!bank_account_id || !amount || !type) {
+        res.status(400).json({ error: "Bank account, type, and amount are required" });
+        return;
+      }
+      const amt = Number(amount);
+      const isDeposit = type === "DEPOSIT" || type === "INTEREST";
+      const balanceDelta = isDeposit ? amt : -amt;
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      await db.prepare("UPDATE bank_accounts SET current_balance = current_balance + ? WHERE id = ?").run(balanceDelta, bank_account_id);
+      const acc = await db.prepare("SELECT current_balance FROM bank_accounts WHERE id = ?").get(bank_account_id);
+      const txId = "btx_" + crypto17.randomBytes(8).toString("hex");
+      await db.prepare(`
+        INSERT INTO bank_transactions (
+          id, bank_account_id, transaction_date, type, amount,
+          balance_after, party_name, reference_no, description, status, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'CLEARED', ?)
+      `).run(txId, bank_account_id, transaction_date || now.split("T")[0], type, amt, acc?.current_balance || 0, party_name || null, reference_no || null, description || null, now);
+      res.status(201).json({ success: true, id: txId });
+    } catch (e2) {
+      console.error("[POST /api/admin/tax/bank/transactions error]:", e2);
+      res.status(500).json({ error: "Failed to record transaction" });
+    }
+  });
+  app2.get("/api/admin/tax/reports", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const { startDate, endDate } = req.query;
+      let incomeSql = "SELECT * FROM tax_income WHERE 1=1";
+      let expenseSql = "SELECT * FROM tax_expenses WHERE 1=1";
+      let refundSql = "SELECT * FROM tax_refunds WHERE 1=1";
+      const incParams = [];
+      const expParams = [];
+      const refParams = [];
+      if (startDate) {
+        incomeSql += " AND date >= ?";
+        incParams.push(String(startDate));
+        expenseSql += " AND date >= ?";
+        expParams.push(String(startDate));
+        refundSql += " AND refund_date >= ?";
+        refParams.push(String(startDate));
+      }
+      if (endDate) {
+        incomeSql += " AND date <= ?";
+        incParams.push(String(endDate));
+        expenseSql += " AND date <= ?";
+        expParams.push(String(endDate));
+        refundSql += " AND refund_date <= ?";
+        refParams.push(String(endDate));
+      }
+      const incomeRows = await db.prepare(incomeSql).all(...incParams);
+      const expenseRows = await db.prepare(expenseSql).all(...expParams);
+      const refundRows = await db.prepare(refundSql).all(...refParams);
+      const grossIncome = incomeRows.reduce((sum, r2) => sum + (Number(r2.gross_amount) || 0), 0);
+      const taxCollected = incomeRows.reduce((sum, r2) => sum + (Number(r2.tax_amount) || 0), 0);
+      const totalRefunds = refundRows.reduce((sum, r2) => sum + (Number(r2.refund_amount) || 0), 0);
+      const taxAdjustedOnRefunds = refundRows.reduce((sum, r2) => sum + (Number(r2.tax_adjustment_amount) || 0), 0);
+      const netRevenue = Math.round((grossIncome - totalRefunds) * 100) / 100;
+      const totalExpenses = expenseRows.reduce((sum, r2) => sum + (Number(r2.gross_amount) || 0), 0);
+      const taxPaidOnExpenses = expenseRows.reduce((sum, r2) => sum + (Number(r2.tax_amount) || 0), 0);
+      const netProfit = Math.round((netRevenue - totalExpenses) * 100) / 100;
+      const netTaxPayable = Math.round((taxCollected - taxAdjustedOnRefunds - taxPaidOnExpenses) * 100) / 100;
+      const categoryBreakdown = {};
+      incomeRows.forEach((r2) => {
+        const cat = r2.service_category || "Other";
+        categoryBreakdown[cat] = (categoryBreakdown[cat] || 0) + (Number(r2.gross_amount) || 0);
+      });
+      const expenseCategoryBreakdown = {};
+      expenseRows.forEach((r2) => {
+        const cat = r2.category || "Other";
+        expenseCategoryBreakdown[cat] = (expenseCategoryBreakdown[cat] || 0) + (Number(r2.gross_amount) || 0);
+      });
+      res.json({
+        grossIncome,
+        taxCollected,
+        totalRefunds,
+        taxAdjustedOnRefunds,
+        netRevenue,
+        totalExpenses,
+        taxPaidOnExpenses,
+        netProfit,
+        netTaxPayable,
+        incomeCount: incomeRows.length,
+        expenseCount: expenseRows.length,
+        refundCount: refundRows.length,
+        categoryBreakdown,
+        expenseCategoryBreakdown
+      });
+    } catch (e2) {
+      console.error("[GET /api/admin/tax/reports error]:", e2);
+      res.status(500).json({ error: "Failed to compute reports" });
+    }
+  });
+  app2.get("/api/admin/tax/settings", authenticate2, staffOnly2, async (_req, res) => {
+    try {
+      let settings = await db.prepare("SELECT * FROM tax_settings LIMIT 1").get();
+      if (!settings) {
+        const id = "ts_default";
+        const now = (/* @__PURE__ */ new Date()).toISOString();
+        await db.prepare(`
+          INSERT INTO tax_settings (
+            id, business_name, legal_entity, gstin, pan, state, state_code,
+            registered_address, default_currency, fiscal_year_start, invoice_prefix,
+            next_invoice_number, updated_at
+          ) VALUES (?, 'VIB Digital Services', 'Proprietorship', '', '', 'Assam', '18', 'Guwahati, Assam, India', 'INR', '04-01', 'VIB-INV-', 1001, ?)
+        `).run(id, now);
+        settings = await db.prepare("SELECT * FROM tax_settings WHERE id = ?").get(id);
+      }
+      res.json(settings);
+    } catch (e2) {
+      console.error("[GET /api/admin/tax/settings error]:", e2);
+      res.status(500).json({ error: "Failed to fetch settings" });
+    }
+  });
+  app2.post("/api/admin/tax/settings", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const user = req.user;
+      const {
+        business_name,
+        legal_entity,
+        gstin,
+        pan,
+        state,
+        state_code,
+        registered_address,
+        default_currency,
+        invoice_prefix,
+        next_invoice_number,
+        tax_rules_json
+      } = req.body;
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      await db.prepare(`
+        UPDATE tax_settings
+        SET business_name = ?, legal_entity = ?, gstin = ?, pan = ?,
+            state = ?, state_code = ?, registered_address = ?,
+            default_currency = ?, invoice_prefix = ?, next_invoice_number = ?,
+            tax_rules_json = ?, updated_at = ?, updated_by = ?
+      `).run(
+        business_name,
+        legal_entity,
+        gstin,
+        pan,
+        state,
+        state_code,
+        registered_address,
+        default_currency || "INR",
+        invoice_prefix || "VIB-INV-",
+        Number(next_invoice_number) || 1001,
+        typeof tax_rules_json === "string" ? tax_rules_json : JSON.stringify(tax_rules_json || {}),
+        now,
+        user?.id || "admin"
+      );
+      res.json({ success: true });
+    } catch (e2) {
+      console.error("[POST /api/admin/tax/settings error]:", e2);
+      res.status(500).json({ error: "Failed to update settings" });
+    }
+  });
+  app2.get("/api/admin/tax/templates", authenticate2, staffOnly2, async (_req, res) => {
+    try {
+      const rows = await db.prepare("SELECT * FROM invoice_templates ORDER BY is_default DESC, created_at ASC").all();
+      res.json(rows);
+    } catch (e2) {
+      console.error("[GET /api/admin/tax/templates error]:", e2);
+      res.status(500).json({ error: "Failed to fetch templates" });
+    }
+  });
+  app2.post("/api/admin/tax/templates", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const { name: name2, template_type = "standard", header_logo_url, show_tax_breakdown = 1, show_hsn_sac = 1, payment_terms_text, declaration_text, authorized_signatory_title, signature_image_url, primary_color, is_default = 0 } = req.body;
+      const id = "tmpl_" + crypto17.randomBytes(6).toString("hex");
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      if (is_default) {
+        await db.prepare("UPDATE invoice_templates SET is_default = 0").run();
+      }
+      await db.prepare(`
+        INSERT INTO invoice_templates (
+          id, name, template_type, header_logo_url, show_tax_breakdown,
+          show_hsn_sac, payment_terms_text, declaration_text,
+          authorized_signatory_title, signature_image_url, primary_color,
+          is_default, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(
+        id,
+        name2 || "Standard Template",
+        template_type,
+        header_logo_url || null,
+        show_tax_breakdown ? 1 : 0,
+        show_hsn_sac ? 1 : 0,
+        payment_terms_text || "Payment is non-refundable upon delivery of digital access credentials.",
+        declaration_text || "We declare that this invoice shows the actual price of the goods/services described and that all particulars are true and correct.",
+        authorized_signatory_title || "Authorized Signatory",
+        signature_image_url || null,
+        primary_color || "#7c3aed",
+        is_default ? 1 : 0,
+        now
+      );
+      res.status(201).json({ success: true, id });
+    } catch (e2) {
+      console.error("[POST /api/admin/tax/templates error]:", e2);
+      res.status(500).json({ error: "Failed to create template" });
+    }
+  });
+  app2.get("/api/admin/tax/invoices", authenticate2, staffOnly2, async (_req, res) => {
+    try {
+      const rows = await db.prepare("SELECT * FROM invoices ORDER BY invoice_date DESC, created_at DESC LIMIT 200").all();
+      res.json(rows);
+    } catch (e2) {
+      console.error("[GET /api/admin/tax/invoices error]:", e2);
+      res.status(500).json({ error: "Failed to fetch invoices" });
+    }
+  });
+  app2.post("/api/admin/tax/invoices", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const user = req.user;
+      const {
+        customer_name,
+        customer_email,
+        customer_phone,
+        billing_address,
+        client_state,
+        product_name,
+        description,
+        quantity = 1,
+        unit_price,
+        tax_rate = 0,
+        payment_method = "UPI",
+        payment_reference,
+        template_id,
+        notes
+      } = req.body;
+      if (!customer_name || !product_name || !unit_price) {
+        res.status(400).json({ error: "Customer name, product name, and unit price are required" });
+        return;
+      }
+      const qty = Math.max(1, Number(quantity) || 1);
+      const price = Number(unit_price);
+      const subtotal = Math.round(qty * price * 100) / 100;
+      const rate = Number(tax_rate) || 0;
+      const taxAmount = rate > 0 ? Math.round(subtotal * (rate / 100) * 100) / 100 : 0;
+      const finalTotal = Math.round((subtotal + taxAmount) * 100) / 100;
+      const isAssam = client_state && (client_state.trim().toLowerCase() === "assam" || client_state.trim() === "18");
+      const cgst = rate > 0 && isAssam ? Math.round(taxAmount / 2 * 100) / 100 : 0;
+      const sgst = rate > 0 && isAssam ? Math.round(taxAmount / 2 * 100) / 100 : 0;
+      const igst = rate > 0 && !isAssam ? taxAmount : 0;
+      let settings = await db.prepare("SELECT * FROM tax_settings LIMIT 1").get();
+      if (!settings) {
+        settings = { invoice_prefix: "VIB-INV-", next_invoice_number: 1001 };
+      }
+      const prefix = settings.invoice_prefix || "VIB-INV-";
+      const num = Number(settings.next_invoice_number) || 1001;
+      const invoiceNumber = `${prefix}${num}`;
+      await db.prepare("UPDATE tax_settings SET next_invoice_number = ? WHERE id = ?").run(num + 1, settings.id || "ts_default");
+      const id = "inv_" + crypto17.randomBytes(8).toString("hex");
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      const invoiceDate = now.split("T")[0];
+      await db.prepare(`
+        INSERT INTO invoices (
+          id, customer_name, customer_email, customer_phone, billing_address,
+          seller_name, product_name, description, quantity, unit_price,
+          subtotal, platform_fee, tax_amount, discount_amount, final_total,
+          currency, status, payment_method, payment_reference, notes,
+          invoice_date, created_at, invoice_number, invoice_type,
+          tax_rate, cgst_amount, sgst_amount, igst_amount, template_id
+        ) VALUES (
+          ?, ?, ?, ?, ?,
+          'VIB Digital Services', ?, ?, ?, ?,
+          ?, 0, ?, 0, ?,
+          'INR', 'paid', ?, ?, ?,
+          ?, ?, ?, 'tax_invoice',
+          ?, ?, ?, ?, ?
+        )
+      `).run(
+        id,
+        customer_name.trim(),
+        customer_email?.trim() || "support@vib.in",
+        customer_phone?.trim() || null,
+        billing_address?.trim() || null,
+        product_name.trim(),
+        description?.trim() || null,
+        qty,
+        price,
+        subtotal,
+        taxAmount,
+        finalTotal,
+        payment_method,
+        payment_reference?.trim() || null,
+        notes?.trim() || null,
+        invoiceDate,
+        now,
+        invoiceNumber,
+        rate,
+        cgst,
+        sgst,
+        igst,
+        template_id || null
+      );
+      await logAudit2(user?.id, user?.username || "admin", "CREATE_INVOICE", "invoices", id, { invoiceNumber, finalTotal }, req);
+      res.status(201).json({ success: true, id, invoice_number: invoiceNumber, final_total: finalTotal });
+    } catch (e2) {
+      console.error("[POST /api/admin/tax/invoices error]:", e2);
+      res.status(500).json({ error: "Failed to create invoice" });
+    }
+  });
+  app2.delete("/api/admin/tax/invoices/:id", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const user = req.user;
+      const { id } = req.params;
+      await db.prepare("DELETE FROM invoices WHERE id = ?").run(id);
+      await logAudit2(user?.id, user?.username || "admin", "DELETE_INVOICE", "invoices", id, {}, req);
+      res.json({ success: true });
+    } catch (e2) {
+      console.error("[DELETE /api/admin/tax/invoices/:id error]:", e2);
+      res.status(500).json({ error: "Failed to delete invoice" });
+    }
+  });
+}
+
+// server/communityServiceRoutes.ts
+import crypto18 from "node:crypto";
+function maskPhoneNumber(phone) {
+  if (!phone) return "Verified User";
+  const digits = phone.replace(/\D/g, "");
+  if (digits.length < 8) return digits;
+  const start = digits.slice(0, 3);
+  const mid = "xx";
+  const mid2 = digits.slice(5, 7);
+  const end = "xx" + digits.slice(-1);
+  return `${start}${mid}${mid2}${end}`;
+}
+function registerCommunityServiceRoutes(app2, helpers) {
+  const { authenticate: authenticate2, staffOnly: staffOnly2, logAudit: logAudit2 } = helpers;
+  app2.get("/api/reviews", async (req, res) => {
+    try {
+      const { serviceType } = req.query;
+      let query = "SELECT * FROM customer_reviews WHERE is_approved = 1";
+      const params = [];
+      if (serviceType && serviceType !== "ALL") {
+        query += " AND service_type = ?";
+        params.push(String(serviceType));
+      }
+      query += " ORDER BY created_at DESC LIMIT 100";
+      const rows = await db.prepare(query).all(...params);
+      const sanitized = rows.map((r2) => ({
+        id: r2.id,
+        service_type: r2.service_type,
+        rating: r2.rating,
+        review_text: r2.review_text,
+        reviewer_name: r2.reviewer_name,
+        reviewer_phone_masked: r2.reviewer_phone_masked || maskPhoneNumber(r2.reviewer_phone),
+        reviewer_ign: r2.reviewer_ign,
+        screenshot_url: r2.screenshot_url,
+        is_verified: r2.is_verified,
+        created_at: r2.created_at
+      }));
+      res.json(sanitized);
+    } catch (e2) {
+      console.error("[GET /api/reviews error]:", e2);
+      res.status(500).json({ error: "Failed to fetch reviews" });
+    }
+  });
+  app2.post("/api/reviews", async (req, res) => {
+    try {
+      const { order_id, service_type = "Esports Profiles", rating = 5, review_text, reviewer_name, reviewer_phone, reviewer_ign, screenshot_url } = req.body;
+      if (!review_text || !reviewer_name) {
+        res.status(400).json({ error: "Review text and reviewer name are required" });
+        return;
+      }
+      const id = "rev_" + crypto18.randomBytes(8).toString("hex");
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      const masked = maskPhoneNumber(reviewer_phone);
+      await db.prepare(`
+        INSERT INTO customer_reviews (
+          id, order_id, service_type, rating, review_text,
+          reviewer_name, reviewer_phone_masked, reviewer_ign,
+          screenshot_url, is_verified, is_approved, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1, ?)
+      `).run(
+        id,
+        order_id || null,
+        service_type,
+        Math.min(5, Math.max(1, Number(rating) || 5)),
+        review_text.trim(),
+        reviewer_name.trim(),
+        masked,
+        reviewer_ign ? reviewer_ign.trim() : null,
+        screenshot_url || null,
+        now
+      );
+      res.status(201).json({ success: true, id });
+    } catch (e2) {
+      console.error("[POST /api/reviews error]:", e2);
+      res.status(500).json({ error: "Failed to submit review" });
+    }
+  });
+  app2.get("/api/admin/reviews", authenticate2, staffOnly2, async (_req, res) => {
+    try {
+      const rows = await db.prepare("SELECT * FROM customer_reviews ORDER BY created_at DESC LIMIT 200").all();
+      res.json(rows);
+    } catch (e2) {
+      console.error("[GET /api/admin/reviews error]:", e2);
+      res.status(500).json({ error: "Failed to fetch admin reviews" });
+    }
+  });
+  app2.put("/api/admin/reviews/:id", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { is_approved, admin_notes } = req.body;
+      await db.prepare(`
+        UPDATE customer_reviews
+        SET is_approved = ?, admin_notes = ?
+        WHERE id = ?
+      `).run(is_approved ? 1 : 0, admin_notes || null, id);
+      res.json({ success: true });
+    } catch (e2) {
+      console.error("[PUT /api/admin/reviews/:id error]:", e2);
+      res.status(500).json({ error: "Failed to update review status" });
+    }
+  });
+  app2.delete("/api/admin/reviews/:id", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const { id } = req.params;
+      await db.prepare("DELETE FROM customer_reviews WHERE id = ?").run(id);
+      res.json({ success: true });
+    } catch (e2) {
+      console.error("[DELETE /api/admin/reviews/:id error]:", e2);
+      res.status(500).json({ error: "Failed to delete review" });
+    }
+  });
+  app2.post("/api/demands", async (req, res) => {
+    try {
+      const {
+        contact_name,
+        contact_whatsapp,
+        contact_email,
+        target_rank,
+        desired_skins,
+        budget_inr,
+        tier = "standard",
+        advance_amount_paid = 0,
+        payment_reference,
+        screenshot_url,
+        user_id
+      } = req.body;
+      if (!contact_name || !contact_whatsapp) {
+        res.status(400).json({ error: "Contact name and WhatsApp number are required" });
+        return;
+      }
+      const id = "dmd_" + crypto18.randomBytes(8).toString("hex");
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      await db.prepare(`
+        INSERT INTO customer_demands (
+          id, user_id, contact_name, contact_whatsapp, contact_email,
+          target_rank, desired_skins, budget_inr, tier,
+          advance_amount_paid, payment_reference, screenshot_url,
+          status, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?)
+      `).run(
+        id,
+        user_id || null,
+        contact_name.trim(),
+        contact_whatsapp.trim(),
+        contact_email?.trim() || null,
+        target_rank || null,
+        desired_skins || null,
+        Number(budget_inr) || 0,
+        tier === "priority" ? "priority" : "standard",
+        Number(advance_amount_paid) || 0,
+        payment_reference || null,
+        screenshot_url || null,
+        now
+      );
+      res.status(201).json({ success: true, id });
+    } catch (e2) {
+      console.error("[POST /api/demands error]:", e2);
+      res.status(500).json({ error: "Failed to submit profile demand" });
+    }
+  });
+  app2.get("/api/admin/demands", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const { status } = req.query;
+      let query = "SELECT * FROM customer_demands WHERE 1=1";
+      const params = [];
+      if (status && status !== "ALL") {
+        query += " AND status = ?";
+        params.push(String(status));
+      }
+      query += ' ORDER BY CASE tier WHEN "priority" THEN 1 ELSE 2 END, created_at DESC';
+      const rows = await db.prepare(query).all(...params);
+      res.json(rows);
+    } catch (e2) {
+      console.error("[GET /api/admin/demands error]:", e2);
+      res.status(500).json({ error: "Failed to fetch demands" });
+    }
+  });
+  app2.put("/api/admin/demands/:id", authenticate2, staffOnly2, async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { status, admin_notes } = req.body;
+      await db.prepare(`
+        UPDATE customer_demands
+        SET status = ?, admin_notes = ?
+        WHERE id = ?
+      `).run(status || "pending", admin_notes || null, id);
+      res.json({ success: true });
+    } catch (e2) {
+      console.error("[PUT /api/admin/demands/:id error]:", e2);
+      res.status(500).json({ error: "Failed to update demand status" });
+    }
+  });
+  app2.get("/api/trading-club/messages", async (_req, res) => {
+    try {
+      const rows = await db.prepare(`
+        SELECT * FROM trading_club_messages
+        ORDER BY created_at DESC
+        LIMIT 100
+      `).all();
+      res.json(rows.reverse());
+    } catch (e2) {
+      console.error("[GET /api/trading-club/messages error]:", e2);
+      res.status(500).json({ error: "Failed to fetch club messages" });
+    }
+  });
+  app2.post("/api/trading-club/messages", async (req, res) => {
+    try {
+      const { member_id, tag_name, display_name, content, image_url, message_type = "chat", trade_details_json } = req.body;
+      if (!content || !tag_name) {
+        res.status(400).json({ error: "Message content and tag name are required" });
+        return;
+      }
+      const id = "msg_" + crypto18.randomBytes(8).toString("hex");
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      await db.prepare(`
+        INSERT INTO trading_club_messages (
+          id, member_id, tag_name, display_name, content,
+          image_url, message_type, trade_details_json, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(
+        id,
+        member_id || null,
+        tag_name.trim(),
+        display_name ? display_name.trim() : tag_name.trim(),
+        content.trim(),
+        image_url || null,
+        message_type,
+        typeof trade_details_json === "string" ? trade_details_json : JSON.stringify(trade_details_json || {}),
+        now
+      );
+      res.status(201).json({ success: true, id });
+    } catch (e2) {
+      console.error("[POST /api/trading-club/messages error]:", e2);
+      res.status(500).json({ error: "Failed to post message" });
+    }
+  });
+  app2.post("/api/trading-club/join", async (req, res) => {
+    try {
+      const { user_id, tag_name, display_name, phone_number, discord_id, payment_ref } = req.body;
+      if (!tag_name || !phone_number) {
+        res.status(400).json({ error: "Tag name and phone number are required" });
+        return;
+      }
+      const id = "club_" + crypto18.randomBytes(6).toString("hex");
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      const expiresAt = new Date(Date.now() + 365 * 24 * 60 * 60 * 1e3).toISOString();
+      await db.prepare(`
+        INSERT OR REPLACE INTO trading_club_members (
+          id, user_id, tag_name, display_name, phone_number,
+          discord_id, membership_status, membership_fee_paid,
+          payment_ref, joined_at, expires_at
+        ) VALUES (?, ?, ?, ?, ?, ?, 'active', 199, ?, ?, ?)
+      `).run(
+        id,
+        user_id || null,
+        tag_name.trim(),
+        display_name ? display_name.trim() : tag_name.trim(),
+        phone_number.trim(),
+        discord_id || null,
+        payment_ref || null,
+        now,
+        expiresAt
+      );
+      res.status(201).json({ success: true, id, tag_name });
+    } catch (e2) {
+      console.error("[POST /api/trading-club/join error]:", e2);
+      res.status(500).json({ error: "Failed to join trading club" });
+    }
+  });
+  app2.post("/api/referrals/register", async (req, res) => {
+    try {
+      const { user_id, referrer_name, referrer_phone, referrer_upi, role_type = "affiliate" } = req.body;
+      if (!referrer_name || !referrer_phone) {
+        res.status(400).json({ error: "Name and phone number are required" });
+        return;
+      }
+      const baseClean = referrer_name.replace(/[^a-zA-Z]/g, "").slice(0, 5).toUpperCase() || "VIB";
+      const randDigits = Math.floor(100 + Math.random() * 900);
+      const referralCode = `VIB-${baseClean}-${randDigits}`;
+      const id = "ref_" + crypto18.randomBytes(6).toString("hex");
+      const now = (/* @__PURE__ */ new Date()).toISOString();
+      await db.prepare(`
+        INSERT INTO referrals (
+          id, user_id, referral_code, referrer_name, referrer_phone,
+          referrer_upi, role_type, total_sales_count, total_sales_inr,
+          total_earnings_inr, paid_earnings_inr, pending_earnings_inr,
+          status, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, 0, 0, 0, 0, 0, 'active', ?)
+      `).run(
+        id,
+        user_id || null,
+        referralCode,
+        referrer_name.trim(),
+        referrer_phone.trim(),
+        referrer_upi || null,
+        role_type,
+        now
+      );
+      res.status(201).json({ success: true, referral_code: referralCode });
+    } catch (e2) {
+      console.error("[POST /api/referrals/register error]:", e2);
+      res.status(500).json({ error: "Failed to register referral code" });
+    }
+  });
+  app2.get("/api/referrals/:code", async (req, res) => {
+    try {
+      const { code } = req.params;
+      const row = await db.prepare("SELECT * FROM referrals WHERE referral_code = ?").get(code.toUpperCase());
+      if (!row) {
+        res.status(404).json({ error: "Referral code not found" });
+        return;
+      }
+      res.json(row);
+    } catch (e2) {
+      console.error("[GET /api/referrals/:code error]:", e2);
+      res.status(500).json({ error: "Failed to look up referral code" });
+    }
+  });
+}
+
 // server/index.ts
 var app = (0, import_express.default)();
 var PORT = process.env.PORT || 5e3;
@@ -95826,7 +97650,7 @@ app.post("/api/upload", async (req, res) => {
       res.status(400).json({ error: "Image exceeds maximum 10MB file size limit." });
       return;
     }
-    const safeName = `receipt_${Date.now()}_${crypto17.randomBytes(4).toString("hex")}.${ext}`;
+    const safeName = `receipt_${Date.now()}_${crypto19.randomBytes(4).toString("hex")}.${ext}`;
     const url = await saveUploadedAsset(safeName, "", buffer);
     res.json({
       success: true,
@@ -96094,7 +97918,7 @@ function clearLoginFailures(ip) {
   loginFailuresByIp.delete(ip);
 }
 async function logAudit(actorId, actorName, action, targetType, targetId, details, ipOrReq, executor = db) {
-  const auditId = "aud_" + crypto17.randomBytes(8).toString("hex");
+  const auditId = "aud_" + crypto19.randomBytes(8).toString("hex");
   let cleanIp = "unavailable";
   if (typeof ipOrReq === "object" && ipOrReq !== null && ("headers" in ipOrReq || "ip" in ipOrReq)) {
     cleanIp = extractClientIp(ipOrReq);
@@ -96226,8 +98050,8 @@ app.post("/api/auth/register-otp/send", async (req, res) => {
         return;
       }
     }
-    const otpCode = crypto17.randomInt(1e5, 999999).toString();
-    const id = "otp_" + crypto17.randomBytes(8).toString("hex");
+    const otpCode = crypto19.randomInt(1e5, 999999).toString();
+    const id = "otp_" + crypto19.randomBytes(8).toString("hex");
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const expiresAt = new Date(Date.now() + 10 * 60 * 1e3).toISOString();
     await db.prepare(`
@@ -96324,9 +98148,9 @@ app.post("/api/auth/register-with-otp", async (req, res) => {
       res.status(409).json({ error: "An account with this email address already exists. Please sign in." });
       return;
     }
-    const userId = "usr_" + crypto17.randomBytes(8).toString("hex");
+    const userId = "usr_" + crypto19.randomBytes(8).toString("hex");
     const fullName = `${firstName.trim()} ${lastName.trim()}`;
-    const autoPassword = crypto17.randomBytes(16).toString("hex");
+    const autoPassword = crypto19.randomBytes(16).toString("hex");
     const { hash, salt } = hashPassword(autoPassword);
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const token = createSignedToken({
@@ -96433,8 +98257,8 @@ app.post("/api/auth/login-otp/send", async (req, res) => {
         return;
       }
     }
-    const otpCode = crypto17.randomInt(1e5, 999999).toString();
-    const id = "otp_" + crypto17.randomBytes(8).toString("hex");
+    const otpCode = crypto19.randomInt(1e5, 999999).toString();
+    const id = "otp_" + crypto19.randomBytes(8).toString("hex");
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const expiresAt = new Date(Date.now() + 10 * 60 * 1e3).toISOString();
     await db.prepare(`
@@ -96570,9 +98394,9 @@ app.post("/api/auth/register", async (req, res) => {
       verifiedRiotId = riotCheck.riotId;
       isRiotVerified = riotCheck.verified ? 1 : 0;
     }
-    const userId = "usr_" + crypto17.randomBytes(8).toString("hex");
+    const userId = "usr_" + crypto19.randomBytes(8).toString("hex");
     const { hash, salt } = hashPassword(password);
-    const verificationCode = crypto17.randomInt(1e5, 999999).toString();
+    const verificationCode = crypto19.randomInt(1e5, 999999).toString();
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const cleanAccountNumber = accountNumber ? String(accountNumber).trim() : null;
     const token = createSignedToken({
@@ -96620,7 +98444,7 @@ app.post("/api/auth/register", async (req, res) => {
         INSERT INTO notifications (id, user_id, title, message, type, read, created_at)
         VALUES (?, ?, ?, ?, 'info', 0, ?)
       `).run(
-        "notif_" + crypto17.randomBytes(8).toString("hex"),
+        "notif_" + crypto19.randomBytes(8).toString("hex"),
         userId,
         "Welcome to VIB Digital Services Platform!",
         "Your account has been created. Enjoy verified Valorant VP top-ups, rank journeys, and protected marketplace transactions.",
@@ -96761,7 +98585,7 @@ async function verifyFirebaseIdToken(idToken) {
         const certs = await certsRes.json();
         const cert = certs[header.kid];
         if (cert) {
-          const verifier = crypto17.createVerify("RSA-SHA256");
+          const verifier = crypto19.createVerify("RSA-SHA256");
           verifier.update(`${parts[0]}.${parts[1]}`);
           verifier.end();
           if (verifier.verify(cert, Buffer.from(parts[2], "base64url"))) {
@@ -96852,8 +98676,8 @@ app.post("/api/auth/firebase-login", async (req, res) => {
         }
       }
     } else {
-      userId = "usr_" + crypto17.randomBytes(8).toString("hex");
-      const randomPassword = crypto17.randomBytes(32).toString("hex");
+      userId = "usr_" + crypto19.randomBytes(8).toString("hex");
+      const randomPassword = crypto19.randomBytes(32).toString("hex");
       const { hash, salt } = hashPassword(randomPassword);
       userRow = await db.transaction(async (tx) => {
         await tx.prepare(`
@@ -96957,9 +98781,9 @@ app.post("/api/auth/forgot-password", async (req, res) => {
       res.json({ message: genericMessage });
       return;
     }
-    const resetCode = crypto17.randomInt(1e5, 999999).toString();
+    const resetCode = crypto19.randomInt(1e5, 999999).toString();
     const expiresAt = new Date(Date.now() + 15 * 60 * 1e3).toISOString();
-    const resetTokenHash = crypto17.createHash("sha256").update(resetCode).digest("hex");
+    const resetTokenHash = crypto19.createHash("sha256").update(resetCode).digest("hex");
     await db.prepare("UPDATE users SET reset_token = ?, reset_token_expires_at = ? WHERE id = ?").run(resetTokenHash, expiresAt, user.id);
     const delivery = await sendPasswordRecoveryOtpEmail(normalizedEmail, resetCode);
     if (!delivery.success) {
@@ -96986,9 +98810,9 @@ app.post("/api/auth/reset-password", async (req, res) => {
       return;
     }
     const user = await db.prepare("SELECT id, reset_token, reset_token_expires_at FROM users WHERE email = ?").get(String(email).trim().toLowerCase());
-    const submittedCodeHash = crypto17.createHash("sha256").update(cleanCode).digest("hex");
+    const submittedCodeHash = crypto19.createHash("sha256").update(cleanCode).digest("hex");
     const storedResetHash = typeof user?.reset_token === "string" && /^[a-f0-9]{64}$/i.test(user.reset_token) ? Buffer.from(user.reset_token, "hex") : null;
-    const codeMatches = storedResetHash && crypto17.timingSafeEqual(storedResetHash, Buffer.from(submittedCodeHash, "hex"));
+    const codeMatches = storedResetHash && crypto19.timingSafeEqual(storedResetHash, Buffer.from(submittedCodeHash, "hex"));
     if (!user || !codeMatches || !user.reset_token_expires_at || Date.parse(user.reset_token_expires_at) <= Date.now()) {
       res.status(400).json({ error: "Invalid or expired verification reset code." });
       return;
@@ -97289,8 +99113,8 @@ app.post("/api/user/orders", authenticate, async (req, res) => {
       res.status(400).json({ error: "Valid title and price are required for order creation." });
       return;
     }
-    const orderId = "ord_" + crypto17.randomBytes(6).toString("hex");
-    const txnId = "txn_" + crypto17.randomBytes(6).toString("hex");
+    const orderId = "ord_" + crypto19.randomBytes(6).toString("hex");
+    const txnId = "txn_" + crypto19.randomBytes(6).toString("hex");
     const refNo = "VIB-" + Date.now().toString(36).toUpperCase();
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const baseTimeline = [
@@ -97304,24 +99128,6 @@ app.post("/api/user/orders", authenticate, async (req, res) => {
     const taxAmount = Math.round((finalAmount - subtotal) * 100) / 100;
     const invoiceId = await db.transaction(async (tx) => {
       const orderTimeline = [...baseTimeline];
-      if (targetPkgId) {
-        const reservedCodeRow = await tx.prepare(`
-          SELECT id, code, package_id FROM vp_codes
-          WHERE (package_id = ? OR package_id = ?) AND status = 'available'
-          LIMIT 1
-        `).get(targetPkgId, targetPkgId.replace("vp-", "in-"));
-        if (reservedCodeRow) {
-          orderTimeline.push({
-            status: "AWAITING_PAYMENT",
-            timestamp: now,
-            note: "Genuine Valorant prepaid code reserved from automated vault inventory.",
-            actor: "system"
-          });
-          await tx.prepare(`
-            UPDATE vp_codes SET status = 'reserved', order_id = ? WHERE id = ?
-          `).run(orderId, reservedCodeRow.id);
-        }
-      }
       await tx.prepare(`
         INSERT INTO orders (
           id, user_id, type, title, amount, currency, status, payment_status, fulfillment_status,
@@ -97392,7 +99198,7 @@ app.post("/api/user/orders", authenticate, async (req, res) => {
         INSERT INTO order_messages (id, order_id, sender_id, sender_name, sender_role, message, flagged, created_at)
         VALUES (?, ?, 'system', 'VIB Dispatch System', 'system', ?, 0, ?)
       `).run(
-        "msg_" + crypto17.randomBytes(6).toString("hex"),
+        "msg_" + crypto19.randomBytes(6).toString("hex"),
         orderId,
         `Order room initialized for #${orderId} (${title}). All deliveries, game account credentials, and communications are secured under official VIB middleman escrow. Please keep all communication inside this order room.`,
         now
@@ -97401,7 +99207,7 @@ app.post("/api/user/orders", authenticate, async (req, res) => {
         INSERT INTO notifications (id, user_id, title, message, type, read, created_at)
         VALUES (?, ?, ?, ?, 'order', 0, ?)
       `).run(
-        "notif_" + crypto17.randomBytes(8).toString("hex"),
+        "notif_" + crypto19.randomBytes(8).toString("hex"),
         req.user.id,
         `Order Received: ${title}`,
         `Your order #${orderId} for ${currency} ${amount} is currently awaiting payment verification. Invoice #${generatedInvoiceId} generated.`,
@@ -97540,7 +99346,7 @@ app.post("/api/orders/:id/messages", authenticate, async (req, res) => {
       return;
     }
     const scanResult = !isStaff ? scanMessageForAntiFraud(String(message)) : { flagged: false, reason: null };
-    const msgId = "msg_" + crypto17.randomBytes(6).toString("hex");
+    const msgId = "msg_" + crypto19.randomBytes(6).toString("hex");
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const senderRole = isStaff ? "admin" : req.user.role || "user";
     const senderName = isStaff ? req.user.name ? `${req.user.name} (VIB Support)` : "VIB Support Desk" : req.user.name;
@@ -97647,7 +99453,7 @@ app.post("/api/escrow/tickets", authenticate, async (req, res) => {
     }
     const userId = req.user.id;
     const userName = req.user.name;
-    const ticketId = "escrow_" + crypto17.randomBytes(6).toString("hex");
+    const ticketId = "escrow_" + crypto19.randomBytes(6).toString("hex");
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const subject = `[Escrow Trade] ${normalizedTradeType.toUpperCase()} - ${normalizedItem} (\u20B9${amountValue})`;
     const detailMessage = `Trade Type: ${String(tradeType).toUpperCase()}
@@ -97670,7 +99476,7 @@ Contact: ${normalizedEmail || req.user.email}`;
         INSERT INTO notifications (id, user_id, title, message, type, read, created_at)
         VALUES (?, ?, ?, ?, 'order', 0, ?)
       `).run(
-        "notif_" + crypto17.randomBytes(8).toString("hex"),
+        "notif_" + crypto19.randomBytes(8).toString("hex"),
         userId,
         `Escrow request received: #${ticketId}`,
         "Your escrow request is linked to your support dashboard and is waiting for staff review.",
@@ -97708,7 +99514,7 @@ app.post("/api/user/tickets", authenticate, async (req, res) => {
       res.status(400).json({ error: "Enter a subject (3\u2013200 characters), a message (1\u20134000 characters), valid category, and valid priority." });
       return;
     }
-    const ticketId = "tkt_" + crypto17.randomBytes(6).toString("hex");
+    const ticketId = "tkt_" + crypto19.randomBytes(6).toString("hex");
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const initialMessages = JSON.stringify([
       { sender: "user", senderName: req.user.name, text: messageText, time: now }
@@ -97734,7 +99540,7 @@ app.post("/api/user/tickets", authenticate, async (req, res) => {
             INSERT INTO notifications (id, user_id, title, message, type, read, created_at)
             VALUES (?, ?, ?, ?, 'info', 0, ?)
           `).run(
-            "notif_" + crypto17.randomBytes(8).toString("hex"),
+            "notif_" + crypto19.randomBytes(8).toString("hex"),
             staffUser.id,
             "New customer support ticket",
             `A customer opened ticket #${ticketId}.`,
@@ -97793,7 +99599,7 @@ app.post("/api/user/tickets/:id/reply", authenticate, async (req, res) => {
             INSERT INTO notifications (id, user_id, title, message, type, read, created_at)
             VALUES (?, ?, ?, ?, 'info', 0, ?)
           `).run(
-            "notif_" + crypto17.randomBytes(8).toString("hex"),
+            "notif_" + crypto19.randomBytes(8).toString("hex"),
             staffUser.id,
             "New customer support reply",
             `A customer replied to ticket #${ticket.id}.`,
@@ -98096,9 +99902,9 @@ app.post("/api/admin/staff", authenticate, superAdminOnly, async (req, res) => {
       res.status(409).json({ error: "An account with this email address already exists." });
       return;
     }
-    const salt = crypto17.randomBytes(16).toString("hex");
-    const hash = crypto17.scryptSync(password, salt, 64).toString("hex");
-    const userId = "usr_staff_" + crypto17.randomBytes(6).toString("hex");
+    const salt = crypto19.randomBytes(16).toString("hex");
+    const hash = crypto19.scryptSync(password, salt, 64).toString("hex");
+    const userId = "usr_staff_" + crypto19.randomBytes(6).toString("hex");
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const permsJson = JSON.stringify(Array.isArray(permissions) ? permissions : []);
     await db.transaction(async (tx) => {
@@ -98243,7 +100049,7 @@ var updateOrderStatusHandler = async (req, res) => {
       INSERT INTO notifications (id, user_id, title, message, type, read, created_at)
       VALUES (?, ?, ?, ?, ?, 0, ?)
     `).run(
-      "notif_" + crypto17.randomBytes(8).toString("hex"),
+      "notif_" + crypto19.randomBytes(8).toString("hex"),
       order.user_id,
       `Order #${orderId} Updated`,
       `Status has been updated to ${status.toUpperCase()}. ${finalNote ? `Note: ${finalNote}` : ""}`,
@@ -98326,7 +100132,7 @@ app.put("/api/admin/tickets/:id", authenticate, staffOnly, async (req, res) => {
         INSERT INTO notifications (id, user_id, title, message, type, read, created_at)
         VALUES (?, ?, ?, ?, 'info', 0, ?)
       `).run(
-        "notif_" + crypto17.randomBytes(8).toString("hex"),
+        "notif_" + crypto19.randomBytes(8).toString("hex"),
         ticket.user_id,
         `Support Desk Update: ${ticket.subject}`,
         `Staff response received. Ticket status is now ${newStatus.toUpperCase()}.`,
@@ -98367,7 +100173,7 @@ app.post("/api/admin/announcements", authenticate, staffOnly, async (req, res) =
           await tx.prepare(`
             INSERT INTO notifications (id, user_id, title, message, type, read, created_at)
             VALUES (?, ?, ?, ?, 'info', 0, ?)
-          `).run("notif_" + crypto17.randomBytes(8).toString("hex"), u.id, title, message, now);
+          `).run("notif_" + crypto19.randomBytes(8).toString("hex"), u.id, title, message, now);
         }
         await logAudit(req.user.id, req.user.name, "DISPATCH_ANNOUNCEMENT", "broadcast", targetGroup, { recipientCount: targetUsers.length }, req.ip || "127.0.0.1", tx);
       });
@@ -98579,7 +100385,7 @@ app.post("/api/admin/finance/expenses", authenticate, adminOnly, async (req, res
       res.status(400).json({ error: "Category, description, and amount are required." });
       return;
     }
-    const expId = "exp_" + crypto17.randomBytes(6).toString("hex");
+    const expId = "exp_" + crypto19.randomBytes(6).toString("hex");
     const now = (/* @__PURE__ */ new Date()).toISOString();
     await db.prepare(`
       INSERT INTO expenses (id, category, description, amount, currency, payment_method, reference_no, recorded_by, expense_date, created_at)
@@ -98644,7 +100450,7 @@ app.post("/api/admin/tasks", authenticate, staffOnly, async (req, res) => {
       res.status(400).json({ error: "Title and department are required." });
       return;
     }
-    const taskId = "task_" + crypto17.randomBytes(6).toString("hex");
+    const taskId = "task_" + crypto19.randomBytes(6).toString("hex");
     const now = (/* @__PURE__ */ new Date()).toISOString();
     await db.prepare(`
       INSERT INTO staff_tasks (id, title, description, department, priority, status, assigned_to, created_by, due_date, notes, created_at, updated_at)
@@ -98748,7 +100554,7 @@ app.post("/api/admin/users/:id/crm/notes", authenticate, adminOnly, async (req, 
       res.status(400).json({ error: "Note text cannot be empty." });
       return;
     }
-    const noteId = "crm_note_" + crypto17.randomBytes(6).toString("hex");
+    const noteId = "crm_note_" + crypto19.randomBytes(6).toString("hex");
     const now = (/* @__PURE__ */ new Date()).toISOString();
     await db.prepare(`
       INSERT INTO user_crm_notes (id, user_id, staff_id, staff_name, note, risk_level, created_at)
@@ -98971,40 +100777,10 @@ app.post("/api/orders/:id/payment-evidence", authenticate, async (req, res) => {
     const isRegionalEv = (order.title || "").toLowerCase().includes("php") || (order.title || "").toLowerCase().includes("philippines") || (order.title || "").toLowerCase().includes("malaysia") || (order.title || "").toLowerCase().includes("singapore") || order.type === "regional_vp";
     const isIndianVPEv = (order.type === "vp" || (order.title || "").toLowerCase().includes("vp") || (order.title || "").toLowerCase().includes("valorant points")) && !isRegionalEv;
     const { updatedOrder, codeAssigned } = await db.transaction(async (tx) => {
-      let assigned = null;
-      let newPaymentStatus = "SUBMITTED_FOR_VERIFICATION";
-      let newFulfillmentStatus = order.fulfillment_status || "PENDING";
-      let newOrderStatus = order.status || "processing";
-      if (isIndianVPEv) {
-        let codeRow = await tx.prepare(`
-          SELECT id, code FROM vp_codes WHERE order_id = ? AND status = 'reserved' LIMIT 1
-        `).get(orderId);
-        if (!codeRow) {
-          const pkgId = resolveIndianVPPackageId(order.title, details?.productId || details?.package_id);
-          if (pkgId) {
-            codeRow = await tx.prepare(`
-              SELECT id, code FROM vp_codes
-              WHERE (package_id = ? OR package_id = ?) AND status = 'available'
-              LIMIT 1
-            `).get(pkgId, pkgId.replace("vp-", "in-"));
-          }
-        }
-        if (codeRow) {
-          await tx.prepare(`
-            UPDATE vp_codes SET status = 'issued', order_id = ?, issued_at = ? WHERE id = ?
-          `).run(orderId, now, codeRow.id);
-          assigned = codeRow.code;
-          newPaymentStatus = "PAYMENT_VERIFIED";
-          newFulfillmentStatus = "COMPLETED";
-          newOrderStatus = "completed";
-          timeline.push({
-            status: "COMPLETED",
-            timestamp: now,
-            note: `Automated Indian VP code issued to customer: ${codeRow.code}`,
-            actor: "system"
-          });
-        }
-      }
+      const assigned = null;
+      const newPaymentStatus = "SUBMITTED_FOR_VERIFICATION";
+      const newFulfillmentStatus = order.fulfillment_status || "PENDING";
+      const newOrderStatus = order.status || "processing";
       await tx.prepare(`
         UPDATE orders SET
           payment_status = ?,
@@ -99126,7 +100902,7 @@ app.put("/api/orders/:id/delivery-contact", authenticate, async (req, res) => {
         INSERT INTO order_messages (id, order_id, sender_id, sender_name, sender_role, message, flagged, created_at)
         VALUES (?, ?, 'system', 'VIB Dispatch System', 'system', ?, 0, ?)
       `).run(
-        "msg_" + crypto17.randomBytes(6).toString("hex"),
+        "msg_" + crypto19.randomBytes(6).toString("hex"),
         orderId,
         "Delivery contact details were updated by the customer. Staff can view the current details in the order record for dispatch coordination.",
         now
@@ -99259,7 +101035,7 @@ app.put("/api/admin/orders/:id/verify-payment", authenticate, staffOnly, async (
           INSERT INTO notifications (id, user_id, title, message, type, read, created_at)
           VALUES (?, ?, ?, ?, 'order', 0, ?)
         `).run(
-          "notif_" + crypto17.randomBytes(8).toString("hex"),
+          "notif_" + crypto19.randomBytes(8).toString("hex"),
           order.user_id,
           `Payment Verification Unresolved: #${order.id}`,
           `Your payment verification for order #${order.id} was rejected: ${reason || "Invalid reference"}. Please review your order tracking page.`,
@@ -99379,7 +101155,7 @@ app.put("/api/admin/orders/:id/verify-payment", authenticate, staffOnly, async (
         INSERT INTO notifications (id, user_id, title, message, type, read, created_at)
         VALUES (?, ?, ?, ?, 'order', 0, ?)
       `).run(
-        "notif_" + crypto17.randomBytes(8).toString("hex"),
+        "notif_" + crypto19.randomBytes(8).toString("hex"),
         order.user_id,
         `Payment Approved: #${order.id}`,
         codeAssigned ? `Payment verified! Your VP code for order #${order.id} has been issued and sent to your email.` : `Payment verified! Your order #${order.id} is now being fulfilled by our operations team.`,
@@ -99450,7 +101226,7 @@ app.post("/api/admin/orders/:id/issue-code", authenticate, staffOnly, async (req
       `).run(cleanCode, now, JSON.stringify(timeline), now, orderId);
       await tx.prepare("UPDATE transactions SET status = 'success' WHERE order_id = ?").run(orderId);
       await tx.prepare("UPDATE invoices SET status = 'paid' WHERE order_id = ?").run(orderId);
-      const msgId = "msg_" + crypto17.randomBytes(6).toString("hex");
+      const msgId = "msg_" + crypto19.randomBytes(6).toString("hex");
       await tx.prepare(`
         INSERT INTO order_messages (id, order_id, sender_id, sender_name, sender_role, message, attachment_url, flagged, flag_reason, created_at)
         VALUES (?, ?, ?, ?, 'system', ?, NULL, 0, NULL, ?)
@@ -99611,7 +101387,7 @@ app.post("/api/admin/vp-codes", authenticate, staffOnly, async (req, res) => {
             VALUES (?, ?, ?, 'available', ?, ?)
           `);
           for (const code of newCodes) {
-            const id = "vpc_" + crypto17.randomBytes(8).toString("hex");
+            const id = "vpc_" + crypto19.randomBytes(8).toString("hex");
             await insertStmt.run(id, normalizedPackId, code, batch, now);
           }
         });
@@ -99776,7 +101552,7 @@ app.put("/api/admin/regional-orders/:id/status", authenticate, staffOnly, async 
         INSERT INTO notifications (id, user_id, title, message, type, read, created_at)
         VALUES (?, ?, ?, ?, 'order', 0, ?)
       `).run(
-        "notif_" + crypto17.randomBytes(8).toString("hex"),
+        "notif_" + crypto19.randomBytes(8).toString("hex"),
         order.user_id,
         `Regional order update: #${orderId}`,
         message,
@@ -99921,7 +101697,7 @@ app.post("/api/user/listings", authenticate, async (req, res) => {
       res.status(400).json({ error: "Listing title, price, and competitive rank are mandatory." });
       return;
     }
-    const listingId = "lst_" + crypto17.randomBytes(6).toString("hex");
+    const listingId = "lst_" + crypto19.randomBytes(6).toString("hex");
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const initialStatus = submitForReview || status === "submitted" || status === "pending_review" ? "submitted" : "draft";
     await db.prepare(`
@@ -100089,7 +101865,7 @@ app.post("/api/admin/listings", authenticate, staffOnly, async (req, res) => {
       res.status(400).json({ error: "Title, price in INR, and competitive rank are mandatory fields." });
       return;
     }
-    const listingId = "lst_" + crypto17.randomBytes(6).toString("hex");
+    const listingId = "lst_" + crypto19.randomBytes(6).toString("hex");
     const now = (/* @__PURE__ */ new Date()).toISOString();
     const resolvedSellerName = seller_name && String(seller_name).trim() || req.user?.name || "VIB Official Vault";
     const normalizedGuarantee = guarantee_type === "guaranteed" ? "lifetime_guaranteed" : String(guarantee_type || "escrow_protected").trim();
@@ -100505,6 +102281,20 @@ registerEmiRoutes(app, {
   superAdminOnly,
   sendEmail,
   isEmailConfigured,
+  logAudit
+});
+registerTaxFinanceRoutes(app, {
+  authenticate,
+  staffOnly,
+  adminOnly,
+  superAdminOnly,
+  logAudit
+});
+registerCommunityServiceRoutes(app, {
+  authenticate,
+  staffOnly,
+  adminOnly,
+  superAdminOnly,
   logAudit
 });
 if (!process.env.VERCEL) {

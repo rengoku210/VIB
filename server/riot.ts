@@ -336,13 +336,14 @@ export async function verifyRiotId(rawName: string, rawTag?: string): Promise<Ri
   // 5. No external Riot / Henrik API key configured or upstream unreachable:
   // Only confirm valid Name#Tag syntax; never fabricate a PUUID, level, or persist fake verification.
   return {
-    exists: true,
+    exists: false,
     verified: false,
     syntaxOnly: true,
     gameName,
     tagLine,
     riotId,
     source: 'format_validation',
+    error: 'Live Riot ID verification is unavailable without official API credentials.',
     message: 'Riot ID format valid (live Riot API check unavailable).',
   };
 }

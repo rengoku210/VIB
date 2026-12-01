@@ -41,18 +41,23 @@ export interface VpFlexibleSettings {
   monthlyLateFee: number;
 }
 
+export interface AccountPlanOption {
+  id?: string;
+  name: string;
+  frequency: 'weekly' | 'monthly';
+  installments: number;
+  downPaymentPct?: number;
+  fixedProfit?: number;
+}
+
 export interface AccountSlabConfig {
   id: string;
   name: string;
   minPrice: number;
   maxPrice: number;
-  downPaymentPct: number;
-  fixedProfit: number;
-  options: Array<{
-    name: string;
-    frequency: 'weekly' | 'monthly';
-    installments: number;
-  }>;
+  downPaymentPct?: number;
+  fixedProfit?: number;
+  options: AccountPlanOption[];
 }
 
 export interface AccountFlexibleSettings {
@@ -106,32 +111,43 @@ export const DEFAULT_VP_SETTINGS: VpFlexibleSettings = {
         id: 'vp-in-2050',
         vpAmount: 2050,
         name: '2,050 Valorant Points',
-        priceINR: 2290,
+        priceINR: 2150,
         downPaymentPct: 0,
         downPaymentINR: 0,
-        payAfter15DaysPrice: 2290,
+        payAfter15DaysPrice: 2150,
         plans: [
           {
-            id: 'in-2k-w6',
-            name: '₹395 × 6 Weeks',
+            id: 'in-2k-w10',
+            name: '₹395 × 10 Weeks',
             frequency: 'weekly',
-            duration: 6,
+            duration: 10,
             installmentAmount: 395,
             downPayment: 0,
-            balance: 2370,
-            totalPayable: 2370,
-            description: 'Pay ₹395 every week for 6 weeks.'
+            balance: 3950,
+            totalPayable: 3950,
+            description: 'Pay ₹395 every week for 10 weeks.'
           },
           {
-            id: 'in-2k-m3',
-            name: '₹790 × 3 Months',
+            id: 'in-2k-m6',
+            name: '₹808 × 6 Months',
             frequency: 'monthly',
-            duration: 3,
-            installmentAmount: 790,
+            duration: 6,
+            installmentAmount: 808,
             downPayment: 0,
-            balance: 2370,
-            totalPayable: 2370,
-            description: 'Pay ₹790 every month for 3 months.'
+            balance: 4848,
+            totalPayable: 4848,
+            description: 'Pay ₹808 every month for 6 months.'
+          },
+          {
+            id: 'in-2k-m12',
+            name: '₹571 × 12 Months',
+            frequency: 'monthly',
+            duration: 12,
+            installmentAmount: 571,
+            downPayment: 0,
+            balance: 6852,
+            totalPayable: 6852,
+            description: 'Pay ₹571 every month for 12 months.'
           }
         ]
       },
@@ -139,32 +155,54 @@ export const DEFAULT_VP_SETTINGS: VpFlexibleSettings = {
         id: 'vp-in-5350',
         vpAmount: 5350,
         name: '5,350 Valorant Points',
-        priceINR: 5490,
+        priceINR: 4899,
         downPaymentPct: 0,
         downPaymentINR: 0,
-        payAfter15DaysPrice: 5490,
+        payAfter15DaysPrice: 4899,
         plans: [
           {
-            id: 'in-5k-w12',
-            name: '₹506 × 12 Weeks',
+            id: 'in-5k-w10',
+            name: '₹760 × 10 Weeks',
             frequency: 'weekly',
-            duration: 12,
-            installmentAmount: 506,
+            duration: 10,
+            installmentAmount: 760,
             downPayment: 0,
-            balance: 6072,
-            totalPayable: 6072,
-            description: 'Pay ₹506 every week for 12 weeks.'
+            balance: 7600,
+            totalPayable: 7600,
+            description: 'Pay ₹760 every week for 10 weeks.'
           },
           {
-            id: 'in-5k-m4',
-            name: '₹1,490 × 4 Months',
-            frequency: 'monthly',
-            duration: 4,
-            installmentAmount: 1490,
+            id: 'in-5k-w16',
+            name: '₹506 × 16 Weeks',
+            frequency: 'weekly',
+            duration: 16,
+            installmentAmount: 506,
             downPayment: 0,
-            balance: 5960,
-            totalPayable: 5960,
-            description: 'Pay ₹1,490 every month for 4 months.'
+            balance: 8096,
+            totalPayable: 8096,
+            description: 'Pay ₹506 every week for 16 weeks.'
+          },
+          {
+            id: 'in-5k-m6',
+            name: '₹1,516 × 6 Months',
+            frequency: 'monthly',
+            duration: 6,
+            installmentAmount: 1516,
+            downPayment: 0,
+            balance: 9096,
+            totalPayable: 9096,
+            description: 'Pay ₹1,516 every month for 6 months.'
+          },
+          {
+            id: 'in-5k-m12',
+            name: '₹966 × 12 Months',
+            frequency: 'monthly',
+            duration: 12,
+            installmentAmount: 966,
+            downPayment: 0,
+            balance: 11592,
+            totalPayable: 11592,
+            description: 'Pay ₹966 every month for 12 months.'
           }
         ]
       },
@@ -172,132 +210,55 @@ export const DEFAULT_VP_SETTINGS: VpFlexibleSettings = {
         id: 'vp-in-11000',
         vpAmount: 11000,
         name: '11,000 Valorant Points',
-        priceINR: 8990,
+        priceINR: 9450,
         downPaymentPct: 0,
         downPaymentINR: 0,
         badge: 'MOST POPULAR',
-        payAfter15DaysPrice: 8990,
+        payAfter15DaysPrice: 9450,
         plans: [
           {
-            id: 'in-11k-w12',
-            name: '₹747 × 12 Weeks',
+            id: 'in-11k-w10',
+            name: '₹1,295 × 10 Weeks',
             frequency: 'weekly',
-            duration: 12,
+            duration: 10,
+            installmentAmount: 1295,
+            downPayment: 0,
+            balance: 12950,
+            totalPayable: 12950,
+            description: 'Pay ₹1,295 every week for 10 weeks.'
+          },
+          {
+            id: 'in-11k-w20',
+            name: '₹747 × 20 Weeks',
+            frequency: 'weekly',
+            duration: 20,
             installmentAmount: 747,
             downPayment: 0,
-            balance: 8964,
-            totalPayable: 8964,
-            description: 'Pay ₹747 every week for 12 weeks.'
+            balance: 14940,
+            totalPayable: 14940,
+            description: 'Pay ₹747 every week for 20 weeks.'
           },
           {
-            id: 'in-11k-m4',
-            name: '₹2,190 × 4 Months',
+            id: 'in-11k-m12',
+            name: '₹1,412 × 12 Months',
             frequency: 'monthly',
-            duration: 4,
-            installmentAmount: 2190,
-            downPayment: 0,
-            balance: 8760,
-            totalPayable: 8760,
-            description: 'Pay ₹2,190 every month for 4 months.'
-          }
-        ]
-      },
-      {
-        id: 'vp-in-16500',
-        vpAmount: 16500,
-        name: '16,500 Valorant Points',
-        priceINR: 12490,
-        downPaymentPct: 0,
-        downPaymentINR: 0,
-        payAfter15DaysPrice: 12490,
-        plans: [
-          {
-            id: 'in-16k-w12',
-            name: '₹990 × 12 Weeks',
-            frequency: 'weekly',
             duration: 12,
-            installmentAmount: 990,
+            installmentAmount: 1412,
             downPayment: 0,
-            balance: 11880,
-            totalPayable: 11880,
-            description: 'Pay ₹990 every week for 12 weeks.'
+            balance: 16944,
+            totalPayable: 16944,
+            description: 'Pay ₹1,412 every month for 12 months.'
           },
           {
-            id: 'in-16k-m4',
-            name: '₹2,890 × 4 Months',
+            id: 'in-11k-m24',
+            name: '₹957 × 24 Months',
             frequency: 'monthly',
-            duration: 4,
-            installmentAmount: 2890,
+            duration: 24,
+            installmentAmount: 957,
             downPayment: 0,
-            balance: 11560,
-            totalPayable: 11560,
-            description: 'Pay ₹2,890 every month for 4 months.'
-          }
-        ]
-      },
-      {
-        id: 'vp-in-22000',
-        vpAmount: 22000,
-        name: '22,000 Valorant Points',
-        priceINR: 15990,
-        downPaymentPct: 0,
-        downPaymentINR: 0,
-        payAfter15DaysPrice: 15990,
-        plans: [
-          {
-            id: 'in-22k-w12',
-            name: '₹1,290 × 12 Weeks',
-            frequency: 'weekly',
-            duration: 12,
-            installmentAmount: 1290,
-            downPayment: 0,
-            balance: 15480,
-            totalPayable: 15480,
-            description: 'Pay ₹1,290 every week for 12 weeks.'
-          },
-          {
-            id: 'in-22k-m4',
-            name: '₹3,750 × 4 Months',
-            frequency: 'monthly',
-            duration: 4,
-            installmentAmount: 3750,
-            downPayment: 0,
-            balance: 15000,
-            totalPayable: 15000,
-            description: 'Pay ₹3,750 every month for 4 months.'
-          }
-        ]
-      },
-      {
-        id: 'vp-in-35000',
-        vpAmount: 35000,
-        name: '35,000 Valorant Points',
-        priceINR: 24990,
-        downPaymentPct: 0,
-        downPaymentINR: 0,
-        payAfter15DaysPrice: 24990,
-        plans: [
-          {
-            id: 'in-35k-w14',
-            name: '₹1,869 × 14 Weeks',
-            frequency: 'weekly',
-            duration: 14,
-            installmentAmount: 1869,
-            downPayment: 0,
-            balance: 26166,
-            totalPayable: 26166,
-            description: 'Pay ₹1,869 every week for 14 weeks.'
-          },
-          {
-            id: 'in-35k-m4',
-            name: '₹5,490 × 4 Months',
-            frequency: 'monthly',
-            duration: 4,
-            installmentAmount: 5490,
-            downPayment: 0,
-            balance: 21960,
-            totalPayable: 21960,
-            description: 'Pay ₹5,490 every month for 4 months.'
+            balance: 22968,
+            totalPayable: 22968,
+            description: 'Pay ₹957 every month for 24 months.'
           }
         ]
       }
@@ -307,134 +268,322 @@ export const DEFAULT_VP_SETTINGS: VpFlexibleSettings = {
     enabled: true,
     packages: [
       {
-        id: 'vp-php-5400',
-        vpAmount: 5400,
-        name: '5,400 PHP Region VP',
-        priceINR: 2800,
+        id: 'vp-php-1475',
+        vpAmount: 1475,
+        name: '1,475 Valorant Points',
+        priceINR: 1399,
         downPaymentPct: 0,
         downPaymentINR: 0,
-        payAfter15DaysPrice: 2800,
+        payAfter15DaysPrice: 1399,
         plans: [
           {
-            id: 'php-5k-w8',
-            name: '₱350 × 8 Weeks',
+            id: 'php-1475-w8',
+            name: '₹199 × 8 Weeks',
             frequency: 'weekly',
             duration: 8,
-            installmentAmount: 350,
+            installmentAmount: 199,
             downPayment: 0,
-            balance: 2800,
-            totalPayable: 2800,
-            description: 'Pay ₱350 every week for 8 weeks.'
+            balance: 1592,
+            totalPayable: 1592,
+            description: 'Pay ₹199 every week for 8 weeks.'
           },
           {
-            id: 'php-5k-m4',
-            name: '₱700 × 4 Months',
+            id: 'php-1475-m4',
+            name: '₹499 × 4 Months',
             frequency: 'monthly',
             duration: 4,
-            installmentAmount: 700,
+            installmentAmount: 499,
             downPayment: 0,
-            balance: 2800,
-            totalPayable: 2800,
-            description: 'Pay ₱700 every month for 4 months.'
+            balance: 1996,
+            totalPayable: 1996,
+            description: 'Pay ₹499 every month for 4 months.'
           }
         ]
       },
       {
-        id: 'vp-php-13750',
-        vpAmount: 13750,
-        name: '13,750 PHP Region VP',
-        priceINR: 6200,
+        id: 'vp-php-2050',
+        vpAmount: 2050,
+        name: '2,050 Valorant Points',
+        priceINR: 2099,
         downPaymentPct: 0,
         downPaymentINR: 0,
-        payAfter15DaysPrice: 6200,
+        payAfter15DaysPrice: 2099,
         plans: [
           {
-            id: 'php-13k-w12',
-            name: '₱550 × 12 Weeks',
+            id: 'php-2050-w5',
+            name: '₹510 × 5 Weeks',
             frequency: 'weekly',
-            duration: 12,
-            installmentAmount: 550,
+            duration: 5,
+            installmentAmount: 510,
             downPayment: 0,
-            balance: 6600,
-            totalPayable: 6600,
-            description: 'Pay ₱550 every week for 12 weeks.'
+            balance: 2550,
+            totalPayable: 2550,
+            description: 'Pay ₹510 every week for 5 weeks.'
           },
           {
-            id: 'php-13k-m4',
-            name: '₱1,650 × 4 Months',
+            id: 'php-2050-m4',
+            name: '₹882 × 4 Months',
             frequency: 'monthly',
             duration: 4,
-            installmentAmount: 1650,
+            installmentAmount: 882,
             downPayment: 0,
-            balance: 6600,
-            totalPayable: 6600,
-            description: 'Pay ₱1,650 every month for 4 months.'
+            balance: 3528,
+            totalPayable: 3528,
+            description: 'Pay ₹882 every month for 4 months.'
+          },
+          {
+            id: 'php-2050-m8',
+            name: '₹565 × 8 Months',
+            frequency: 'monthly',
+            duration: 8,
+            installmentAmount: 565,
+            downPayment: 0,
+            balance: 4520,
+            totalPayable: 4520,
+            description: 'Pay ₹565 every month for 8 months.'
           }
         ]
       },
       {
-        id: 'vp-php-20500',
-        vpAmount: 20500,
-        name: '20,500 PHP Region VP',
-        priceINR: 8900,
+        id: 'vp-php-3650',
+        vpAmount: 3650,
+        name: '3,650 Valorant Points',
+        priceINR: 3350,
         downPaymentPct: 0,
         downPaymentINR: 0,
-        payAfter15DaysPrice: 8900,
+        payAfter15DaysPrice: 3350,
         plans: [
           {
-            id: 'php-20k-w12',
-            name: '₱780 × 12 Weeks',
+            id: 'php-3650-w9',
+            name: '₹475 × 9 Weeks',
             frequency: 'weekly',
-            duration: 12,
-            installmentAmount: 780,
+            duration: 9,
+            installmentAmount: 475,
             downPayment: 0,
-            balance: 9360,
-            totalPayable: 9360,
-            description: 'Pay ₱780 every week for 12 weeks.'
+            balance: 4275,
+            totalPayable: 4275,
+            description: 'Pay ₹475 every week for 9 weeks.'
           },
           {
-            id: 'php-20k-m4',
-            name: '₱2,340 × 4 Months',
+            id: 'php-3650-m5',
+            name: '₹959 × 5 Months',
             frequency: 'monthly',
-            duration: 4,
-            installmentAmount: 2340,
+            duration: 5,
+            installmentAmount: 959,
             downPayment: 0,
-            balance: 9360,
-            totalPayable: 9360,
-            description: 'Pay ₱2,340 every month for 4 months.'
+            balance: 4795,
+            totalPayable: 4795,
+            description: 'Pay ₹959 every month for 5 months.'
+          },
+          {
+            id: 'php-3650-m12',
+            name: '₹566 × 12 Months',
+            frequency: 'monthly',
+            duration: 12,
+            installmentAmount: 566,
+            downPayment: 0,
+            balance: 6792,
+            totalPayable: 6792,
+            description: 'Pay ₹566 every month for 12 months.'
           }
         ]
       },
       {
-        id: 'vp-php-28000',
-        vpAmount: 28000,
-        name: '28,000 PHP Region VP',
-        priceINR: 11900,
+        id: 'vp-php-5350',
+        vpAmount: 5350,
+        name: '5,350 Valorant Points',
+        priceINR: 4420,
         downPaymentPct: 0,
         downPaymentINR: 0,
-        payAfter15DaysPrice: 11900,
+        payAfter15DaysPrice: 4420,
         plans: [
           {
-            id: 'php-28k-w12',
-            name: '₱990 × 12 Weeks',
+            id: 'php-5350-w8',
+            name: '₹639 × 8 Weeks',
             frequency: 'weekly',
-            duration: 12,
-            installmentAmount: 990,
+            duration: 8,
+            installmentAmount: 639,
             downPayment: 0,
-            balance: 11880,
-            totalPayable: 11880,
-            description: 'Pay ₱990 every week for 12 weeks.'
+            balance: 5112,
+            totalPayable: 5112,
+            description: 'Pay ₹639 every week for 8 weeks.'
           },
           {
-            id: 'php-28k-m4',
-            name: '₱2,970 × 4 Months',
+            id: 'php-5350-m5',
+            name: '₹1,423 × 5 Months',
             frequency: 'monthly',
-            duration: 4,
-            installmentAmount: 2970,
+            duration: 5,
+            installmentAmount: 1423,
             downPayment: 0,
-            balance: 11880,
-            totalPayable: 11880,
-            description: 'Pay ₱2,970 every month for 4 months.'
+            balance: 7115,
+            totalPayable: 7115,
+            description: 'Pay ₹1,423 every month for 5 months.'
+          },
+          {
+            id: 'php-5350-m12',
+            name: '₹911 × 12 Months',
+            frequency: 'monthly',
+            duration: 12,
+            installmentAmount: 911,
+            downPayment: 0,
+            balance: 10932,
+            totalPayable: 10932,
+            description: 'Pay ₹911 every month for 12 months.'
+          }
+        ]
+      },
+      {
+        id: 'vp-php-8400',
+        vpAmount: 8400,
+        name: '8,400 Valorant Points',
+        priceINR: 7210,
+        downPaymentPct: 0,
+        downPaymentINR: 0,
+        payAfter15DaysPrice: 7210,
+        plans: [
+          {
+            id: 'php-8400-w8',
+            name: '₹1,125 × 8 Weeks',
+            frequency: 'weekly',
+            duration: 8,
+            installmentAmount: 1125,
+            downPayment: 0,
+            balance: 9000,
+            totalPayable: 9000,
+            description: 'Pay ₹1,125 every week for 8 weeks.'
+          },
+          {
+            id: 'php-8400-m6',
+            name: '₹1,834 × 6 Months',
+            frequency: 'monthly',
+            duration: 6,
+            installmentAmount: 1834,
+            downPayment: 0,
+            balance: 11004,
+            totalPayable: 11004,
+            description: 'Pay ₹1,834 every month for 6 months.'
+          },
+          {
+            id: 'php-8400-m12',
+            name: '₹1,083 × 12 Months',
+            frequency: 'monthly',
+            duration: 12,
+            installmentAmount: 1083,
+            downPayment: 0,
+            balance: 12996,
+            totalPayable: 12996,
+            description: 'Pay ₹1,083 every month for 12 months.'
+          }
+        ]
+      },
+      {
+        id: 'vp-php-11000',
+        vpAmount: 11000,
+        name: '11,000 Valorant Points',
+        priceINR: 9440,
+        downPaymentPct: 0,
+        downPaymentINR: 0,
+        badge: 'MOST POPULAR',
+        payAfter15DaysPrice: 9440,
+        plans: [
+          {
+            id: 'php-11000-w8',
+            name: '₹1,318 × 8 Weeks',
+            frequency: 'weekly',
+            duration: 8,
+            installmentAmount: 1318,
+            downPayment: 0,
+            balance: 10544,
+            totalPayable: 10544,
+            description: 'Pay ₹1,318 every week for 8 weeks.'
+          },
+          {
+            id: 'php-11000-m6',
+            name: '₹2,258 × 6 Months',
+            frequency: 'monthly',
+            duration: 6,
+            installmentAmount: 2258,
+            downPayment: 0,
+            balance: 13548,
+            totalPayable: 13548,
+            description: 'Pay ₹2,258 every month for 6 months.'
+          },
+          {
+            id: 'php-11000-m12',
+            name: '₹1,629 × 12 Months',
+            frequency: 'monthly',
+            duration: 12,
+            installmentAmount: 1629,
+            downPayment: 0,
+            balance: 19548,
+            totalPayable: 19548,
+            description: 'Pay ₹1,629 every month for 12 months.'
+          }
+        ]
+      },
+      {
+        id: 'vp-php-22000',
+        vpAmount: 22000,
+        name: '22,000 Valorant Points',
+        priceINR: 18505,
+        downPaymentPct: 0,
+        downPaymentINR: 0,
+        payAfter15DaysPrice: 18505,
+        plans: [
+          {
+            id: 'php-22000-w8',
+            name: '₹2,626 × 8 Weeks',
+            frequency: 'weekly',
+            duration: 8,
+            installmentAmount: 2626,
+            downPayment: 0,
+            balance: 21008,
+            totalPayable: 21008,
+            description: 'Pay ₹2,626 every week for 8 weeks.'
+          },
+          {
+            id: 'php-22000-w16',
+            name: '₹1,563 × 16 Weeks',
+            frequency: 'weekly',
+            duration: 16,
+            installmentAmount: 1563,
+            downPayment: 0,
+            balance: 25008,
+            totalPayable: 25008,
+            description: 'Pay ₹1,563 every week for 16 weeks.'
+          },
+          {
+            id: 'php-22000-m8',
+            name: '₹3,851 × 8 Months',
+            frequency: 'monthly',
+            duration: 8,
+            installmentAmount: 3851,
+            downPayment: 0,
+            balance: 30808,
+            totalPayable: 30808,
+            description: 'Pay ₹3,851 every month for 8 months.'
+          },
+          {
+            id: 'php-22000-m12',
+            name: '₹2,018 × 12 Months',
+            frequency: 'monthly',
+            duration: 12,
+            installmentAmount: 2018,
+            downPayment: 0,
+            balance: 24216,
+            totalPayable: 24216,
+            description: 'Pay ₹2,018 every month for 12 months.'
+          },
+          {
+            id: 'php-22000-m22',
+            name: '₹1,864 × 22 Months',
+            frequency: 'monthly',
+            duration: 22,
+            installmentAmount: 1864,
+            downPayment: 0,
+            balance: 41008,
+            totalPayable: 41008,
+            description: 'Pay ₹1,864 every month for 22 months.'
           }
         ]
       }
@@ -451,53 +600,120 @@ export const DEFAULT_ACCOUNT_SETTINGS: AccountFlexibleSettings = {
   slabs: [
     {
       id: 'slab-1',
-      name: 'Entry Tier (₹1,500 – ₹5,000)',
-      minPrice: 1500,
+      name: 'Slab 1 (Up to ₹5,000)',
+      minPrice: 0,
       maxPrice: 5000,
-      downPaymentPct: 30,
-      fixedProfit: 450,
+      downPaymentPct: 40,
+      fixedProfit: 300,
       options: [
-        { name: '4 Weeks (Weekly)', frequency: 'weekly', installments: 4 },
-        { name: '2 Months (Monthly)', frequency: 'monthly', installments: 2 }
+        { name: '6 Weeks (Weekly)', frequency: 'weekly', installments: 6, downPaymentPct: 40, fixedProfit: 300 },
+        { name: '8 Weeks (Weekly)', frequency: 'weekly', installments: 8, downPaymentPct: 30, fixedProfit: 1000 },
+        { name: '4 Months (Monthly)', frequency: 'monthly', installments: 4, downPaymentPct: 40, fixedProfit: 2000 },
+        { name: '8 Months (Monthly)', frequency: 'monthly', installments: 8, downPaymentPct: 30, fixedProfit: 4000 },
+        { name: '12 Months (Monthly)', frequency: 'monthly', installments: 12, downPaymentPct: 20, fixedProfit: 6000 },
+        { name: '16 Months (Monthly)', frequency: 'monthly', installments: 16, downPaymentPct: 10, fixedProfit: 8000 }
       ]
     },
     {
       id: 'slab-2',
-      name: 'Mid Tier (₹5,001 – ₹12,000)',
+      name: 'Slab 2 (₹5,001 to ₹10,000)',
       minPrice: 5001,
-      maxPrice: 12000,
-      downPaymentPct: 30,
-      fixedProfit: 950,
+      maxPrice: 10000,
+      downPaymentPct: 40,
+      fixedProfit: 500,
       options: [
-        { name: '6 Weeks (Weekly)', frequency: 'weekly', installments: 6 },
-        { name: '8 Weeks (Weekly)', frequency: 'weekly', installments: 8 },
-        { name: '3 Months (Monthly)', frequency: 'monthly', installments: 3 }
+        { name: '6 Weeks (Weekly)', frequency: 'weekly', installments: 6, downPaymentPct: 40, fixedProfit: 500 },
+        { name: '8 Weeks (Weekly)', frequency: 'weekly', installments: 8, downPaymentPct: 30, fixedProfit: 1500 },
+        { name: '4 Months (Monthly)', frequency: 'monthly', installments: 4, downPaymentPct: 40, fixedProfit: 3000 },
+        { name: '8 Months (Monthly)', frequency: 'monthly', installments: 8, downPaymentPct: 30, fixedProfit: 6000 },
+        { name: '12 Months (Monthly)', frequency: 'monthly', installments: 12, downPaymentPct: 20, fixedProfit: 9000 },
+        { name: '16 Months (Monthly)', frequency: 'monthly', installments: 16, downPaymentPct: 10, fixedProfit: 13000 }
       ]
     },
     {
       id: 'slab-3',
-      name: 'High Tier (₹12,001 – ₹25,000)',
-      minPrice: 12001,
-      maxPrice: 25000,
-      downPaymentPct: 35,
-      fixedProfit: 1850,
+      name: 'Slab 3 (₹10,001 to ₹20,000)',
+      minPrice: 10001,
+      maxPrice: 20000,
+      downPaymentPct: 40,
+      fixedProfit: 500,
       options: [
-        { name: '8 Weeks (Weekly)', frequency: 'weekly', installments: 8 },
-        { name: '3 Months (Monthly)', frequency: 'monthly', installments: 3 },
-        { name: '4 Months (Monthly)', frequency: 'monthly', installments: 4 }
+        { name: '6 Weeks (Weekly)', frequency: 'weekly', installments: 6, downPaymentPct: 40, fixedProfit: 500 },
+        { name: '8 Weeks (Weekly)', frequency: 'weekly', installments: 8, downPaymentPct: 30, fixedProfit: 1000 },
+        { name: '12 Weeks (Weekly)', frequency: 'weekly', installments: 12, downPaymentPct: 20, fixedProfit: 3000 },
+        { name: '6 Months (Monthly)', frequency: 'monthly', installments: 6, downPaymentPct: 40, fixedProfit: 5000 },
+        { name: '9 Months (Monthly)', frequency: 'monthly', installments: 9, downPaymentPct: 30, fixedProfit: 7000 },
+        { name: '12 Months (Monthly)', frequency: 'monthly', installments: 12, downPaymentPct: 20, fixedProfit: 9000 },
+        { name: '16 Months (Monthly)', frequency: 'monthly', installments: 16, downPaymentPct: 10, fixedProfit: 12000 }
       ]
     },
     {
       id: 'slab-4',
-      name: 'Elite Tier (₹25,001+)',
-      minPrice: 25001,
-      maxPrice: 999999,
-      downPaymentPct: 40,
-      fixedProfit: 2800,
+      name: 'Slab 4 (₹20,001 to ₹30,000)',
+      minPrice: 20001,
+      maxPrice: 30000,
+      downPaymentPct: 30,
+      fixedProfit: 1000,
       options: [
-        { name: '3 Months (Monthly)', frequency: 'monthly', installments: 3 },
-        { name: '4 Months (Monthly)', frequency: 'monthly', installments: 4 },
-        { name: '6 Months (Monthly)', frequency: 'monthly', installments: 6 }
+        { name: '8 Weeks (Weekly)', frequency: 'weekly', installments: 8, downPaymentPct: 30, fixedProfit: 1000 },
+        { name: '12 Weeks (Weekly)', frequency: 'weekly', installments: 12, downPaymentPct: 20, fixedProfit: 2000 },
+        { name: '16 Weeks (Weekly)', frequency: 'weekly', installments: 16, downPaymentPct: 10, fixedProfit: 3500 },
+        { name: '8 Months (Monthly)', frequency: 'monthly', installments: 8, downPaymentPct: 30, fixedProfit: 5000 },
+        { name: '12 Months (Monthly)', frequency: 'monthly', installments: 12, downPaymentPct: 20, fixedProfit: 10000 },
+        { name: '16 Months (Monthly)', frequency: 'monthly', installments: 16, downPaymentPct: 10, fixedProfit: 14000 },
+        { name: '19 Months (Monthly)', frequency: 'monthly', installments: 19, downPaymentPct: 10, fixedProfit: 16000 }
+      ]
+    },
+    {
+      id: 'slab-5',
+      name: 'Slab 5 (₹30,001 to ₹40,000)',
+      minPrice: 30001,
+      maxPrice: 40000,
+      downPaymentPct: 20,
+      fixedProfit: 500,
+      options: [
+        { name: '10 Weeks (Weekly)', frequency: 'weekly', installments: 10, downPaymentPct: 20, fixedProfit: 500 },
+        { name: '12 Weeks (Weekly)', frequency: 'weekly', installments: 12, downPaymentPct: 20, fixedProfit: 2000 },
+        { name: '16 Weeks (Weekly)', frequency: 'weekly', installments: 16, downPaymentPct: 10, fixedProfit: 3000 },
+        { name: '8 Months (Monthly)', frequency: 'monthly', installments: 8, downPaymentPct: 20, fixedProfit: 5000 },
+        { name: '12 Months (Monthly)', frequency: 'monthly', installments: 12, downPaymentPct: 20, fixedProfit: 10000 },
+        { name: '16 Months (Monthly)', frequency: 'monthly', installments: 16, downPaymentPct: 10, fixedProfit: 14000 },
+        { name: '19 Months (Monthly)', frequency: 'monthly', installments: 19, downPaymentPct: 10, fixedProfit: 17000 }
+      ]
+    },
+    {
+      id: 'slab-6',
+      name: 'Slab 6 (₹40,001 to ₹50,000)',
+      minPrice: 40001,
+      maxPrice: 50000,
+      downPaymentPct: 20,
+      fixedProfit: 3000,
+      options: [
+        { name: '12 Weeks (Weekly)', frequency: 'weekly', installments: 12, downPaymentPct: 20, fixedProfit: 3000 },
+        { name: '16 Weeks (Weekly)', frequency: 'weekly', installments: 16, downPaymentPct: 10, fixedProfit: 4000 },
+        { name: '20 Weeks (Weekly)', frequency: 'weekly', installments: 20, downPaymentPct: 5, fixedProfit: 5000 },
+        { name: '8 Months (Monthly)', frequency: 'monthly', installments: 8, downPaymentPct: 20, fixedProfit: 6000 },
+        { name: '12 Months (Monthly)', frequency: 'monthly', installments: 12, downPaymentPct: 20, fixedProfit: 12000 },
+        { name: '14 Months (Monthly)', frequency: 'monthly', installments: 14, downPaymentPct: 10, fixedProfit: 14000 },
+        { name: '19 Months (Monthly)', frequency: 'monthly', installments: 19, downPaymentPct: 10, fixedProfit: 19000 }
+      ]
+    },
+    {
+      id: 'slab-7',
+      name: 'Slab 7 (Above ₹50,000)',
+      minPrice: 50001,
+      maxPrice: 9999999,
+      downPaymentPct: 20,
+      fixedProfit: 4000,
+      options: [
+        { name: '16 Weeks (Weekly)', frequency: 'weekly', installments: 16, downPaymentPct: 20, fixedProfit: 4000 },
+        { name: '22 Weeks (Weekly)', frequency: 'weekly', installments: 22, downPaymentPct: 20, fixedProfit: 6000 },
+        { name: '28 Weeks (Weekly)', frequency: 'weekly', installments: 28, downPaymentPct: 10, fixedProfit: 7000 },
+        { name: '8 Months (Monthly)', frequency: 'monthly', installments: 8, downPaymentPct: 20, fixedProfit: 8000 },
+        { name: '10 Months (Monthly)', frequency: 'monthly', installments: 10, downPaymentPct: 20, fixedProfit: 10000 },
+        { name: '14 Months (Monthly)', frequency: 'monthly', installments: 14, downPaymentPct: 10, fixedProfit: 14000 },
+        { name: '18 Months (Monthly)', frequency: 'monthly', installments: 18, downPaymentPct: 10, fixedProfit: 18000 },
+        { name: '24 Months (Monthly)', frequency: 'monthly', installments: 24, downPaymentPct: 5, fixedProfit: 24000 }
       ]
     }
   ],
@@ -559,7 +775,12 @@ export async function getAccountFlexibleSettings(): Promise<AccountFlexibleSetti
   try {
     const row = await db.prepare('SELECT settings_json FROM emi_settings WHERE category = ?').get('account') as any;
     if (row?.settings_json) {
-      return JSON.parse(row.settings_json);
+      const parsed = JSON.parse(row.settings_json);
+      if (Array.isArray(parsed.slabs) && parsed.slabs.length >= 7) {
+        return parsed;
+      }
+      parsed.slabs = DEFAULT_ACCOUNT_SETTINGS.slabs;
+      return parsed;
     }
     // Seed
     const now = new Date().toISOString();
@@ -619,27 +840,30 @@ export interface CalculatedAccountPlan {
 
 export async function calculateAccountPlans(priceINR: number): Promise<CalculatedAccountPlan[]> {
   const cfg = await getAccountFlexibleSettings();
-  if (!cfg.enabled || priceINR < cfg.minAmount) return [];
+  if (!cfg.enabled || priceINR < (cfg.minAmount ?? 0)) return [];
 
   const slab = cfg.slabs.find((s) => priceINR >= s.minPrice && priceINR <= s.maxPrice) || cfg.slabs[cfg.slabs.length - 1];
   if (!slab) return [];
 
-  const downPaymentAmount = Math.round(priceINR * (slab.downPaymentPct / 100));
-  const principalBalance = priceINR - downPaymentAmount;
-  const totalPayable = principalBalance + slab.fixedProfit;
-
   return slab.options.map((opt, idx) => {
-    const installmentAmount = Math.round(totalPayable / opt.installments);
+    const dpPct = opt.downPaymentPct ?? slab.downPaymentPct ?? 30;
+    const profit = opt.fixedProfit ?? slab.fixedProfit ?? 1000;
+    const downPaymentAmount = Math.round(priceINR * (dpPct / 100));
+    const principalBalance = priceINR - downPaymentAmount;
+    const totalRemainingPayable = principalBalance + profit;
+    const totalPayable = downPaymentAmount + totalRemainingPayable;
+    const installmentAmount = Math.round(totalRemainingPayable / opt.installments);
+
     return {
       id: `acc-plan-${opt.frequency}-${opt.installments}-${idx}`,
       name: opt.name,
       frequency: opt.frequency,
       installments: opt.installments,
       serviceCost: priceINR,
-      downPaymentPct: slab.downPaymentPct,
+      downPaymentPct: dpPct,
       downPaymentAmount,
       principalBalance,
-      fixedProfit: slab.fixedProfit,
+      fixedProfit: profit,
       totalPayable,
       installmentAmount,
       slabName: slab.name

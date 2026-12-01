@@ -106,23 +106,29 @@ export const ClientCoachingPage: React.FC<ClientCoachingPageProps> = ({
     <div className="w-full bg-[#05040a] text-white selection:bg-purple-600 selection:text-white space-y-6 sm:space-y-8 pb-20 font-sans">
       {/* 1. HERO HEADER: Seamless Rounded Card matching Reference 4 */}
       <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-3 sm:pt-4 w-full">
-        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden min-h-[280px] sm:min-h-[320px] lg:min-h-[360px] flex items-center justify-end bg-[#070510] border border-purple-500/25 shadow-2xl">
+        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden min-h-[340px] sm:min-h-[380px] lg:min-h-[420px] flex items-center justify-end bg-[#070510] border border-purple-500/25 shadow-2xl">
           {/* Full-bleed reference background properly fitted - natural orientation */}
           <img
             src="/assets/reference_parts/part_21.png"
             alt="VIB Coaching Program"
-            className="absolute inset-0 w-full h-full object-cover object-left pointer-events-none select-none z-0 opacity-75 sm:opacity-85"
+            className="absolute inset-0 w-full h-full object-cover object-[center_top] sm:object-[left_bottom] pointer-events-none select-none z-0 opacity-85 sm:opacity-95"
           />
           {/* Seamless gradient filters - perfectly fitted with zero cutoff across all viewports */}
-          <div className="absolute inset-0 bg-[#070510]/80 lg:bg-transparent z-[1]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#070510] via-[#070510]/70 to-[#070510]/30 lg:bg-gradient-to-l lg:from-[#070510] lg:via-[#070510]/95 lg:to-transparent z-[1]" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070510]/50 via-transparent to-transparent z-[1]" />
+          {/* Mobile & Tablet (<1024px): Smooth vertical fade preserving top artwork */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#070510] from-40% via-[#070510]/80 via-65% to-[#070510]/20 lg:hidden z-[1]" />
+
+          {/* Desktop (>=1024px): Smooth horizontal directional fade from right to left */}
+          <div className="hidden lg:block absolute inset-0 bg-gradient-to-l from-[#070510] from-35% via-[#070510]/80 via-60% to-transparent z-[1]" />
+
+          {/* Edge vignette & bottom dissolve eliminating any cut-off lines */}
+          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#070510]/60 to-transparent z-[1]" />
+          <div className="absolute inset-x-0 bottom-0 h-16 sm:h-20 bg-gradient-to-t from-[#070510] to-transparent z-[1]" />
 
           {/* Atmospheric Glow */}
           <div className="absolute -top-10 right-1/4 w-[350px] h-[200px] bg-purple-600/20 rounded-full blur-[90px] pointer-events-none z-[1]" />
 
           {/* Foreground content: Breadcrumbs, Title, Subtitle, Badges & CTA */}
-          <div className="relative z-10 p-6 sm:p-8 lg:p-10 w-full lg:max-w-2xl space-y-4">
+          <div className="relative z-10 p-6 sm:p-8 lg:p-10 w-full lg:max-w-3xl space-y-4">
             <div className="flex items-center gap-2 text-xs text-gray-400 font-mono">
               <button
                 onClick={() => onNavigate('home')}

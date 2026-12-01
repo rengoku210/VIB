@@ -902,6 +902,221 @@ const CORE_SCHEMA_SQL = `
     updated_at TEXT NOT NULL,
     updated_by TEXT
   );
+
+  CREATE TABLE IF NOT EXISTS tax_income (
+    id TEXT PRIMARY KEY,
+    transaction_id TEXT,
+    date TEXT NOT NULL,
+    client_name TEXT NOT NULL,
+    client_email TEXT,
+    client_phone TEXT,
+    service_category TEXT NOT NULL,
+    gross_amount REAL NOT NULL,
+    tax_rate REAL DEFAULT 0,
+    tax_amount REAL DEFAULT 0,
+    net_amount REAL NOT NULL,
+    payment_mode TEXT NOT NULL DEFAULT 'UPI',
+    reference_no TEXT,
+    bank_account_id TEXT,
+    invoice_id TEXT,
+    notes TEXT,
+    created_at TEXT NOT NULL,
+    created_by TEXT
+  );
+  CREATE INDEX IF NOT EXISTS idx_tax_inc_date ON tax_income(date);
+
+  CREATE TABLE IF NOT EXISTS tax_expenses (
+    id TEXT PRIMARY KEY,
+    expense_id TEXT,
+    date TEXT NOT NULL,
+    vendor_name TEXT NOT NULL,
+    category TEXT NOT NULL,
+    subcategory TEXT,
+    payment_mode TEXT NOT NULL DEFAULT 'Bank Transfer',
+    reference_no TEXT,
+    gross_amount REAL NOT NULL,
+    tax_rate REAL DEFAULT 0,
+    tax_amount REAL DEFAULT 0,
+    net_amount REAL NOT NULL,
+    bank_account_id TEXT,
+    invoice_receipt_url TEXT,
+    notes TEXT,
+    is_recurring INTEGER DEFAULT 0,
+    created_at TEXT NOT NULL,
+    created_by TEXT
+  );
+  CREATE INDEX IF NOT EXISTS idx_tax_exp_date ON tax_expenses(date);
+
+  CREATE TABLE IF NOT EXISTS tax_refunds (
+    id TEXT PRIMARY KEY,
+    refund_id TEXT,
+    original_income_id TEXT,
+    original_invoice_id TEXT,
+    client_name TEXT NOT NULL,
+    refund_date TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    original_amount REAL NOT NULL,
+    refund_amount REAL NOT NULL,
+    tax_adjustment_amount REAL DEFAULT 0,
+    net_refund_deduction REAL NOT NULL,
+    refund_mode TEXT NOT NULL DEFAULT 'UPI',
+    bank_transaction_ref TEXT,
+    bank_account_id TEXT,
+    status TEXT NOT NULL DEFAULT 'COMPLETED',
+    created_at TEXT NOT NULL,
+    created_by TEXT
+  );
+  CREATE INDEX IF NOT EXISTS idx_tax_ref_date ON tax_refunds(refund_date);
+
+  CREATE TABLE IF NOT EXISTS bank_accounts (
+    id TEXT PRIMARY KEY,
+    bank_name TEXT NOT NULL,
+    account_number TEXT NOT NULL,
+    ifsc_code TEXT NOT NULL,
+    branch TEXT,
+    account_type TEXT DEFAULT 'CURRENT',
+    opening_balance REAL DEFAULT 0,
+    current_balance REAL DEFAULT 0,
+    currency TEXT DEFAULT 'INR',
+    is_primary INTEGER DEFAULT 0,
+    is_active INTEGER DEFAULT 1,
+    created_at TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS bank_transactions (
+    id TEXT PRIMARY KEY,
+    bank_account_id TEXT NOT NULL,
+    transaction_date TEXT NOT NULL,
+    value_date TEXT,
+    type TEXT NOT NULL,
+    amount REAL NOT NULL,
+    balance_after REAL,
+    party_name TEXT,
+    reference_no TEXT,
+    linked_income_id TEXT,
+    linked_expense_id TEXT,
+    linked_refund_id TEXT,
+    description TEXT,
+    status TEXT DEFAULT 'CLEARED',
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_bank_tx_date ON bank_transactions(transaction_date);
+
+  CREATE TABLE IF NOT EXISTS tax_settings (
+    id TEXT PRIMARY KEY,
+    business_name TEXT NOT NULL DEFAULT 'VIB Digital Services',
+    legal_entity TEXT NOT NULL DEFAULT 'Sole Proprietorship',
+    gstin TEXT,
+    pan TEXT,
+    state TEXT DEFAULT 'Assam',
+    state_code TEXT DEFAULT '18',
+    registered_address TEXT,
+    default_currency TEXT DEFAULT 'INR',
+    fiscal_year_start TEXT DEFAULT '04-01',
+    bank_details_json TEXT DEFAULT '{}',
+    invoice_prefix TEXT DEFAULT 'VIB-INV-',
+    next_invoice_number INTEGER DEFAULT 1001,
+    tax_rules_json TEXT DEFAULT '{}',
+    updated_at TEXT NOT NULL,
+    updated_by TEXT
+  );
+
+  CREATE TABLE IF NOT EXISTS invoice_templates (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    template_type TEXT DEFAULT 'standard',
+    header_logo_url TEXT,
+    show_tax_breakdown INTEGER DEFAULT 1,
+    show_hsn_sac INTEGER DEFAULT 1,
+    payment_terms_text TEXT,
+    declaration_text TEXT,
+    authorized_signatory_title TEXT DEFAULT 'Authorized Signatory',
+    signature_image_url TEXT,
+    primary_color TEXT DEFAULT '#7c3aed',
+    font_family TEXT DEFAULT 'Inter',
+    is_default INTEGER DEFAULT 0,
+    created_at TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS customer_reviews (
+    id TEXT PRIMARY KEY,
+    order_id TEXT,
+    service_type TEXT NOT NULL,
+    rating INTEGER NOT NULL DEFAULT 5,
+    review_text TEXT NOT NULL,
+    reviewer_name TEXT NOT NULL,
+    reviewer_phone_masked TEXT,
+    reviewer_ign TEXT,
+    screenshot_url TEXT,
+    is_verified INTEGER DEFAULT 1,
+    is_approved INTEGER DEFAULT 1,
+    admin_notes TEXT,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_reviews_app ON customer_reviews(is_approved);
+
+  CREATE TABLE IF NOT EXISTS customer_demands (
+    id TEXT PRIMARY KEY,
+    user_id TEXT,
+    contact_name TEXT NOT NULL,
+    contact_whatsapp TEXT NOT NULL,
+    contact_email TEXT,
+    target_rank TEXT,
+    desired_skins TEXT,
+    budget_inr REAL,
+    tier TEXT NOT NULL DEFAULT 'standard',
+    advance_amount_paid REAL DEFAULT 0,
+    payment_reference TEXT,
+    screenshot_url TEXT,
+    status TEXT NOT NULL DEFAULT 'pending',
+    admin_notes TEXT,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_demands_status ON customer_demands(status);
+
+  CREATE TABLE IF NOT EXISTS trading_club_members (
+    id TEXT PRIMARY KEY,
+    user_id TEXT,
+    tag_name TEXT NOT NULL UNIQUE,
+    display_name TEXT NOT NULL,
+    phone_number TEXT NOT NULL,
+    discord_id TEXT,
+    membership_status TEXT NOT NULL DEFAULT 'active',
+    membership_fee_paid REAL DEFAULT 199,
+    payment_ref TEXT,
+    joined_at TEXT NOT NULL,
+    expires_at TEXT
+  );
+
+  CREATE TABLE IF NOT EXISTS trading_club_messages (
+    id TEXT PRIMARY KEY,
+    member_id TEXT,
+    tag_name TEXT NOT NULL,
+    display_name TEXT,
+    content TEXT NOT NULL,
+    image_url TEXT,
+    message_type TEXT NOT NULL DEFAULT 'chat',
+    trade_details_json TEXT,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_club_msg_time ON trading_club_messages(created_at);
+
+  CREATE TABLE IF NOT EXISTS referrals (
+    id TEXT PRIMARY KEY,
+    user_id TEXT,
+    referral_code TEXT NOT NULL UNIQUE,
+    referrer_name TEXT NOT NULL,
+    referrer_phone TEXT NOT NULL,
+    referrer_upi TEXT,
+    role_type TEXT DEFAULT 'affiliate',
+    total_sales_count INTEGER DEFAULT 0,
+    total_sales_inr REAL DEFAULT 0,
+    total_earnings_inr REAL DEFAULT 0,
+    paid_earnings_inr REAL DEFAULT 0,
+    pending_earnings_inr REAL DEFAULT 0,
+    status TEXT DEFAULT 'active',
+    created_at TEXT NOT NULL
+  );
 `;
 
 const COLUMN_MIGRATIONS: Array<[string, string, string]> = [
@@ -1026,6 +1241,15 @@ const COLUMN_MIGRATIONS: Array<[string, string, string]> = [
   ['auction_deposits', 'verified_by', 'TEXT'],
   ['auction_deposits', 'verified_at', 'TEXT'],
   ['auction_deposits', 'submitted_at', 'TEXT'],
+  ['invoices', 'invoice_number', 'TEXT'],
+  ['invoices', 'invoice_type', "TEXT DEFAULT 'tax_invoice'"],
+  ['invoices', 'hsn_sac', 'TEXT'],
+  ['invoices', 'tax_rate', 'REAL DEFAULT 0'],
+  ['invoices', 'cgst_amount', 'REAL DEFAULT 0'],
+  ['invoices', 'sgst_amount', 'REAL DEFAULT 0'],
+  ['invoices', 'igst_amount', 'REAL DEFAULT 0'],
+  ['invoices', 'template_id', 'TEXT'],
+  ['invoices', 'terms_text', 'TEXT'],
 ];
 
 const BOOTSTRAP_TABLE_ORDER = [
@@ -1043,12 +1267,24 @@ const BOOTSTRAP_TABLE_ORDER = [
   'legal_policies',
   'legal_policy_versions',
   'emi_settings',
+  'tax_settings',
+  'invoice_templates',
+  'bank_accounts',
   'staff_permissions',
   'riot_accounts',
   'orders',
   'transactions',
   'order_messages',
   'invoices',
+  'tax_income',
+  'tax_expenses',
+  'tax_refunds',
+  'bank_transactions',
+  'customer_reviews',
+  'customer_demands',
+  'trading_club_members',
+  'trading_club_messages',
+  'referrals',
   'notifications',
   'audit_logs',
   'support_tickets',
@@ -1477,6 +1713,13 @@ async function seedDatabaseInternal() {
 
     const adminPass = hashPassword('AdminPassword@123');
     const adminId = 'usr_superadmin_01';
+    const modPass = hashPassword('Moderator@123');
+    const modId = 'usr_admin_02';
+    const sellerPass = hashPassword('SellerPassword@123');
+    const sellerId = 'usr_seller_03';
+    const userPass = hashPassword('CustomerPassword@123');
+    const userId = 'usr_customer_04';
+
     await db.batch([
       {
         sql: `
@@ -1511,6 +1754,225 @@ async function seedDatabaseInternal() {
           0.0,
           'verified',
           0,
+          now,
+        ],
+      },
+      {
+        sql: `
+          INSERT INTO users (id, email, password_hash, salt, name, phone, riot_id, role, status, email_verified, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          modId,
+          'moderator@vib.gg',
+          modPass.hash,
+          modPass.salt,
+          'VIB Operations Moderator',
+          '+91 91818 01767',
+          'VIB_Officer#9999',
+          'moderator',
+          'active',
+          1,
+          now,
+          now,
+        ],
+      },
+      {
+        sql: `
+          INSERT INTO profiles (user_id, bio, avatar, discord_tag, wallet_balance, kyc_status, total_orders, created_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          modId,
+          'Escrow Officer & Customer Care Lead.',
+          null,
+          'VIB_Escrow#7777',
+          5000.0,
+          'verified',
+          0,
+          now,
+        ],
+      },
+      {
+        sql: `
+          INSERT INTO users (id, email, password_hash, salt, name, phone, riot_id, role, status, email_verified, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          sellerId,
+          'seller@vib.gg',
+          sellerPass.hash,
+          sellerPass.salt,
+          'Radiant Market Seller',
+          '+91 98765 43210',
+          'RadiantSeller#PRO',
+          'seller',
+          'active',
+          1,
+          now,
+          now,
+        ],
+      },
+      {
+        sql: `
+          INSERT INTO profiles (user_id, bio, avatar, discord_tag, wallet_balance, kyc_status, total_orders, created_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          sellerId,
+          'Top rated digital profile provider and high-tier account collector.',
+          null,
+          'RadiantSeller#1337',
+          18450.0,
+          'verified',
+          0,
+          now,
+        ],
+      },
+      {
+        sql: `
+          INSERT INTO users (id, email, password_hash, salt, name, phone, riot_id, role, status, email_verified, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          userId,
+          'customer@vib.gg',
+          userPass.hash,
+          userPass.salt,
+          'Alex Mercer',
+          '+91 91234 56789',
+          'AlexMercer#VAL',
+          'user',
+          'active',
+          1,
+          now,
+          now,
+        ],
+      },
+      {
+        sql: `
+          INSERT INTO profiles (user_id, bio, avatar, discord_tag, wallet_balance, kyc_status, total_orders, created_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          userId,
+          'Ascendant 2 player, aiming for Immortal rank this season.',
+          null,
+          'AlexM#1234',
+          1200.0,
+          'verified',
+          2,
+          now,
+        ],
+      },
+      {
+        sql: `
+          INSERT INTO orders (id, user_id, type, title, amount, currency, status, payment_status, fulfillment_status, payment_method, details_json, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          'ord_1001',
+          userId,
+          'vp',
+          '5,350 VP Indian Region Pack',
+          4499,
+          'INR',
+          'completed',
+          'PAYMENT_VERIFIED',
+          'COMPLETED',
+          'UPI / PhonePe',
+          JSON.stringify({ riotId: 'AlexMercer#VAL', deliveryTime: 'Instant (14 mins)' }),
+          now,
+          now,
+        ],
+      },
+      {
+        sql: `
+          INSERT INTO transactions (id, user_id, order_id, type, amount, currency, status, reference_no, created_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          'txn_1001',
+          userId,
+          'ord_1001',
+          'payment',
+          4499,
+          'INR',
+          'success',
+          'VIB-UPI-20261013-0941',
+          now,
+        ],
+      },
+      {
+        sql: `
+          INSERT INTO invoices (
+            id, order_id, customer_id, customer_name, customer_email, customer_phone, billing_address,
+            seller_name, product_name, description, quantity, unit_price, subtotal, platform_fee,
+            tax_amount, discount_amount, final_total, currency, status, payment_method, payment_reference,
+            invoice_date, created_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          'VIB-INV-0001',
+          'ord_1001',
+          userId,
+          'Alex Mercer',
+          'customer@vib.gg',
+          '+91 91234 56789',
+          'Bangalore, Karnataka, India',
+          'VIB Official Store',
+          '5,350 VP Indian Region Pack',
+          'Indian Region Valorant Points Top-Up via Riot direct gateway.',
+          1,
+          4499.0,
+          4499.0,
+          0,
+          0,
+          0,
+          4499.0,
+          'INR',
+          'paid',
+          'UPI / PhonePe',
+          'VIB-UPI-20261013-0941',
+          now.split('T')[0],
+          now,
+        ],
+      },
+      {
+        sql: `
+          INSERT INTO orders (id, user_id, type, title, amount, currency, status, payment_status, fulfillment_status, payment_method, details_json, created_at, updated_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          'ord_1002',
+          userId,
+          'rankup',
+          'Platinum 2 to Diamond 1 Journey Assistance',
+          2999,
+          'INR',
+          'pending',
+          'AWAITING_PAYMENT',
+          'PENDING',
+          'UPI',
+          JSON.stringify({ currentRank: 'Platinum 2', targetRank: 'Diamond 1' }),
+          now,
+          now,
+        ],
+      },
+      {
+        sql: `
+          INSERT INTO transactions (id, user_id, order_id, type, amount, currency, status, reference_no, created_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `,
+        args: [
+          'txn_1002',
+          userId,
+          'ord_1002',
+          'payment',
+          2999,
+          'INR',
+          'pending',
+          'VIB-UPI-20261015-1822',
           now,
         ],
       },

@@ -30,6 +30,9 @@ import {
   MessagesSquare,
   Headset,
   LayoutGrid,
+  Users,
+  Coins,
+  Info,
 } from 'lucide-react';
 import { Currency } from '../../types';
 import { soundFx } from '../../utils/audio';
@@ -51,9 +54,14 @@ export type ClientPage =
   | 'rentals'
   | 'coaching'
   | 'auctions'
+  | 'about'
   | 'legal'
   | 'community'
   | 'support'
+  | 'reviews'
+  | 'trading-club'
+  | 'demand'
+  | 'refer-earn'
   | 'dashboard'
   | 'admin'
   | 'flexible-payment-plans'
@@ -222,9 +230,9 @@ export const Header: React.FC<HeaderProps> = ({
           isHeaderVisible ? 'translate-y-0 shadow-lg' : '-translate-y-full pointer-events-none'
         }`}
       >
-        <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto flex items-center justify-between gap-3 sm:gap-4">
+        <div className="max-w-[1680px] w-full mx-auto flex items-center justify-between gap-2 sm:gap-4">
         {/* Left: Brand & Navigation Links grouped together */}
-        <div className="flex items-center gap-3 sm:gap-4 xl:gap-6 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 xl:gap-4 min-w-0">
           {/* Hamburger & Brand */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
@@ -278,7 +286,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => handleNav('profiles')}
-              className={`px-3 py-1.5 rounded-full transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
+              className={`px-3 py-1.5 rounded-full transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 whitespace-nowrap ${
                 currentPage === 'profiles'
                   ? 'bg-[#8a2be2]/30 text-white font-semibold border border-[#9333ea]/50 shadow-[0_0_10px_rgba(147,51,234,0.3)]'
                   : 'hover:text-white hover:bg-white/5'
@@ -289,32 +297,20 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               type="button"
-              onClick={() => handleNav('advertise')}
-              className={`px-3 py-1.5 rounded-full transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 whitespace-nowrap ${
-                currentPage === 'advertise'
-                  ? 'bg-[#8a2be2]/30 text-white font-semibold border border-[#9333ea]/50 shadow-[0_0_10px_rgba(147,51,234,0.3)]'
-                  : 'hover:text-white hover:bg-white/5'
-              }`}
-            >
-              Sell your account
-            </button>
-
-            <button
-              type="button"
               onClick={() => handleNav('vp')}
-              className={`px-3 py-1.5 rounded-full transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
+              className={`px-3 py-1.5 rounded-full transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 whitespace-nowrap ${
                 currentPage === 'vp' || currentPage === 'vp-catalog'
                   ? 'bg-[#8a2be2]/30 text-white font-semibold border border-[#9333ea]/50 shadow-[0_0_10px_rgba(147,51,234,0.3)]'
                   : 'hover:text-white hover:bg-white/5'
               }`}
             >
-              VP Packs
+              VP Points
             </button>
 
             <button
               type="button"
               onClick={() => handleNav('rankup')}
-              className={`px-3 py-1.5 rounded-full transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
+              className={`px-3 py-1.5 rounded-full transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 whitespace-nowrap ${
                 currentPage === 'rankup'
                   ? 'bg-[#8a2be2]/30 text-white font-semibold border border-[#9333ea]/50 shadow-[0_0_10px_rgba(147,51,234,0.3)]'
                   : 'hover:text-white hover:bg-white/5'
@@ -325,20 +321,8 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               type="button"
-              onClick={() => handleNav('rentals')}
-              className={`px-3 py-1.5 rounded-full transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
-                currentPage === 'rentals'
-                  ? 'bg-[#8a2be2]/30 text-white font-semibold border border-[#9333ea]/50 shadow-[0_0_10px_rgba(147,51,234,0.3)]'
-                  : 'hover:text-white hover:bg-white/5'
-              }`}
-            >
-              Rentals
-            </button>
-
-            <button
-              type="button"
               onClick={() => handleNav('coaching')}
-              className={`px-3 py-1.5 rounded-full transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
+              className={`px-3 py-1.5 rounded-full transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 whitespace-nowrap ${
                 currentPage === 'coaching'
                   ? 'bg-[#8a2be2]/30 text-white font-semibold border border-[#9333ea]/50 shadow-[0_0_10px_rgba(147,51,234,0.3)]'
                   : 'hover:text-white hover:bg-white/5'
@@ -350,7 +334,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => handleNav('auctions')}
-              className={`px-3 py-1.5 rounded-full transition-all cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 ${
+              className={`px-3 py-1.5 rounded-full transition-all cursor-pointer flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 whitespace-nowrap ${
                 currentPage === 'auctions'
                   ? 'bg-gradient-to-r from-fuchsia-600/30 to-pink-600/30 text-white font-semibold border border-fuchsia-500/50 shadow-[0_0_10px_rgba(217,70,239,0.4)]'
                   : 'hover:text-white hover:bg-white/5'
@@ -380,42 +364,26 @@ export const Header: React.FC<HeaderProps> = ({
               {moreOpen && (
                 <div
                   role="menu"
-                  className="absolute top-full left-0 mt-2.5 w-80 rounded-2xl bg-[#0b0c16]/98 border border-purple-500/30 p-2 shadow-[0_16px_50px_rgba(0,0,0,0.85),0_0_25px_rgba(168,85,247,0.15)] backdrop-blur-2xl z-50 divide-y divide-white/[0.08]"
+                  className="absolute top-full left-0 mt-2.5 w-80 max-h-[calc(100vh-90px)] overflow-y-auto rounded-2xl bg-[#0b0c16]/98 border border-purple-500/30 p-2 shadow-[0_16px_50px_rgba(0,0,0,0.85),0_0_25px_rgba(168,85,247,0.15)] backdrop-blur-2xl z-50 divide-y divide-white/[0.08]"
                 >
                   {/* Top: Specialized Services */}
                   <div className="space-y-0.5 pb-2">
                     <div className="px-2.5 py-1 text-[10px] font-mono tracking-widest text-fuchsia-400 uppercase font-bold flex items-center justify-between">
-                      <span>Specialized Services</span>
-                      <span className="text-[9px] text-gray-500 font-mono">7 SERVICES</span>
+                      <span>Services &amp; Marketplace</span>
                     </div>
 
                     <button
                       type="button"
                       role="menuitem"
-                      onClick={() => handleNav('region-change')}
+                      onClick={() => handleNav('rentals')}
                       className="w-full text-left p-2 rounded-xl hover:bg-white/[0.06] text-xs text-gray-200 hover:text-white transition-all flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 group cursor-pointer"
                     >
-                      <div className="w-[38px] h-[38px] rounded-xl bg-indigo-950/70 border border-indigo-500/30 text-indigo-400 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(99,102,241,0.15)] group-hover:scale-105 group-hover:border-indigo-400 group-hover:text-indigo-300 transition-all">
-                        <Globe className="w-[18px] h-[18px]" strokeWidth={2} />
+                      <div className="w-[38px] h-[38px] rounded-xl bg-purple-950/70 border border-purple-500/30 text-purple-400 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all">
+                        <Sparkles className="w-[18px] h-[18px]" strokeWidth={2} />
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="font-bold truncate text-white group-hover:text-indigo-300 transition-colors">Change Region (IND → PHP)</span>
-                        <span className="text-[11px] text-gray-400 truncate leading-tight">Unlock 40% cheaper VP rates</span>
-                      </div>
-                    </button>
-
-                    <button
-                      type="button"
-                      role="menuitem"
-                      onClick={() => handleNav('urgent-sale')}
-                      className="w-full text-left p-2 rounded-xl hover:bg-white/[0.06] text-xs text-gray-200 hover:text-white transition-all flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 group cursor-pointer"
-                    >
-                      <div className="w-[38px] h-[38px] rounded-xl bg-amber-950/70 border border-amber-500/30 text-amber-400 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(245,158,11,0.15)] group-hover:scale-105 group-hover:border-amber-400 group-hover:text-amber-300 transition-all">
-                        <Zap className="w-[18px] h-[18px]" strokeWidth={2} />
-                      </div>
-                      <div className="flex flex-col min-w-0">
-                        <span className="font-bold truncate text-white group-hover:text-amber-300 transition-colors">Urgent Sale Offer</span>
-                        <span className="text-[11px] text-gray-400 truncate leading-tight">Instant cash payout for your profile</span>
+                        <span className="font-bold truncate text-white group-hover:text-purple-300 transition-colors">Skin Rentals</span>
+                        <span className="text-[11px] text-gray-400 truncate leading-tight">Play with premium skins on flexible rental</span>
                       </div>
                     </button>
 
@@ -425,12 +393,72 @@ export const Header: React.FC<HeaderProps> = ({
                       onClick={() => handleNav('skins-exchange')}
                       className="w-full text-left p-2 rounded-xl hover:bg-white/[0.06] text-xs text-gray-200 hover:text-white transition-all flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 group cursor-pointer"
                     >
-                      <div className="w-[38px] h-[38px] rounded-xl bg-purple-950/70 border border-purple-500/30 text-purple-400 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(168,85,247,0.15)] group-hover:scale-105 group-hover:border-purple-400 group-hover:text-purple-300 transition-all">
+                      <div className="w-[38px] h-[38px] rounded-xl bg-violet-950/70 border border-violet-500/30 text-violet-400 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all">
                         <ArrowLeftRight className="w-[18px] h-[18px]" strokeWidth={2} />
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="font-bold truncate text-white group-hover:text-purple-300 transition-colors">Valo Skins Exchange</span>
-                        <span className="text-[11px] text-gray-400 truncate leading-tight">P2P weapon trade &amp; swap escrow</span>
+                        <span className="font-bold truncate text-white group-hover:text-violet-300 transition-colors">Trade &amp; Skins Exchange</span>
+                        <span className="text-[11px] text-gray-400 truncate leading-tight">Swap verified profiles &amp; skins safely</span>
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => handleNav('trading-club')}
+                      className="w-full text-left p-2 rounded-xl hover:bg-white/[0.06] text-xs text-gray-200 hover:text-white transition-all flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 group cursor-pointer"
+                    >
+                      <div className="w-[38px] h-[38px] rounded-xl bg-violet-950/70 border border-violet-500/30 text-violet-400 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all">
+                        <Users className="w-[18px] h-[18px]" strokeWidth={2} />
+                      </div>
+                      <div className="flex flex-col min-w-0">
+                        <span className="font-bold truncate text-white group-hover:text-violet-300 transition-colors">VIB Trading Club</span>
+                        <span className="text-[11px] text-gray-400 truncate leading-tight">Peer-to-peer verified member trade hub</span>
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => handleNav('advertise')}
+                      className="w-full text-left p-2 rounded-xl hover:bg-white/[0.06] text-xs text-gray-200 hover:text-white transition-all flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 group cursor-pointer"
+                    >
+                      <div className="w-[38px] h-[38px] rounded-xl bg-amber-950/70 border border-amber-500/30 text-amber-400 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all">
+                        <Megaphone className="w-[18px] h-[18px]" strokeWidth={2} />
+                      </div>
+                      <div className="flex flex-col min-w-0">
+                        <span className="font-bold truncate text-white group-hover:text-amber-300 transition-colors">Promotions &amp; Account Sale</span>
+                        <span className="text-[11px] text-gray-400 truncate leading-tight">Sell your account or promote products</span>
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => handleNav('rankup', 'derank-service')}
+                      className="w-full text-left p-2 rounded-xl hover:bg-white/[0.06] text-xs text-gray-200 hover:text-white transition-all flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 group cursor-pointer"
+                    >
+                      <div className="w-[38px] h-[38px] rounded-xl bg-red-950/70 border border-red-500/30 text-red-400 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all">
+                        <Shield className="w-[18px] h-[18px]" strokeWidth={2} />
+                      </div>
+                      <div className="flex flex-col min-w-0">
+                        <span className="font-bold truncate text-white group-hover:text-red-300 transition-colors">Derank Service</span>
+                        <span className="text-[11px] text-gray-400 truncate leading-tight">Controlled competitive MMR derank</span>
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => handleNav('region-change')}
+                      className="w-full text-left p-2 rounded-xl hover:bg-white/[0.06] text-xs text-gray-200 hover:text-white transition-all flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 group cursor-pointer"
+                    >
+                      <div className="w-[38px] h-[38px] rounded-xl bg-indigo-950/70 border border-indigo-500/30 text-indigo-400 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all">
+                        <Globe className="w-[18px] h-[18px]" strokeWidth={2} />
+                      </div>
+                      <div className="flex flex-col min-w-0">
+                        <span className="font-bold truncate text-white group-hover:text-indigo-300 transition-colors">Change Region / PHP Profile</span>
+                        <span className="text-[11px] text-gray-400 truncate leading-tight">Unlock 40% cheaper VP rates</span>
                       </div>
                     </button>
 
@@ -440,7 +468,7 @@ export const Header: React.FC<HeaderProps> = ({
                       onClick={() => handleNav('fresh-php')}
                       className="w-full text-left p-2 rounded-xl hover:bg-white/[0.06] text-xs text-gray-200 hover:text-white transition-all flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 group cursor-pointer"
                     >
-                      <div className="w-[38px] h-[38px] rounded-xl bg-cyan-950/70 border border-cyan-500/30 text-cyan-400 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(6,182,212,0.15)] group-hover:scale-105 group-hover:border-cyan-400 group-hover:text-cyan-300 transition-all">
+                      <div className="w-[38px] h-[38px] rounded-xl bg-cyan-950/70 border border-cyan-500/30 text-cyan-400 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all">
                         <UserRoundPlus className="w-[18px] h-[18px]" strokeWidth={2} />
                       </div>
                       <div className="flex flex-col min-w-0">
@@ -452,51 +480,82 @@ export const Header: React.FC<HeaderProps> = ({
                     <button
                       type="button"
                       role="menuitem"
-                      onClick={() => handleNav('advertise')}
+                      onClick={() => handleNav('demand')}
                       className="w-full text-left p-2 rounded-xl hover:bg-white/[0.06] text-xs text-gray-200 hover:text-white transition-all flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 group cursor-pointer"
                     >
-                      <div className="w-[38px] h-[38px] rounded-xl bg-fuchsia-950/70 border border-fuchsia-500/30 text-fuchsia-400 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(217,70,239,0.15)] group-hover:scale-105 group-hover:border-fuchsia-400 group-hover:text-fuchsia-300 transition-all">
-                        <Megaphone className="w-[18px] h-[18px]" strokeWidth={2} />
+                      <div className="w-[38px] h-[38px] rounded-xl bg-purple-950/70 border border-purple-500/30 text-purple-400 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all">
+                        <Search className="w-[18px] h-[18px]" strokeWidth={2} />
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="font-bold truncate text-white flex items-center gap-1.5 group-hover:text-fuchsia-300 transition-colors">
-                          <span>Advertise Profile Plans</span>
-                          <span className="text-[8px] font-mono px-1.5 py-0.2 rounded bg-purple-900/80 text-purple-200 font-bold border border-purple-500/40">12 PLANS</span>
-                        </span>
-                        <span className="text-[11px] text-gray-400 truncate leading-tight">WhatsApp Status, Channel &amp; Web promo</span>
+                        <span className="font-bold truncate text-white group-hover:text-purple-300 transition-colors">Custom Profile Request</span>
+                        <span className="text-[11px] text-gray-400 truncate leading-tight">We scout your exact dream skins</span>
                       </div>
                     </button>
 
                     <button
                       type="button"
                       role="menuitem"
-                      onClick={() => handleNav('advertise', 'trade-exchange-plans')}
+                      onClick={() => handleNav('urgent-sale')}
                       className="w-full text-left p-2 rounded-xl hover:bg-white/[0.06] text-xs text-gray-200 hover:text-white transition-all flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 group cursor-pointer"
                     >
-                      <div className="w-[38px] h-[38px] rounded-xl bg-emerald-950/70 border border-emerald-500/30 text-emerald-400 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(16,185,129,0.15)] group-hover:scale-105 group-hover:border-emerald-400 group-hover:text-emerald-300 transition-all">
-                        <Repeat className="w-[18px] h-[18px]" strokeWidth={2} />
+                      <div className="w-[38px] h-[38px] rounded-xl bg-amber-950/70 border border-amber-500/30 text-amber-400 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all">
+                        <Zap className="w-[18px] h-[18px]" strokeWidth={2} />
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="font-bold truncate text-white flex items-center gap-1.5 group-hover:text-emerald-300 transition-colors">
-                          <span>Trade / Exchange Plans</span>
-                          <span className="text-[8px] font-mono px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 font-bold border border-emerald-500/30">₹55 / ₹105</span>
-                        </span>
-                        <span className="text-[11px] text-gray-400 truncate leading-tight">Story 24HR &amp; highlight promotion packages</span>
+                        <span className="font-bold truncate text-white group-hover:text-amber-300 transition-colors">Urgent Sale Offer</span>
+                        <span className="text-[11px] text-gray-400 truncate leading-tight">Instant cash payout for your profile</span>
+                      </div>
+                    </button>
+                  </div>
+
+                  {/* Middle: Community & Vouches */}
+                  <div className="space-y-0.5 py-2">
+                    <div className="px-2.5 py-1 text-[10px] font-mono tracking-widest text-amber-400 uppercase font-bold">
+                      Community &amp; Vouches
+                    </div>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => handleNav('reviews')}
+                      className="w-full text-left p-2 rounded-xl hover:bg-white/[0.06] text-xs text-gray-200 hover:text-white transition-all flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 group cursor-pointer"
+                    >
+                      <div className="w-[38px] h-[38px] rounded-xl bg-amber-950/70 border border-amber-500/30 text-amber-400 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all">
+                        <Award className="w-[18px] h-[18px]" strokeWidth={2} />
+                      </div>
+                      <div className="flex flex-col min-w-0">
+                        <span className="font-bold truncate text-white group-hover:text-amber-300 transition-colors">Customer Reviews</span>
+                        <span className="text-[11px] text-gray-400 truncate leading-tight">10,000+ verified customer vouches</span>
                       </div>
                     </button>
 
                     <button
                       type="button"
                       role="menuitem"
-                      onClick={() => handleNav('flexible-payment-plans')}
+                      onClick={() => handleNav('refer-earn')}
                       className="w-full text-left p-2 rounded-xl hover:bg-white/[0.06] text-xs text-gray-200 hover:text-white transition-all flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 group cursor-pointer"
                     >
-                      <div className="w-[38px] h-[38px] rounded-xl bg-violet-950/70 border border-violet-500/30 text-violet-400 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(139,92,246,0.15)] group-hover:scale-105 group-hover:border-violet-400 group-hover:text-violet-300 transition-all">
-                        <CalendarCheck className="w-[18px] h-[18px]" strokeWidth={2} />
+                      <div className="w-[38px] h-[38px] rounded-xl bg-emerald-950/70 border border-emerald-500/30 text-emerald-400 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-all">
+                        <Coins className="w-[18px] h-[18px]" strokeWidth={2} />
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="font-bold truncate text-white group-hover:text-violet-300 transition-colors">Flexible Payment Plans</span>
-                        <span className="text-[11px] text-gray-400 truncate leading-tight">VP &amp; Guaranteed Profiles on easy EMI</span>
+                        <span className="font-bold truncate text-white group-hover:text-emerald-300 transition-colors">Refer &amp; Earn</span>
+                        <span className="text-[11px] text-gray-400 truncate leading-tight">5% flat cash commission to your UPI</span>
+                      </div>
+                    </button>
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => handleNav('community')}
+                      className="w-full text-left p-2 rounded-xl hover:bg-white/[0.06] text-xs text-gray-200 hover:text-white transition-all flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 group cursor-pointer"
+                    >
+                      <div className="w-[38px] h-[38px] rounded-xl bg-blue-950/70 border border-blue-500/30 text-blue-400 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(59,130,246,0.15)] group-hover:scale-105 group-hover:border-blue-400 group-hover:text-blue-300 transition-all">
+                        <MessagesSquare className="w-[18px] h-[18px]" strokeWidth={2} />
+                      </div>
+                      <div className="flex flex-col min-w-0">
+                        <span className="font-bold truncate text-white group-hover:text-blue-300 transition-colors">Community &amp; Discord</span>
+                        <span className="text-[11px] text-gray-400 truncate leading-tight">Join official Discord &amp; WhatsApp desk</span>
                       </div>
                     </button>
                   </div>
@@ -532,15 +591,15 @@ export const Header: React.FC<HeaderProps> = ({
                     <button
                       type="button"
                       role="menuitem"
-                      onClick={() => handleNav('community')}
+                      onClick={() => handleNav('about')}
                       className="w-full text-left p-2 rounded-xl hover:bg-white/[0.06] text-xs text-gray-200 hover:text-white transition-all flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 group cursor-pointer"
                     >
-                      <div className="w-[38px] h-[38px] rounded-xl bg-blue-950/70 border border-blue-500/30 text-blue-400 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(59,130,246,0.15)] group-hover:scale-105 group-hover:border-blue-400 group-hover:text-blue-300 transition-all">
-                        <MessagesSquare className="w-[18px] h-[18px]" strokeWidth={2} />
+                      <div className="w-[38px] h-[38px] rounded-xl bg-purple-950/70 border border-purple-500/30 text-purple-400 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(168,85,247,0.15)] group-hover:scale-105 group-hover:border-purple-400 group-hover:text-purple-300 transition-all">
+                        <Info className="w-[18px] h-[18px]" strokeWidth={2} />
                       </div>
                       <div className="flex flex-col min-w-0">
-                        <span className="font-bold truncate text-white group-hover:text-blue-300 transition-colors">Community &amp; Discord</span>
-                        <span className="text-[11px] text-gray-400 truncate leading-tight">Join official Discord &amp; WhatsApp desk</span>
+                        <span className="font-bold truncate text-white group-hover:text-purple-300 transition-colors">About VIB</span>
+                        <span className="text-[11px] text-gray-400 truncate leading-tight">Operating history, trust figures &amp; compliance</span>
                       </div>
                     </button>
 
@@ -588,11 +647,11 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Right Controls: Search, Sound, Currency, Cart, Login, Sign Up */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5">
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           {/* Glass Search Input */}
           <form
             onSubmit={handleSearchSubmit}
-            className="hidden md:flex items-center relative rounded-full border border-white/15 bg-black/40 hover:border-white/25 focus-within:border-purple-500/80 focus-within:shadow-[0_0_12px_rgba(168,85,247,0.3)] transition-all w-44 xl:w-56"
+            className="hidden md:flex items-center relative rounded-full border border-white/15 bg-black/40 hover:border-white/25 focus-within:border-purple-500/80 focus-within:shadow-[0_0_12px_rgba(168,85,247,0.3)] transition-all w-36 lg:w-44 xl:w-52 shrink-0"
           >
             <Search className="w-3.5 h-3.5 text-gray-400 absolute left-3 pointer-events-none" />
             <input
@@ -859,6 +918,58 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               type="button"
+              onClick={() => handleNav('reviews')}
+              className={`min-h-[44px] px-3 py-2.5 rounded-xl text-left text-xs font-medium flex items-center gap-2 transition-all cursor-pointer ${
+                currentPage === 'reviews'
+                  ? 'bg-purple-600/30 text-white font-bold border border-purple-500/40'
+                  : 'text-gray-300 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <Award className="w-4 h-4 text-amber-400 flex-shrink-0" />
+              <span>Reviews</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleNav('trading-club')}
+              className={`min-h-[44px] px-3 py-2.5 rounded-xl text-left text-xs font-medium flex items-center gap-2 transition-all cursor-pointer ${
+                currentPage === 'trading-club'
+                  ? 'bg-purple-600/30 text-white font-bold border border-purple-500/40'
+                  : 'text-gray-300 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <Users className="w-4 h-4 text-violet-400 flex-shrink-0" />
+              <span>Trading Club</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleNav('demand')}
+              className={`min-h-[44px] px-3 py-2.5 rounded-xl text-left text-xs font-medium flex items-center gap-2 transition-all cursor-pointer ${
+                currentPage === 'demand'
+                  ? 'bg-purple-600/30 text-white font-bold border border-purple-500/40'
+                  : 'text-gray-300 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <Search className="w-4 h-4 text-pink-400 flex-shrink-0" />
+              <span>Custom Demand</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleNav('refer-earn')}
+              className={`min-h-[44px] px-3 py-2.5 rounded-xl text-left text-xs font-medium flex items-center gap-2 transition-all cursor-pointer ${
+                currentPage === 'refer-earn'
+                  ? 'bg-purple-600/30 text-white font-bold border border-purple-500/40'
+                  : 'text-gray-300 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <Coins className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+              <span>Refer &amp; Earn</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => handleNav('auctions')}
               className={`min-h-[44px] px-3 py-2.5 rounded-xl text-left text-xs font-medium flex items-center gap-2 transition-all cursor-pointer col-span-2 ${
                 currentPage === 'auctions'
@@ -1029,6 +1140,24 @@ export const Header: React.FC<HeaderProps> = ({
                   <span className="text-[8px] font-mono px-1.5 py-0.2 rounded bg-amber-950 text-amber-300 font-bold border border-amber-500/40">24/7</span>
                 </span>
                 <span className="text-[10px] text-gray-400 truncate">Live executive assistance &amp; ticketing</span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleNav('about')}
+              className={`min-h-[44px] px-3 py-2 rounded-xl text-left text-xs font-medium flex items-center gap-3 transition-all cursor-pointer col-span-2 ${
+                currentPage === 'about'
+                  ? 'bg-purple-600/30 text-white font-bold border border-purple-500/40'
+                  : 'text-gray-300 hover:text-white hover:bg-white/5 border border-purple-500/20'
+              }`}
+            >
+              <div className="w-[38px] h-[38px] rounded-xl bg-purple-950/70 border border-purple-500/30 text-purple-400 flex items-center justify-center flex-shrink-0 shadow-[0_0_10px_rgba(168,85,247,0.15)]">
+                <Info className="w-[18px] h-[18px]" strokeWidth={2} />
+              </div>
+              <div className="flex flex-col min-w-0">
+                <span className="font-bold text-white">About VIB</span>
+                <span className="text-[10px] text-gray-400 truncate">Operating history, trust figures &amp; compliance</span>
               </div>
             </button>
 

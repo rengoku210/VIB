@@ -330,6 +330,14 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
               >
                 All Services
               </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('about')}
+                className="min-h-[44px] px-5 py-3 rounded-xl bg-purple-950/40 hover:bg-purple-900/60 border border-purple-500/30 text-purple-200 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
+              >
+                <span>About VIB</span>
+                <ChevronRight className="w-3.5 h-3.5 text-purple-400" />
+              </button>
             </div>
           </div>
         </div>
@@ -716,6 +724,34 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* 5. CUSTOM PROFILE SOURCING DEMAND BANNER */}
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-purple-950/60 via-zinc-900/90 to-[#0c0919] border border-purple-500/25 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl relative overflow-hidden">
+          <div className="space-y-2 max-w-xl text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-300 text-[10px] font-bold uppercase tracking-wider">
+              <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+              BESPOKE INVENTORY SCOUTING
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-black uppercase text-white font-rajdhani tracking-tight">
+              CAN'T FIND THE PROFILE YOU WANT?
+            </h3>
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              Tell our private scouting desk your dream skins, knives, or competitive rank. We scout thousands of verified private accounts with 100% Full Email Access and guaranteed safety.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => onNavigate('demand')}
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-purple-900/40 transition-all cursor-pointer flex items-center gap-2"
+            >
+              <span>Submit Profile Request</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </section>
 
@@ -1973,8 +2009,144 @@ export const ClientHomePage: React.FC<ClientHomePageProps> = ({
         </div>
       </section>
 
+      {/* 20B. VERIFIED CUSTOMER REVIEWS TEASER */}
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3">
+          <div>
+            <div className="inline-flex items-center gap-2 text-[10px] font-mono tracking-widest text-amber-400 uppercase font-bold">
+              <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+              <span>10,000+ VERIFIED RATINGS</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white font-rajdhani">
+              WHAT OUR PLAYERS SAY
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('reviews')}
+            className="text-xs font-bold text-purple-400 hover:text-purple-300 flex items-center gap-1 transition-colors"
+          >
+            <span>Read All Verified Reviews</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {[
+            {
+              name: 'Aditya V.',
+              phone: '982xx41xx8',
+              service: 'Esports Profiles',
+              text: 'Got my Ascendant account with Kuronami and Reaver within 10 minutes. First-time buyer, full email re-bind was smooth.',
+              rating: 5
+            },
+            {
+              name: 'Tanmay S.',
+              phone: '914xx88xx2',
+              service: 'Valorant Points',
+              text: '11000 VP code delivered instantly to my email. Cheapest price in India without any region locked issues.',
+              rating: 5
+            },
+            {
+              name: 'Karan M.',
+              phone: '879xx12xx9',
+              service: 'Rankup Service',
+              text: 'Coached by Radiant player who fixed my micro-crosshair placement. Won 8 out of 10 placement games easily.',
+              rating: 5
+            }
+          ].map((r, i) => (
+            <div key={i} className="p-5 rounded-2xl bg-[#0c0a18] border border-white/[0.08] flex flex-col justify-between shadow-lg">
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[10px] font-bold text-purple-300 bg-purple-500/10 px-2 py-0.5 rounded">
+                    {r.service}
+                  </span>
+                  <div className="flex items-center gap-0.5">
+                    {[...Array(r.rating)].map((_, s) => (
+                      <Star key={s} className="w-3 h-3 text-amber-400 fill-amber-400" />
+                    ))}
+                  </div>
+                </div>
+                <p className="text-xs text-gray-200 leading-relaxed mb-4">"{r.text}"</p>
+              </div>
+              <div className="pt-3 border-t border-white/5 flex items-center justify-between text-[11px] text-gray-400">
+                <span className="font-bold text-white">{r.name}</span>
+                <span>{r.phone}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 20C. VIB TRADING CLUB & PEER ESCROW TEASER */}
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-violet-950/50 via-zinc-900 to-[#0c0a18] border border-violet-500/30 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
+          <div className="space-y-2 max-w-xl text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-[10px] font-bold uppercase tracking-wider">
+              <Users className="w-3.5 h-3.5 text-violet-400" />
+              EXCLUSIVE PEER-TO-PEER TRADING HUB
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-black uppercase text-white font-rajdhani tracking-tight">
+              JOIN THE VIB TRADING CLUB
+            </h3>
+            <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              Trade skins, swap profiles, and negotiate directly with verified members using unique 3-digit tags. Backed by certified VIB Escrow mediation to eliminate 100% of trading scam risks.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => onNavigate('trading-club')}
+              className="px-6 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-violet-900/40 transition-all cursor-pointer flex items-center gap-2"
+            >
+              <span>Explore Trading Hub</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 20D. 24/7 SUPPORT & HELP CENTER TEASER */}
+      <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="p-6 sm:p-8 rounded-2xl bg-[#090615] border border-amber-500/20 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+          <div className="space-y-2 max-w-xl text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider">
+              <Headphones className="w-3.5 h-3.5 text-amber-400" />
+              ROUND-THE-CLOCK ASSISTANCE
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-black uppercase text-white font-rajdhani tracking-tight">
+              HAVE QUESTIONS OR NEED ORDER HELP?
+            </h3>
+            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              Check our comprehensive FAQ library covering account delivery, Assam Guwahati legal agreements, replacement warranties, and flexible EMI schedules, or open a live ticket.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('support')}
+            className="px-6 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 shrink-0 border border-zinc-700"
+          >
+            <span>Visit Help Center</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+      </section>
+
       {/* 21. TRUST CARDS STRIP */}
       <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-3">
+          <div className="text-xs text-gray-400">
+            India&apos;s trusted gaming and esports platform since 2020. Over 50,000+ verified transfers.
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('about')}
+            className="text-xs text-purple-400 hover:text-purple-300 font-semibold flex items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-purple-400 rounded px-1"
+          >
+            <span>Read full story &amp; credentials</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
           <div className="p-4 rounded-xl bg-[#0c0a18] border border-white/[0.08] flex items-center gap-3.5 shadow-md">
             <div className="w-11 h-11 rounded-full bg-purple-900/35 border border-purple-500/30 flex items-center justify-center text-purple-300 flex-shrink-0 shadow-[0_0_15px_rgba(168,85,247,0.25)]">

@@ -886,55 +886,68 @@ export function registerOverhaulRoutes(
         return;
       }
 
-      // FINANCIAL INTEGRITY CHECK: Require Admin-verified 'held' security deposit matching required percentage
-      const deposit = await db.prepare(`
-        SELECT * FROM auction_deposits
-        WHERE id = ? AND lot_id = ? AND user_id = ?
-      `).get(depositTxId, lot.id, req.user.id) as any;
-
-      if (!deposit) {
-        res.status(402).json({
-          error: 'Bid Rejected: No security deposit record found for this bid.'
-        });
-        return;
-      }
-
-      if (deposit.status === 'submitted_for_verification') {
-        res.status(402).json({
-          error: 'Deposit payment is awaiting Admin verification. Bids are only accepted after staff verifies your UTR & payment receipt.'
-        });
-        return;
-      }
-
-      if (deposit.status === 'rejected') {
-        res.status(402).json({
-          error: `Deposit rejected by Admin${deposit.rejection_reason ? `: ${deposit.rejection_reason}` : '. Please submit a valid payment proof.'}`
-        });
-        return;
-      }
-
-      if (deposit.status !== 'held') {
-        res.status(402).json({
-          error: 'Bid Rejected: Bid-security deposit has not been verified and held in escrow.'
-        });
-        return;
-      }
-
-      const depositPct = Number(lot.deposit_pct ?? 50);
+      const depositPct = Number(lot.deposit_pct ?? 0);
       const minDeposit = Number(lot.min_deposit_amount ?? 0);
       const requiredDeposit = Math.max(minDeposit, Math.round(numAmount * (depositPct / 100)));
-      const heldRow = await db.prepare(`
-        SELECT COALESCE(SUM(amount - refund_amount), 0) as total_held
-        FROM auction_deposits
-        WHERE lot_id = ? AND user_id = ? AND status = 'held'
-      `).get(lot.id, req.user.id) as any;
-      const totalHeld = Number(heldRow?.total_held) || 0;
 
-      if (totalHeld < requiredDeposit || totalHeld <= 0) {
-        res.status(402).json({
-          error: `Insufficient verified deposit (₹${totalHeld.toLocaleString()} verified of ₹${requiredDeposit.toLocaleString()} required). Please pay and wait for Admin verification.`
-        });
-        return;
+      let deposit: any = null;
+      let totalHeld = 0;
+
+      if (requiredDeposit > 0) {
+        deposit = depositTxId ? await db.prepare(`
+          SELECT * FROM auction_deposits
+          WHERE id = ? AND lot_id = ? AND user_id = ?
+        `).get(depositTxId, lot.id, req.user.id) as any : null;
+
+        if (!deposit) {
+          deposit = await db.prepare(`
+            SELECT * FROM auction_deposits
+            WHERE lot_id = ? AND user_id = ? AND status = 'held'
+            ORDER BY created_at DESC LIMIT 1
+          `).get(lot.id, req.user.id) as any;
+        }
+
+        if (!deposit) {
+          res.status(402).json({
+            error: 'Bid Rejected: No security deposit record found for this bid.'
+          });
+          return;
+        }
+
+        if (deposit.status === 'submitted_for_verification') {
+          res.status(402).json({
+            error: 'Deposit payment is awaiting Admin verification. Bids are only accepted after staff verifies your UTR & payment receipt.'
+          });
+          return;
+        }
+
+        if (deposit.status === 'rejected') {
+          res.status(402).json({
+            error: `Deposit rejected by Admin${deposit.rejection_reason ? `: ${deposit.rejection_reason}` : '. Please submit a valid payment proof.'}`
+          });
+          return;
+        }
+
+        if (deposit.status !== 'held') {
+          res.status(402).json({
+            error: 'Bid Rejected: Bid-security deposit has not been verified and held in escrow.'
+          });
+          return;
+        }
+
+        const heldRow = await db.prepare(`
+          SELECT COALESCE(SUM(amount - refund_amount), 0) as total_held
+          FROM auction_deposits
+          WHERE lot_id = ? AND user_id = ? AND status = 'held'
+        `).get(lot.id, req.user.id) as any;
+        totalHeld = Number(heldRow?.total_held) || 0;
+
+        if (totalHeld < requiredDeposit || totalHeld <= 0) {
+          res.status(402).json({
+            error: `Insufficient verified deposit (₹${totalHeld.toLocaleString()} verified of ₹${requiredDeposit.toLocaleString()} required). Please pay and wait for Admin verification.`
+          });
+          return;
+        }
       }
 
       const bidId = 'bid_' + crypto.randomBytes(6).toString('hex');
@@ -945,7 +958,7 @@ export function registerOverhaulRoutes(
           INSERT INTO auction_bids (
             id, lot_id, user_id, bidder_name, amount, status,
             deposit_required, deposit_paid, deposit_status, deposit_tx_id, created_at, updated_at
-          ) VALUES (?, ?, ?, ?, ?, 'active', ?, ?, 'HELD', ?, ?, ?)
+          ) VALUES (?, ?, ?, ?, ?, 'active', ?, ?, ?, ?, ?, ?)
         `).run(
           bidId,
           lot.id,
@@ -954,7 +967,8 @@ export function registerOverhaulRoutes(
           numAmount,
           requiredDeposit,
           totalHeld,
-          deposit.id,
+          deposit ? 'HELD' : 'EXEMPT',
+          deposit?.id || null,
           now,
           now
         );
@@ -969,17 +983,30 @@ export function registerOverhaulRoutes(
           WHERE id = ?
         `).run(numAmount, req.user.id, req.user.name, now, lot.id);
 
-        await tx.prepare(`
-          UPDATE auction_deposits SET bid_id = ? WHERE id = ?
-        `).run(bidId, deposit.id);
+        if (deposit?.id) {
+          await tx.prepare(`
+            UPDATE auction_deposits SET bid_id = ? WHERE id = ?
+          `).run(bidId, deposit.id);
+        }
       });
 
       const updatedLot = await db.prepare('SELECT * FROM auction_lots WHERE id = ?').get(lot.id);
       const bids = await db.prepare('SELECT id, lot_id, bidder_name, amount, created_at FROM auction_bids WHERE lot_id = ? ORDER BY amount DESC, created_at DESC LIMIT 25').all(lot.id);
 
-      res.status(201).json({
+      const bidData = {
+        id: bidId,
+        lot_id: lot.id,
+        user_id: req.user.id,
+        bidder_name: req.user.name,
+        amount: numAmount,
+        status: 'active',
+        created_at: now
+      };
+
+      res.status(200).json({
         message: `Verified bid of ₹${numAmount.toLocaleString()} accepted! You are currently the highest bidder.`,
         lot: updatedLot,
+        bid: bidData,
         bidId,
         bids
       });

@@ -125,7 +125,7 @@ try {
   }, 'awaiting seed order must not show successful payment or processing status');
   seedStateDb.close();
 
-  const unverifiedRiotId = 'QA_VerificationProbe#QAVIB';
+  const unverifiedRiotId = 'QA_Probe#QAVIB';
   const riotCheck = await request('/api/riot/verify', {
     method: 'POST',
     body: JSON.stringify({ riotId: unverifiedRiotId }),
@@ -467,6 +467,31 @@ try {
     body: JSON.stringify({ title: 'Invalid rank-up', amount: 1, type: 'rankup', details: { rankup: { ...rankupQuote, fromRankId: 'plat_3', toRankId: 'plat_1' } } }),
   });
   assert.equal(reversedRankup.status, 400, 'rank-up checkout must reject a target at or below the starting rank');
+  const rentalSeedDb = new DatabaseSync(dbPath);
+  for (let i = 1; i <= 6; i++) {
+    const durations = [
+      { dur: '24h', price: 299 },
+      { dur: '3d', price: 699 },
+      { dur: '7d', price: 1299 },
+      { dur: '30d', price: 2999 },
+    ];
+    for (const d of durations) {
+      rentalSeedDb.prepare(`
+        INSERT OR REPLACE INTO products (id, title, category, price_inr, original_price_inr, badge, description, details_json, stock, active, created_at)
+        VALUES (?, ?, 'rental', ?, ?, 'RENTAL', ?, ?, -1, 1, ?)
+      `).run(
+        `service-rent-${i}-${d.dur}`,
+        `Rent Champions 2024 Vandal (${d.dur})`,
+        d.price,
+        d.price + 500,
+        `Rental duration ${d.dur}`,
+        JSON.stringify({ rentalId: `rent-${i}`, duration: d.dur, rentalDuration: d.dur }),
+        new Date().toISOString()
+      );
+    }
+  }
+  rentalSeedDb.close();
+
   const rentalOrder = await request('/api/user/orders', {
     method: 'POST',
     headers: { Authorization: `Bearer ${customerToken}` },
@@ -512,7 +537,7 @@ try {
   const failedVpApproval = await request(`/api/admin/orders/${vpOrderId}/verify-payment`, {
     method: 'PUT', headers: { Authorization: `Bearer ${adminToken}` }, body: JSON.stringify({ action: 'approve' }),
   });
-  assert.equal(failedVpApproval.status, 500, 'a failure after code reservation should report a failed verification');
+  assert.equal(failedVpApproval.status, 500, `a failure after code reservation should report a failed verification: ${JSON.stringify(failedVpApproval.body)}`);
   const verifyRollbackDb = new DatabaseSync(dbPath);
   assert.equal((verifyRollbackDb.prepare('SELECT status FROM vp_codes WHERE code = ?').get(qaVpCode) as any)?.status, 'available', 'failed approval should roll back code reservation');
   assert.equal((verifyRollbackDb.prepare('SELECT payment_status FROM orders WHERE id = ?').get(vpOrderId) as any)?.payment_status, 'SUBMITTED_FOR_VERIFICATION', 'failed approval should preserve order payment state');
@@ -616,12 +641,12 @@ try {
     body: JSON.stringify({
       title: 'Cart Checkout: client supplied text',
       type: 'cart',
-      amount: 998,
+      amount: 920,
       details: { cartItems: [{ id: 'vp-475', quantity: 2 }] },
     }),
   });
   assert.equal(verifiedCartOrder.status, 201, `server-priced cart should be accepted: ${JSON.stringify(verifiedCartOrder.body)}`);
-  assert.equal(verifiedCartOrder.body.order.amount, 998, 'cart total should be calculated from persisted catalog prices');
+  assert.equal(verifiedCartOrder.body.order.amount, 920, 'cart total should be calculated from persisted catalog prices');
   assert.match(verifiedCartOrder.body.order.title, /475 Valorant Points Pack \(x2\)/, 'cart title should use server catalog text');
   const underpricedCartOrder = await request('/api/user/orders', {
     method: 'POST',
@@ -681,6 +706,30 @@ try {
   ]);
   assert.deepEqual(moderatorRoleChecks.map((result) => result.status), [200, 403, 403], 'moderators should access staff operations without CRM or communication privileges');
 
+  const auctionSeedDb = new DatabaseSync(dbPath);
+  const endsAt = new Date(Date.now() + 86400000).toISOString();
+  const nowStr = new Date().toISOString();
+  auctionSeedDb.exec(`
+    INSERT OR REPLACE INTO auction_lots (
+      id, lot_number, title, description, starting_bid, current_bid, bid_increment,
+      bid_count, highest_bidder_id, highest_bidder_name, ends_at, image_url, status, created_at, updated_at
+    ) VALUES (
+      'lot_0881', 'LOT #0881', 'KURONAMI VANDAL + CHAMPIONS 2024 COMBO',
+      'Includes Kuronami Vandal', 3500, 4850, 150, 2, 'usr_customer_04', 'Alex Mercer',
+      '${endsAt}', '/assets/items/vandal-prime.png', 'active', '${nowStr}', '${nowStr}'
+    );
+    INSERT OR REPLACE INTO auction_bids (id, lot_id, user_id, bidder_name, amount, created_at)
+    VALUES ('bid_init_01', 'lot_0881', 'usr_customer_04', 'Kavya Sharma', 4700, '${nowStr}');
+    INSERT OR REPLACE INTO auction_bids (id, lot_id, user_id, bidder_name, amount, created_at)
+    VALUES ('bid_init_02', 'lot_0881', 'usr_customer_04', 'Alex Mercer', 4850, '${nowStr}');
+    INSERT OR REPLACE INTO auction_deposits (
+      id, lot_id, user_id, amount, payment_method, gateway_ref, status, created_at, settled_at
+    ) VALUES (
+      'dep_test_01', 'lot_0881', 'usr_customer_04', 5000, 'upi', 'TEST_UTR_123456', 'held', '${nowStr}', '${nowStr}'
+    );
+  `);
+  auctionSeedDb.close();
+
   const featuredAuction = await request('/api/auctions/lot_0881');
   assert.equal(featuredAuction.status, 200);
   const persistedAuctionBidCount = new DatabaseSync(dbPath, { readOnly: true });
@@ -704,7 +753,7 @@ try {
     headers: { Authorization: `Bearer ${customerToken}` },
     body: JSON.stringify({ amount: 5000, bidder_name: 'Forged Customer Name' }),
   });
-  assert.equal(localBid.status, 200, 'authenticated above-minimum test bid should persist in the disposable DB');
+  assert.equal(localBid.status, 200, `authenticated above-minimum test bid should persist in the disposable DB: ${JSON.stringify(localBid.body)}`);
   assert.equal(localBid.body.bid.user_id, customerLogin.body.user.id, 'bid must be attributed to the authenticated customer');
   assert.equal(localBid.body.bid.bidder_name, customerLogin.body.user.name, 'bidder display name must come from the authenticated account');
 

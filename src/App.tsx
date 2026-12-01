@@ -28,6 +28,12 @@ import { ClientRegionChangePage } from './components/client/ClientRegionChangePa
 import { ClientFreshPhpPage } from './components/client/ClientFreshPhpPage';
 import { ClientSkinsExchangePage } from './components/client/ClientSkinsExchangePage';
 import { ClientUrgentSalePage } from './components/client/ClientUrgentSalePage';
+import { ClientReviewsPage } from './components/client/ClientReviewsPage';
+import { ClientTradingClubPage } from './components/client/ClientTradingClubPage';
+import { ClientDemandPage } from './components/client/ClientDemandPage';
+import { ClientReferEarnPage } from './components/client/ClientReferEarnPage';
+import { ClientSupportPage } from './components/client/ClientSupportPage';
+import { ClientAboutPage } from './components/client/ClientAboutPage';
 import { ServiceProductPage } from './components/checkout/ServiceProductPage';
 import { ServiceCheckoutPage } from './components/checkout/ServiceCheckoutPage';
 import { FlexiblePlanSelection } from './types/flexiblePlans';
@@ -64,6 +70,24 @@ function AppContent() {
       if (path === '/advertise' || path.startsWith('/advertise')) {
         return 'advertise';
       }
+      if (path === '/reviews' || path.startsWith('/reviews')) {
+        return 'reviews';
+      }
+      if (path === '/trading-club' || path.startsWith('/trading-club')) {
+        return 'trading-club';
+      }
+      if (path === '/demand' || path.startsWith('/demand')) {
+        return 'demand';
+      }
+      if (path === '/refer-earn' || path.startsWith('/refer-earn')) {
+        return 'refer-earn';
+      }
+      if (path === '/support' || path.startsWith('/support')) {
+        return 'support';
+      }
+      if (path === '/about' || path.startsWith('/about')) {
+        return 'about';
+      }
       if (path === '/flexible-payment-plans' || path.startsWith('/flexible-payment-plans')) {
         return 'flexible-payment-plans';
       }
@@ -99,6 +123,12 @@ function AppContent() {
           'rentals',
           'coaching',
           'auctions',
+          'reviews',
+          'trading-club',
+          'demand',
+          'refer-earn',
+          'support',
+          'about',
           'legal',
           'dashboard',
           'admin',
@@ -219,6 +249,26 @@ function AppContent() {
         setCurrentPage('advertise');
         return;
       }
+      if (path === '/reviews' || path.startsWith('/reviews')) {
+        setCurrentPage('reviews');
+        return;
+      }
+      if (path === '/trading-club' || path.startsWith('/trading-club')) {
+        setCurrentPage('trading-club');
+        return;
+      }
+      if (path === '/demand' || path.startsWith('/demand')) {
+        setCurrentPage('demand');
+        return;
+      }
+      if (path === '/refer-earn' || path.startsWith('/refer-earn')) {
+        setCurrentPage('refer-earn');
+        return;
+      }
+      if (path === '/support' || path.startsWith('/support')) {
+        setCurrentPage('support');
+        return;
+      }
       const params = new URLSearchParams(window.location.search);
       if (path === '/flexible-payment-plans' || path.startsWith('/flexible-payment-plans')) {
         setFlexibleCategory(params.get('category') === 'account' || params.get('listingId') ? 'account' : 'vp');
@@ -262,6 +312,11 @@ function AppContent() {
           'rentals',
           'coaching',
           'auctions',
+          'reviews',
+          'trading-club',
+          'demand',
+          'refer-earn',
+          'support',
           'dashboard',
           'admin',
           'flexible-payment-plans',
@@ -439,9 +494,9 @@ function AppContent() {
   const handleNavigate = (page: ClientPage, id?: string) => {
     soundFx.playClickSound();
 
-    if (page === 'community' || page === 'support') {
+    if (page === 'community') {
       window.open(
-        `https://wa.me/918099641606?text=${encodeURIComponent('Hello VIB Support, I need assistance.')}`,
+        `https://wa.me/918099641606?text=${encodeURIComponent('Hello VIB Community, I would like to join.')}`,
         '_blank',
         'noopener,noreferrer'
       );
@@ -644,6 +699,17 @@ function AppContent() {
         } else {
           url.hash = '';
         }
+      } else if (page === 'about') {
+        url.pathname = '/about';
+        url.searchParams.delete('page');
+        url.searchParams.delete('id');
+        url.searchParams.delete('slug');
+        url.searchParams.delete('category');
+        url.searchParams.delete('region');
+        url.searchParams.delete('listingId');
+        url.searchParams.delete('ref');
+        url.searchParams.delete('tab');
+        url.hash = '';
       } else {
         url.pathname = '/';
         url.searchParams.set('page', page);
@@ -881,6 +947,42 @@ function AppContent() {
         {currentPage === 'advertise' && (
           <ClientAdvertisePage
             currency={currency}
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {currentPage === 'reviews' && (
+          <ClientReviewsPage
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {currentPage === 'trading-club' && (
+          <ClientTradingClubPage
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {currentPage === 'demand' && (
+          <ClientDemandPage
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {currentPage === 'refer-earn' && (
+          <ClientReferEarnPage
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {currentPage === 'support' && (
+          <ClientSupportPage
+            onNavigate={handleNavigate}
+          />
+        )}
+
+        {currentPage === 'about' && (
+          <ClientAboutPage
             onNavigate={handleNavigate}
           />
         )}

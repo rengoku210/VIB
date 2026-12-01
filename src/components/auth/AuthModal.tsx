@@ -367,7 +367,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <div className="flex-1 h-px bg-white/10" />
             </div>
 
-            <form onSubmit={handleLoginSubmit} className="space-y-4">
+            <form onSubmit={handleLoginSubmit} noValidate className="space-y-4">
               <div className="space-y-1.5">
                 <label className="text-xs font-mono uppercase text-gray-300 font-semibold tracking-wider">
                   Email Address
@@ -479,7 +479,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <div className="flex-1 h-px bg-white/10" />
             </div>
 
-            <form onSubmit={handleRegisterSubmit} className="space-y-3.5">
+            <form onSubmit={handleRegisterSubmit} noValidate className="space-y-3.5">
             <div className="space-y-1">
               <label className="text-xs font-mono uppercase text-gray-300 font-semibold tracking-wider">
                 Full Name / In-Game Alias *
@@ -659,7 +659,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         {/* VIEW 3: FORGOT PASSWORD                                       */}
         {/* ============================================================== */}
         {mode === 'forgot' && (
-          <form onSubmit={handleForgotSubmit} className="space-y-4 relative z-10">
+          <form onSubmit={handleForgotSubmit} noValidate className="space-y-4 relative z-10">
             <p className="text-xs text-gray-300 leading-relaxed">
               {recoveryCodeRequired
                 ? 'Enter the recovery code sent to your email, then choose a new password.'

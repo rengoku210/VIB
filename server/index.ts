@@ -25,6 +25,8 @@ import { registerOverhaulRoutes } from './overhaulRoutes.js';
 import { registerAdvertisementRoutes } from './advertisementRoutes.js';
 import { registerKycRoutes } from './kycRoutes.js';
 import { registerEmiRoutes } from './emiRoutes.js';
+import { registerTaxFinanceRoutes } from './taxFinanceRoutes.js';
+import { registerCommunityServiceRoutes } from './communityServiceRoutes.js';
 import {
   sendOrderPendingVerificationEmail,
   sendIndianVPCodeIssuedEmail,
@@ -1949,25 +1951,6 @@ app.post('/api/user/orders', authenticate, async (req: AuthRequest, res: Respons
 
     const invoiceId = await db.transaction(async (tx) => {
       const orderTimeline = [...baseTimeline];
-      if (targetPkgId) {
-        const reservedCodeRow = await tx.prepare(`
-          SELECT id, code, package_id FROM vp_codes
-          WHERE (package_id = ? OR package_id = ?) AND status = 'available'
-          LIMIT 1
-        `).get(targetPkgId, targetPkgId.replace('vp-', 'in-')) as any;
-
-        if (reservedCodeRow) {
-          orderTimeline.push({
-            status: 'AWAITING_PAYMENT',
-            timestamp: now,
-            note: 'Genuine Valorant prepaid code reserved from automated vault inventory.',
-            actor: 'system'
-          });
-          await tx.prepare(`
-            UPDATE vp_codes SET status = 'reserved', order_id = ? WHERE id = ?
-          `).run(orderId, reservedCodeRow.id);
-        }
-      }
 
       await tx.prepare(`
         INSERT INTO orders (
@@ -3919,45 +3902,10 @@ app.post('/api/orders/:id/payment-evidence', authenticate, async (req: AuthReque
     const isIndianVPEv = (order.type === 'vp' || (order.title || '').toLowerCase().includes('vp') || (order.title || '').toLowerCase().includes('valorant points')) && !isRegionalEv;
 
     const { updatedOrder, codeAssigned } = await db.transaction(async (tx) => {
-      let assigned: string | null = null;
-      let newPaymentStatus = 'SUBMITTED_FOR_VERIFICATION';
-      let newFulfillmentStatus = order.fulfillment_status || 'PENDING';
-      let newOrderStatus = order.status || 'processing';
-
-      if (isIndianVPEv) {
-        let codeRow = await tx.prepare(`
-          SELECT id, code FROM vp_codes WHERE order_id = ? AND status = 'reserved' LIMIT 1
-        `).get(orderId) as any;
-
-        if (!codeRow) {
-          const pkgId = resolveIndianVPPackageId(order.title, (details as any)?.productId || (details as any)?.package_id);
-          if (pkgId) {
-            codeRow = await tx.prepare(`
-              SELECT id, code FROM vp_codes
-              WHERE (package_id = ? OR package_id = ?) AND status = 'available'
-              LIMIT 1
-            `).get(pkgId, pkgId.replace('vp-', 'in-')) as any;
-          }
-        }
-
-        if (codeRow) {
-          await tx.prepare(`
-            UPDATE vp_codes SET status = 'issued', order_id = ?, issued_at = ? WHERE id = ?
-          `).run(orderId, now, codeRow.id);
-
-          assigned = codeRow.code;
-          newPaymentStatus = 'PAYMENT_VERIFIED';
-          newFulfillmentStatus = 'COMPLETED';
-          newOrderStatus = 'completed';
-
-          timeline.push({
-            status: 'COMPLETED',
-            timestamp: now,
-            note: `Automated Indian VP code issued to customer: ${codeRow.code}`,
-            actor: 'system'
-          });
-        }
-      }
+      const assigned: string | null = null;
+      const newPaymentStatus = 'SUBMITTED_FOR_VERIFICATION';
+      const newFulfillmentStatus = order.fulfillment_status || 'PENDING';
+      const newOrderStatus = order.status || 'processing';
 
       await tx.prepare(`
         UPDATE orders SET
@@ -5697,6 +5645,20 @@ registerEmiRoutes(app, {
   superAdminOnly,
   sendEmail,
   isEmailConfigured,
+  logAudit
+});
+registerTaxFinanceRoutes(app, {
+  authenticate,
+  staffOnly,
+  adminOnly,
+  superAdminOnly,
+  logAudit
+});
+registerCommunityServiceRoutes(app, {
+  authenticate,
+  staffOnly,
+  adminOnly,
+  superAdminOnly,
   logAudit
 });
 

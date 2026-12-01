@@ -66,6 +66,7 @@ import { AdminStaffManagement } from './AdminStaffManagement';
 import { AdminAdvertisementSettings } from './AdminAdvertisementSettings';
 import AdminKycManagement from './AdminKycManagement';
 import AdminEmiManagement from './AdminEmiManagement';
+import { AdminTaxFinance } from './AdminTaxFinance';
 
 interface AdminDashboardProps {
   onNavigate: (page: string) => void;
@@ -139,7 +140,7 @@ const ADMIN_NAV_GROUPS: AdminNavGroup[] = [
     items: [
       { tab: 'metrics', label: 'Platform Metrics', icon: TrendingUp },
       { tab: 'payment_verification', label: 'Payment Verifications & QR', icon: ShieldCheck },
-      { tab: 'finance', label: 'Financial Control', icon: DollarSign },
+      { tab: 'finance', label: 'Tax & Financial Administration', icon: DollarSign },
       { tab: 'tasks', label: 'Staff Tasks', icon: Briefcase },
     ],
   },
@@ -2409,135 +2410,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
         )}
 
         {/* ============================================================== */}
-        {/* TAB 5: FINANCIAL CONTROL CENTER & EXPENSES (NEW REQUIREMENT)    */}
+        {/* TAB 5: FINANCIAL CONTROL CENTER & TAX (NEW REQUIREMENT)        */}
         {/* ============================================================== */}
         {activeTab === 'finance' && (
-          <div className="space-y-6 animate-in fade-in">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <h2 className="text-xl font-black font-rajdhani text-white uppercase tracking-wider">
-                  Financial Control Center
-                </h2>
-                <p className="text-xs text-gray-400">
-                  Comprehensive platform revenue, commission settlements, operational expenses, and tax ledgers.
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setShowExpenseModal(true)}
-                className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs uppercase font-rajdhani tracking-wider flex items-center gap-1.5 cursor-pointer shadow-md"
-              >
-                <Plus className="w-4 h-4" />
-                <span>Record Operational Expense</span>
-              </button>
-            </div>
-
-            {/* Financial Overview Cards */}
-            {financeOverview && (
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="p-4 rounded-2xl bg-[#0c0d1c] border border-white/5 flex flex-col justify-between">
-                  <div>
-                    <div className="text-[10px] font-mono uppercase text-gray-400">Gross Buyer Volume</div>
-                    <div className="text-xl font-black font-rajdhani text-white mt-1">
-                      ₹{Number(financeOverview.grossBuyerPaid).toLocaleString('en-IN')}
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setOrderStatusFilter('verified');
-                      setActiveTab('orders');
-                    }}
-                    className="text-[10px] text-amber-400 hover:text-amber-300 font-bold mt-3 flex items-center gap-1 hover:underline cursor-pointer font-sans"
-                  >
-                    <span>View Verified Orders</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </button>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-[#0c0d1c] border border-white/5 flex flex-col justify-between">
-                  <div>
-                    <div className="text-[10px] font-mono uppercase text-gray-400">Recorded Platform Fees</div>
-                    <div className="text-xl font-black font-rajdhani text-purple-300 mt-1">
-                      ₹{Number(financeOverview.platformCommissions).toLocaleString('en-IN')}
-                    </div>
-                  </div>
-                  <div className="text-[10px] text-gray-500 font-mono mt-3">From paid invoices</div>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-[#0c0d1c] border border-white/5 flex flex-col justify-between">
-                  <div>
-                    <div className="text-[10px] font-mono uppercase text-gray-400">GST / Tax Collected</div>
-                    <div className="text-xl font-black font-rajdhani text-amber-300 mt-1">
-                      ₹{Number(financeOverview.totalTaxCollected).toLocaleString('en-IN')}
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('invoices')}
-                    className="text-[10px] text-purple-400 hover:text-purple-300 font-bold mt-3 flex items-center gap-1 hover:underline cursor-pointer font-sans"
-                  >
-                    <span>View Invoices ({invoicesList.length})</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </button>
-                </div>
-
-                <div className="p-4 rounded-2xl bg-[#0c0d1c] border border-white/5 flex flex-col justify-between">
-                  <div>
-                    <div className="text-[10px] font-mono uppercase text-gray-400">Total Operating Expenses</div>
-                    <div className="text-xl font-black font-rajdhani text-rose-400 mt-1">
-                      ₹{Number(financeOverview.totalExpenses).toLocaleString('en-IN')}
-                    </div>
-                  </div>
-                  <div className="text-[10px] text-gray-500 font-mono mt-3">{expensesList.length} Entries Logged</div>
-                </div>
-              </div>
-            )}
-
-            {/* Operating Expenses Table */}
-            <div className="p-6 rounded-2xl bg-[#0c0d1c] border border-white/5 space-y-3">
-              <h3 className="text-base font-bold font-rajdhani uppercase text-white tracking-wider">
-                Operational Expenses Ledger ({expensesList.length})
-              </h3>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs font-mono">
-                  <thead className="bg-white/5 text-gray-400 uppercase tracking-wider border-b border-white/10">
-                    <tr>
-                      <th className="p-3">Reference</th>
-                      <th className="p-3">Category</th>
-                      <th className="p-3">Description</th>
-                      <th className="p-3">Amount</th>
-                      <th className="p-3">Payment Method</th>
-                      <th className="p-3">Logged By</th>
-                      <th className="p-3">Date</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-white/5 text-gray-300">
-                    {expensesList.length === 0 ? (
-                      <tr>
-                        <td colSpan={7} className="p-8 text-center text-gray-500 font-sans">
-                          No operational expenses recorded yet. Click "Record Operational Expense" above to add real business expenses.
-                        </td>
-                      </tr>
-                    ) : (
-                      expensesList.map((exp) => (
-                        <tr key={exp.id} className="hover:bg-white/[0.02]">
-                          <td className="p-3 font-bold text-white">{exp.reference_no}</td>
-                          <td className="p-3 uppercase text-purple-300">{exp.category}</td>
-                          <td className="p-3 font-sans text-gray-200">{exp.description}</td>
-                          <td className="p-3 font-bold text-rose-400">₹{Number(exp.amount).toLocaleString('en-IN')}</td>
-                          <td className="p-3">{exp.payment_method}</td>
-                          <td className="p-3 text-gray-400">{exp.recorded_by}</td>
-                          <td className="p-3 text-gray-400">{new Date(exp.expense_date).toLocaleDateString()}</td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
+          <AdminTaxFinance />
         )}
 
         {/* ============================================================== */}
